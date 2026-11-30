@@ -69,12 +69,12 @@ def build(site, out):
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     (out / '.nojekyll').touch()
     shutil.copyfile(ROOT / 'scripts' / 'loader.js', out / 'loader.js')
-    make_index(out, config, manifest)
+    make_index(out, config, manifest, site)
     return manifest
 
 
-def make_index(out, config, manifest):
-    base = 'https://padoo-studio.github.io/gngr-custom/'
+def make_index(out, config, manifest, site):
+    base = 'https://padoo-studio.github.io/gngr-custom/' + ('' if site == 'kr' else site + '/')
     labels = {'common': '전체 공통 (가이드 표 포함)', 'board': '게시판',
               'menu': '메뉴', 'account': '로그인·회원가입',
               'curation': '큐레이션 페이지', 'about': '어바웃 페이지',
