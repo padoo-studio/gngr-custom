@@ -1,0 +1,92 @@
+/* ================================================
+   1. 어바웃 — 설명·지도·PC 갤러리
+================================================ */
+/* 이 페이지 코드 위젯이 있는 본문 섹션에만 적용 */
+.gngr-about-section {
+  --gngr-map-height: 550px;
+  box-sizing: border-box;
+}
+
+/* 설명 텍스트 위젯의 상단 여백 제거 */
+#doz_body [data-widget-type='text'] .widget_text_wrap:has(.gngr-about-description) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 내부 문단과 텍스트 컨테이너 상단 여백 제거 */
+#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table,
+#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table > div,
+#doz_body p.gngr-about-description {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 글자 위쪽의 기본 행간 복원 */
+#doz_body p.gngr-about-description,
+#doz_body .gngr-about-intro p:first-child {
+  text-box-trim: none !important;
+}
+
+/* 실제 지도 영역 흑백 */
+.gngr-map-section [data-widget-type='map_list'] [id^='gmap_'] {
+  filter: grayscale(100%) !important;
+}
+
+.gngr-map-section [data-widget-type='map_list'] .map-view-area,
+.gngr-map-section [data-widget-type='map_list'] .gmap_wrap,
+.gngr-map-section [data-widget-type='map_list'] [id^='gmap_'] {
+  height: var(--gngr-map-height) !important;
+  max-height: var(--gngr-map-height) !important;
+  min-height: 0 !important;
+}
+
+.gngr-map-section [data-widget-type='map_list'] .map-list {
+  height: calc(var(--gngr-map-height) - 40px) !important;
+}
+
+.gngr-map-section [data-widget-type='map_list'] .map-list-detail {
+  height: calc(var(--gngr-map-height) - 135px) !important;
+  overflow-y: auto !important;
+}
+
+@media (min-width: 992px) {
+  /* 설명글 높이에 맞춘 갤러리 */
+  .gngr-about-gallery .gallery2,
+  .gngr-about-gallery .owl-stage-outer,
+  .gngr-about-gallery .owl-stage,
+  .gngr-about-gallery .owl-item,
+  .gngr-about-gallery .item_gallary,
+  .gngr-about-gallery .item_container,
+  .gngr-about-gallery .img_wrap {
+    height: var(--gngr-about-gallery-height) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .gngr-about-gallery .img_wrap {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    aspect-ratio: auto !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  .gngr-about-gallery .item_container {
+    position: relative !important;
+  }
+
+  .gngr-about-gallery .text_wrap,
+  .gngr-about-gallery .slide_overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .gngr-about-section {
+    --gngr-map-height: 420px;
+  }
+}

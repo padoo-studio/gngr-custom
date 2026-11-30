@@ -1,0 +1,243 @@
+
+<style>
+  /* 제품 상세정보 리스트 점 */
+.accordion-bj .accordion-content ul li::marker {
+  font-size: 8px!important;
+}
+.goods_summary ul, .goods_summary ol {
+    margin: 0 0 0px 10px!important;
+}
+
+/* 리스트 여백 */
+.accordion-bj .accordion-content ul,
+.accordion-bj .accordion-content ol {
+  margin: 0 0 0 10px !important;
+  padding-left: 0 !important;
+}
+
+/* 리스트 점 표시 */
+.accordion-bj .accordion-content ul {
+  list-style-type: disc !important;
+}
+
+.accordion-bj .accordion-content ul > li {
+  display: list-item !important;
+}
+
+/* 리스트 점 크기 */
+.accordion-bj .accordion-content ul > li::marker {
+  font-size: 8px !important;
+}
+
+
+
+/*아코디언*/
+
+  .accordion {
+    width: 100%;
+    margin: 0;
+    padding-top: 20px;
+     border-bottom: 1px solid #e9e7e4;
+    
+    
+  }
+
+  .accordion-wrap {
+   border-top: 1px solid #e9e7e4;
+  }
+
+  .accordion-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #222;
+    cursor: pointer;
+    font-weight: 400;
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+.accordion-bj .accordion-title:hover {
+  color: #222 !important;
+}
+
+
+  .accordion-title::after {
+    content: "\f01b";
+    font-family: 'Black Tie';
+    font-size: 8px;
+    color: #222;
+    flex: 0 0 auto;
+    margin-left: 12px;
+  }
+
+  .accordion-title.active::after {
+    content: "\f021";
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    
+  }
+
+  .accordion-content {
+    padding: 20px 0 20px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #222;
+    opacity: 0.8;
+    
+  }
+
+  .accordion-content p {
+    margin: 0 0 10px;
+        
+  }
+
+  .accordion-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .accordion-content td,
+  .accordion-content th {
+    font-size: 12px !important;
+    color: #3c3a3b;
+  }
+
+  .accordion-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tx-bold {
+    font-weight: 700;
+  }
+
+
+/* 사이즈 가이드 표 */
+.accordion-content .tableHorizontal {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.accordion-content .tableHorizontal th,
+.accordion-content .tableHorizontal td {
+  width: 20%;
+  padding: 6px 3px !important;
+  text-align: left;
+  border: 0 !important;
+  border-bottom: 1px solid #e9e7e4 !important;
+}
+
+.accordion-content .tableHorizontal thead,
+.accordion-content .tableHorizontal thead tr,
+.accordion-content .tableHorizontal tbody tr {
+  border: 0 !important;
+}
+
+
+</style>
+
+<script>
+(function () {
+  function closeAccordion(title) {
+    var body = title.nextElementSibling;
+    if (!body) return;
+    title.classList.remove('active');
+    body.style.maxHeight = '0px';
+  }
+
+  function openAccordion(title) {
+    var body = title.nextElementSibling;
+    if (!body) return;
+    title.classList.add('active');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+
+  function setupAccordion(root) {
+    var accordion = root || document;
+    var titles = accordion.querySelectorAll('.accordion-title');
+
+    titles.forEach(function (title, index) {
+      if (title.dataset.accordionBound === 'true') return;
+      title.dataset.accordionBound = 'true';
+
+      var body = title.nextElementSibling;
+      if (!body) return;
+/*
+      if (index === 0 && !accordion.dataset.accordionInitialized) {
+        title.classList.add('active');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      } else if (!title.classList.contains('active')) {
+        body.style.maxHeight = '0px';
+      }*/
+
+title.classList.remove('active');
+body.style.maxHeight = '0px';
+
+
+      function handleToggle(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var wrap = title.closest('.accordion');
+        if (!wrap) return;
+
+        var isOpen = title.classList.contains('active');
+        wrap.querySelectorAll('.accordion-title').forEach(function (otherTitle) {
+          closeAccordion(otherTitle);
+        });
+
+        if (!isOpen) {
+          openAccordion(title);
+        }
+      }
+
+      title.addEventListener('click', handleToggle, { passive: false });
+      title.addEventListener('touchend', handleToggle, { passive: false });
+    });
+
+    if (accordion.classList && accordion.classList.contains('accordion')) {
+      accordion.dataset.accordionInitialized = 'true';
+    }
+  }
+
+  function refreshOpenAccordions() {
+    document.querySelectorAll('.accordion-title.active').forEach(function (title) {
+      var body = title.nextElementSibling;
+      if (!body) return;
+      body.style.maxHeight = body.scrollHeight + 'px';
+    });
+  }
+
+  function init() {
+    document.querySelectorAll('.accordion').forEach(function (accordion) {
+      setupAccordion(accordion);
+    });
+
+    refreshOpenAccordions();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('load', refreshOpenAccordions);
+  window.addEventListener('resize', refreshOpenAccordions);
+
+  setTimeout(init, 300);
+  setTimeout(init, 800);
+  setTimeout(init, 1500);
+})();
+</script>

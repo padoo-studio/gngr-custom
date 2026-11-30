@@ -1,0 +1,38 @@
+<!-- 메시지 본문 원본. 전송용 이스케이프 해제·서식 정규화. -->
+<style>
+#prod_detail #fixed_tab, #prod_detail #fixed_tab_mobile, #prod_detail #prod_tab_target { display:none!important; }
+#s2026111807905a64c1a5d .inside { padding:0!important; }
+#s2026111807905a64c1a5d.extend_section main { padding-left:0px!important; padding-right:0px!important; }
+html:not(.gngr-order-ready) #prod_detail .iewb-744 { visibility:hidden!important; opacity:0!important; }
+html.gngr-order-ready #prod_detail .iewb-744 { visibility:visible!important; opacity:1!important; }
+</style>
+<script>
+(() => {
+  const sectionSelector = '#s2026111807905a64c1a5d';
+  const readyClass = 'gngr-order-ready';
+  function isDisplayed(element) { return Boolean(element && element.getClientRects().length); }
+  function showPhotoReview() { document.documentElement.classList.add(readyClass); }
+  function hidePhotoReview() { document.documentElement.classList.remove(readyClass); }
+  function moveRecommendation() {
+    const section = document.querySelector(sectionSelector);
+    if (!section) return false;
+    const photoReview = [...document.querySelectorAll('#prod_detail .iewb-744')].find(isDisplayed);
+    const normalReview = [...document.querySelectorAll('#prod_detail .detail_review_wrap, #prod_detail .detail_review_wrap_mobile')].find(isDisplayed);
+    const target = photoReview || normalReview;
+    if (!target) return false;
+    if (section.nextElementSibling !== target) target.before(section);
+    requestAnimationFrame(showPhotoReview);
+    return true;
+  }
+  let frame;
+  function scheduleMove() { cancelAnimationFrame(frame); frame = requestAnimationFrame(moveRecommendation); }
+  function start() {
+    hidePhotoReview(); scheduleMove();
+    window.addEventListener('resize', () => { hidePhotoReview(); scheduleMove(); });
+    new MutationObserver(scheduleMove).observe(document.body, {childList:true, subtree:true});
+    setTimeout(() => { if (!document.documentElement.classList.contains(readyClass)) showPhotoReview(); }, 5000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+</script>

@@ -1,0 +1,85 @@
+{
+  "siteName": "GNGR 한국어",
+  "targets": {
+    "footerPrimary": {
+      "id": "s202611041e8c7e1b709b9",
+      "name": "반복 하단 1 — 세로 구분선·버튼 배열",
+      "module": "common"
+    },
+    "footerSecondary": {
+      "id": "s20261105e2d35e43d4b8d",
+      "name": "반복 하단 2 — 버튼 배열 (실제 섹션명 확인 필요)",
+      "module": "common"
+    },
+    "footerButtons": {
+      "id": "w202611190de55e7af07f0",
+      "name": "하단 버튼 위젯 (실제 위젯명 확인 필요)",
+      "module": "common"
+    },
+    "galleryArrow": {
+      "id": "w20261105bd067b58afaf7",
+      "name": "제목 옆 호버 화살표 갤러리 (실제 위젯명 확인 필요)",
+      "module": "common"
+    },
+    "visualLeft": {
+      "id": "s202611041309cbc1a976f",
+      "name": "좌우 50% 비주얼 1",
+      "module": "common"
+    },
+    "visualRight": {
+      "id": "s20261104999c1180de01b",
+      "name": "좌우 50% 비주얼 2",
+      "module": "common"
+    },
+    "boardNavigation": {
+      "id": "w2021032650ed9a6786aca",
+      "name": "게시판 코드에서 참조한 메뉴 위젯 (이름 확인 필요)",
+      "module": "board"
+    },
+    "boardGap": {
+      "id": "s2026111805771c096f598",
+      "name": "게시글과 푸터 사이 숨김 섹션",
+      "module": "board"
+    },
+    "aboutBrand": {
+      "id": "s20261119acf9993bd6910",
+      "name": "어바웃 — 브랜드",
+      "module": "about"
+    },
+    "aboutKeyword": {
+      "id": "s20261120aa34d1980f937",
+      "name": "어바웃 — 키워드",
+      "module": "about"
+    },
+    "aboutFlagship": {
+      "id": "s20261120651fd0ae1f1cd",
+      "name": "어바웃 — 플래그십",
+      "module": "about"
+    },
+    "aboutStockists": {
+      "id": "s202611202403be01431fb",
+      "name": "어바웃 — 판매처·지도",
+      "module": "about"
+    },
+    "aboutOnline": {
+      "id": "s202611205c0a326572760",
+      "name": "어바웃 — 온라인",
+      "module": "about"
+    },
+    "productRecommendation": {
+      "id": "s2026111807905a64c1a5d",
+      "name": "상품 상세 — 추천상품 (현재 숨김)",
+      "module": "product"
+    }
+  },
+  "text": {
+    "loginTitle": "로그인",
+    "findAccount": "아이디 · 비밀번호 찾기",
+    "guestOrders": "비회원 주문조회",
+    "signup": "회원가입",
+    "submenuLabel": "하위 메뉴"
+  },
+  "product": {
+    "hideRecommendation": true
+  }
+}

@@ -1,0 +1,12 @@
+/* ================================================
+   1. PC 아코디언 — 이동 완료 후 표시
+   원래 위치는 숨기지 않음. 네이버페이가 없어도 정보 접근 가능.
+================================================ */
+@media (min-width: 992px) {
+  #prod_goods_form > .gngr-detail-accordion {
+    clear: both;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+}

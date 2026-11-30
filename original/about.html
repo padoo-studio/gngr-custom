@@ -1,0 +1,313 @@
+<style>
+/* 이 페이지 코드 위젯이 있는 본문 섹션에만 적용 */
+.gngr-about-section {
+  --gngr-map-height: 550px;
+  box-sizing: border-box;
+}
+
+
+/* 설명 텍스트 위젯의 상단 여백 제거 */
+#doz_body [data-widget-type="text"]
+.widget_text_wrap:has(.gngr-about-description) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* 내부 문단과 텍스트 컨테이너 상단 여백 제거 */
+#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table,
+#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table > div,
+#doz_body p.gngr-about-description {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* 글자 위쪽의 기본 행간 복원 */
+#doz_body p.gngr-about-description,
+#doz_body .gngr-about-intro p:first-child {
+  text-box-trim: none !important;
+}
+
+/* 텍스트 위젯 자체의 추가 여백은 제거 */
+#doz_body .widget_text_wrap:has(.gngr-about-description) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+
+
+/* 실제 지도 영역 흑백 */
+.gngr-map-section [data-widget-type="map_list"] [id^="gmap_"] {
+  filter: grayscale(100%) !important;
+}
+
+.gngr-map-section [data-widget-type="map_list"] .map-view-area,
+.gngr-map-section [data-widget-type="map_list"] .gmap_wrap,
+.gngr-map-section [data-widget-type="map_list"] [id^="gmap_"] {
+  height: var(--gngr-map-height) !important;
+  max-height: var(--gngr-map-height) !important;
+  min-height: 0 !important;
+}
+
+.gngr-map-section [data-widget-type="map_list"] .map-list {
+  height: calc(var(--gngr-map-height) - 40px) !important;
+}
+
+.gngr-map-section [data-widget-type="map_list"] .map-list-detail {
+  height: calc(var(--gngr-map-height) - 135px) !important;
+  overflow-y: auto !important;
+}
+
+@media (min-width: 992px) {
+  /* 본문 섹션들의 공통 최소 높이 
+  .gngr-about-section {
+    min-height: var(--gngr-about-section-height, 0px) !important;
+  }*/
+
+  /* 설명글 높이에 맞춘 갤러리 */
+  .gngr-about-gallery .gallery2,
+  .gngr-about-gallery .owl-stage-outer,
+  .gngr-about-gallery .owl-stage,
+  .gngr-about-gallery .owl-item,
+  .gngr-about-gallery .item_gallary,
+  .gngr-about-gallery .item_container,
+  .gngr-about-gallery .img_wrap {
+    height: var(--gngr-about-gallery-height) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .gngr-about-gallery .img_wrap {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    aspect-ratio: auto !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  .gngr-about-gallery .item_container {
+    position: relative !important;
+  }
+
+  .gngr-about-gallery .text_wrap,
+  .gngr-about-gallery .slide_overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .gngr-about-section {
+    --gngr-map-height: 420px;
+  }
+}
+</style>
+
+<script>
+(() => {
+  /* ==================================================
+     글로벌 복제 후 ID가 바뀌면 이 부분만 수정하세요.
+     같은 ID로 복제되면 그대로 사용할 수 있습니다.
+  ================================================== */
+  const sections = {
+    brand: 's20261119acf9993bd6910',
+    keyword: 's20261120aa34d1980f937',
+    flagship: 's20261120651fd0ae1f1cd',
+    stockists: 's202611202403be01431fb',
+    online: 's202611205c0a326572760'
+  };
+
+  const desktop = matchMedia('(min-width: 992px)');
+
+  if (window.__gngrAboutLayout) {
+    window.__gngrAboutLayout.cleanup();
+  }
+
+  let active = true;
+  let frame = 0;
+  let resizeObserver;
+  let mutationObserver;
+  let observedElements = [];
+  let galleryWidget;
+  let lastGalleryHeight = '';
+  let lastSectionHeight = '';
+
+  function setVariable(element, name, value) {
+    if (element.style.getPropertyValue(name) !== value) {
+      element.style.setProperty(name, value);
+    }
+  }
+
+  function watch(elements) {
+    if (!resizeObserver) return;
+    const next = elements.filter(Boolean);
+
+    if (
+      next.length === observedElements.length &&
+      next.every((element, index) => element === observedElements[index])
+    ) return;
+
+    resizeObserver.disconnect();
+    next.forEach(element => resizeObserver.observe(element));
+    observedElements = next;
+  }
+
+  /* 중첩 열을 건너뛰고 실제 좌우 배치 행 찾기 */
+  function findPair(widget, section) {
+    let element = widget.parentElement;
+
+    while (element && element !== section) {
+      if (element.matches('[doz_type="row"]')) {
+        const columns = Array.from(element.children).filter(child =>
+          child.matches('[doz_type="grid"]')
+        );
+        const left = columns.find(column => column.contains(widget));
+        const right = columns.find(column => column !== left);
+
+        if (left && right) return { row: element, description: right };
+      }
+      element = element.parentElement;
+    }
+    return null;
+  }
+
+  function contentWidgets(column) {
+    return Array.from(column.querySelectorAll('[doz_type="widget"]')).filter(widget => {
+      const data = widget.querySelector('[data-widget-type]');
+      const type = data?.getAttribute('data-widget-type');
+      return type !== 'padding' && type !== 'code' &&
+        widget.getBoundingClientRect().height > 0;
+    });
+  }
+
+  function update() {
+    if (!active) return;
+
+    const targets = Object.values(sections)
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    targets.forEach(section => section.classList.add('gngr-about-section'));
+
+    const flagship = document.getElementById(sections.flagship);
+    const stockists = document.getElementById(sections.stockists);
+    stockists?.classList.add('gngr-map-section');
+
+    const gallery = flagship?.querySelector('[data-widget-type="gallery2"]');
+    galleryWidget = gallery?.closest('[doz_type="widget"]');
+    if (!galleryWidget) return;
+
+    const pair = findPair(galleryWidget, flagship);
+    if (!pair) return;
+    const { row, description } = pair;
+    const firstParagraph = description.querySelector('.about-14');
+    firstParagraph?.closest('.widget_text_wrap')?.classList.add('gngr-about-intro');
+
+    const content = contentWidgets(description);
+    const lastContent = content[content.length - 1];
+    if (!lastContent) return;
+
+    watch([description, row, lastContent]);
+
+    if (!desktop.matches) {
+      galleryWidget.classList.remove('gngr-about-gallery');
+      galleryWidget.style.removeProperty('--gngr-about-gallery-height');
+
+      targets.forEach(section => {
+        section.style.removeProperty('--gngr-map-height');
+        section.style.removeProperty('--gngr-about-section-height');
+      });
+
+      lastGalleryHeight = '';
+      lastSectionHeight = '';
+      return;
+    }
+
+    const galleryTop = galleryWidget.getBoundingClientRect().top;
+    const descriptionRect = description.getBoundingClientRect();
+    if (!descriptionRect.height || !row.getBoundingClientRect().width) return;
+
+    /* 우측 마지막 콘텐츠 하단까지 갤러리를 늘리거나 줄임 */
+    const galleryHeight = Math.max(1, Math.round(lastContent.getBoundingClientRect().bottom - galleryTop));
+    const galleryValue = galleryHeight + 'px';
+
+    /* 기존 섹션 상하 여백을 포함한 공통 최소 높이 */
+    const sectionStyle = getComputedStyle(flagship);
+    const inside = row.parentElement;
+    const rowHeight = row.getBoundingClientRect().height;
+    const insideHeight = inside.getBoundingClientRect().height;
+    const sectionPadding =
+      parseFloat(sectionStyle.paddingTop) + parseFloat(sectionStyle.paddingBottom);
+    const sectionBorder =
+      parseFloat(sectionStyle.borderTopWidth) + parseFloat(sectionStyle.borderBottomWidth);
+    const sectionHeight = Math.ceil(
+      descriptionRect.height + insideHeight - rowHeight + sectionPadding + sectionBorder
+    );
+    const sectionValue = sectionHeight + 'px';
+
+    setVariable(galleryWidget, '--gngr-about-gallery-height', galleryValue);
+    galleryWidget.classList.add('gngr-about-gallery');
+
+    targets.forEach(section => {
+      setVariable(section, '--gngr-about-section-height', sectionValue);
+    });
+    if (stockists) setVariable(stockists, '--gngr-map-height', galleryValue);
+
+    const changed = galleryValue !== lastGalleryHeight || sectionValue !== lastSectionHeight;
+    lastGalleryHeight = galleryValue;
+    lastSectionHeight = sectionValue;
+
+    /* 네이버 지도와 슬라이더에 크기 변경 알림 */
+    if (changed) window.dispatchEvent(new Event('resize'));
+  }
+
+  function schedule() {
+    if (!active || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      update();
+    });
+  }
+
+  function start() {
+    if (!active) return;
+    if (window.ResizeObserver) resizeObserver = new ResizeObserver(schedule);
+
+    mutationObserver = new MutationObserver(schedule);
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    desktop.addEventListener('change', schedule);
+    document.fonts?.ready.then(schedule);
+    schedule();
+  }
+
+  window.__gngrAboutLayout = {
+    cleanup() {
+      active = false;
+      cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('load', schedule);
+      desktop.removeEventListener('change', schedule);
+      document.removeEventListener('DOMContentLoaded', start);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>

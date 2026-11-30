@@ -1,0 +1,12 @@
+{
+  "name": "gngr-custom",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "python3 scripts/build.py && node scripts/qa.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "postcss": "8.5.34"
+  }
+}

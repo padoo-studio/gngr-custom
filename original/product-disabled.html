@@ -1,0 +1,668 @@
+
+<style>
+  #s2026111807905a64c1a5d{
+    display:none!important;
+  
+  }
+  </style>
+<!--
+<style>
+    .shop-content ul.sub_depth {
+    list-style: none;
+    padding: 5px 0 0;
+}
+
+
+/*네이버 구매하기 버튼*/
+  @media (min-width: 992px) {
+.social-pay #naverPayWrap .npay_storebtn_bx .npay_btn_list, .social-pay #naverPayWrap .npay_storebtn_bx .npay_btn_list tr {
+    padding-right: 29.8% !important;
+}
+
+  /* 구매하기 / 장바구니 */
+  body.shop_view
+  #prod_detail
+  #prod_goods_form
+  .buy_btns.pc
+  ._btn_buy,
+  body.shop_view
+  #prod_detail
+  #prod_goods_form
+  .buy_btns.pc
+  ._btn_cart {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  /* 네이버페이 외부 간격 */
+  body.shop_view
+  #prod_detail
+  .social-pay {
+    height: 42px !important;
+    margin: 10px 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 네이버페이 버튼 높이 */
+  body.shop_view
+  #prod_detail
+  #naverPayWrap,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_storebtn_bx,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_button_box,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_button,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_btn_list,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_btn_list
+  tr,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_btn_item,
+  body.shop_view
+  #prod_detail
+  #naverPayWrap
+  .npay_btn_link {
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+@media (min-width: 992px) {
+  #prod_detail {
+      --gngr-info-width: 100%;
+    --gngr-summary-gap: 70px;
+    --gngr-image-scale: 0.95;
+    --gngr-thumb-width: 10%;
+  }
+
+  /* 첫 번째 메뉴와 화살표 숨김 */
+  #prod_detail .sub_depth > li:first-child {
+    display: none !important;
+  }
+
+  /* 좌측 이미지 / 우측 상품 정보 */
+
+/*공유 아이콘 숨기기*/
+.pay_detail.full-width .comment_num_warp {
+    display: none;
+}
+
+/*상품명*/
+  .shop-content .goods_form .view_tit {
+    line-height: 0.7;
+    word-break: normal;
+    word-wrap: break-word;
+    margin-bottom: 0.5em;
+    font-weight: 300;
+}
+
+
+#prod_detail .goods_wrapper {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(32px, 4vw, 80px);
+    margin: 0 !important;
+  }
+
+  #prod_detail .goods_wrapper::before,
+  #prod_detail .goods_wrapper::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  #prod_detail .goods_wrapper > .goods_thumbs_wrap,
+  #prod_detail .goods_wrapper > .goods_form_wrap {
+    float: none !important;
+    clear: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    grid-row: 1 !important;
+  }
+
+  #prod_detail .goods_wrapper > .goods_thumbs_wrap {
+    grid-column: 1 !important;
+  }
+
+  #prod_detail .goods_wrapper > .goods_form_wrap {
+    grid-column: 2 !important;
+  }
+
+  /* 우측 상품 정보 최대 너비 */
+ 
+ #prod_detail {
+  --gngr-info-width: 600px;
+}
+
+
+  #prod_detail #prod_goods_form {
+    width: 100% !important;
+    max-width: var(
+      --gngr-info-width
+    ) !important;
+    margin: 60px 0 0 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #prod_detail #prod_goods_form .goods_summary.body_font_color_70 {
+    margin-bottom: var(--gngr-summary-gap) !important;
+  }
+
+  /* 작은 썸네일 왼쪽 / 대표 이미지 오른쪽 */
+  #prod_detail #prod_image_list {
+    display: grid !important;
+    grid-template-columns: var(--gngr-thumb-width) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  #prod_detail #prod_image_list > .holder {
+    position: relative !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    overflow: hidden;
+    background: #f7f7f7;
+  }
+
+  /* 대표 이미지 4:5 */
+  #prod_detail #prod_image_list .prod-owl-list {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #prod_detail #prod_image_list .prod-owl-list .item {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    overflow: hidden;
+    background: #f7f7f7;
+  }
+
+  #prod_detail #prod_image_list .prod-owl-list .item > img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 5 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    scale: var(--gngr-image-scale) !important;
+    background: transparent !important;
+  }
+
+  /* 기존 슬라이더 컨트롤 숨김 */
+  #prod_detail #prod_image_list .prod-owl-list .owl-controls,
+  #prod_detail #prod_image_list > .carousel-count-numbering {
+    display: none !important;
+  }
+
+  /* 작은 썸네일 세로 배열 */
+  #prod_detail #prod_image_list > .shop_goods_img {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #prod_detail #prod_image_list .shop_goods_img > ul {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+
+  #prod_detail #prod_image_list .shop_goods_img > ul::before,
+  #prod_detail #prod_image_list .shop_goods_img > ul::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  #prod_detail #prod_image_list .shop_goods_img > ul > li {
+    float: none !important;
+    flex: none;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #prod_detail #prod_image_list .shop_goods_img > ul > li > a {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    padding: 0 !important;
+    background-size: 95% auto !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: #f7f7f7 !important;
+    box-sizing: border-box;
+  }
+
+  /* 대표 이미지 좌우 화살표 */
+  #prod_detail #prod_image_list .gngr-detail-arrow {
+    position: absolute !important;
+    top: 50% !important;
+    z-index: 20 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #222 !important;
+    transform: translateY(-50%);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  #prod_detail #prod_image_list .gngr-detail-arrow--prev {
+    left: 10px !important;
+  }
+
+  #prod_detail #prod_image_list .gngr-detail-arrow--next {
+    right: 10px !important;
+  }
+/*화살표*/
+  #prod_detail #prod_image_list .gngr-detail-arrow svg {
+    display: block;
+    width: 13px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    pointer-events: none;
+  }
+
+  #prod_detail #prod_image_list .gngr-detail-arrow:hover {
+    color: #b8322d !important;
+  }
+
+  #prod_detail #prod_image_list .gngr-detail-arrow:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  /* COLOR * 옵션 제목만 숨김 */
+  #prod_detail #prod_options
+  .gngr-color-option-group > .option_title {
+    display: none !important;
+  }
+
+  /* 옵션 제목 위치에 컬러명 표시 */
+  #prod_detail #prod_options .gngr-color-option-name {
+    display: block;
+    min-height: 1.5em;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: inherit;
+  }
+
+  /* 컬러 옵션 말풍선 숨김 */
+  #prod_detail .gngr-color-option-group .radio_color_option::before,
+  #prod_detail .gngr-color-option-group .radio_color_option::after,
+  #prod_detail .gngr-color-option-group .tooltip {
+    display: none !important;
+    content: none !important;
+  }
+
+/*컬러 옵션 박스 사이즈 조절*/
+    #prod_detail #prod_options .gngr-color-option-group .txt_l {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px !important; /* 네모 사이 간격 */
+  }
+
+  #prod_detail #prod_options
+  .gngr-color-option-group .radio_color_option {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #prod_detail #prod_options
+  .gngr-color-option-group .radio_color_option > span,
+  #prod_detail #prod_options
+  .gngr-color-option-group .radio_color_option ._bg {
+    width: 18px !important; /* 네모 가로 */
+    height: 18px !important; /* 네모 세로 */
+    min-width: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+#prod_detail #prod_options .gngr-color-option-group
+  .radio_color_option,
+  #prod_detail #prod_options .gngr-color-option-group
+  .radio_color_option span,
+  #prod_detail #prod_options .gngr-color-option-group
+  .radio_color_option span::before,
+  #prod_detail #prod_options .gngr-color-option-group
+  .radio_color_option span::after {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  #prod_detail .gngr-detail-arrow,
+  #prod_detail .gngr-color-option-name {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #prod_detail #prod_image_list .owl-stage {
+    transition-duration: 0s !important;
+  }
+}
+</style>
+
+<script>
+(() => {
+  if (window.__gngrProductDetailFull) return;
+  window.__gngrProductDetailFull = true;
+
+  const desktop = matchMedia('(min-width: 992px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const savedAttributes = new WeakMap();
+  const boundLabels = new WeakSet();
+
+  let scheduled = false;
+
+  function setupGallery(root) {
+    const gallery = root.querySelector('#prod_image_list');
+    const holder = gallery?.querySelector(':scope > .holder');
+    const carousel = holder?.querySelector('.prod-owl-list');
+
+    if (!holder || !carousel) return;
+
+    const getLinks = () => Array.from(
+      gallery.querySelectorAll('.shop_goods_img > ul > li > a')
+    );
+
+    function move(direction) {
+      if (!desktop.matches) return;
+
+      const links = getLinks();
+      if (links.length < 2) return;
+
+      const speed = reducedMotion.matches ? 0 : 550;
+      const $ = window.jQuery;
+      const owl = $ && $(carousel).data('owl.carousel');
+
+      let current;
+
+      if (owl) {
+        current = owl.relative(owl.current());
+      } else {
+        const slides = Array.from(
+          carousel.querySelectorAll('.owl-stage > .owl-item:not(.cloned)')
+        );
+        current = slides.findIndex(slide =>
+          slide.classList.contains('active')
+        );
+      }
+
+      if (current < 0 || current == null) current = 0;
+
+      const index =
+        (current + direction + links.length) % links.length;
+
+      if (owl) {
+        $(carousel).trigger('to.owl.carousel', [index, speed, true]);
+      } else {
+        links[index].click();
+      }
+    }
+
+    [
+      ['prev', -1, '이전 상품 이미지', 'M14 2 2 14l12 12'],
+      ['next', 1, '다음 상품 이미지', 'M2 2l12 12L2 26']
+    ].forEach(([name, direction, label, path]) => {
+      let button = holder.querySelector(
+        '.gngr-detail-arrow--' + name
+      );
+
+      if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className =
+          'gngr-detail-arrow gngr-detail-arrow--' + name;
+        button.setAttribute('aria-label', label);
+        button.innerHTML =
+          '<svg viewBox="0 0 16 28" aria-hidden="true">' +
+          '<path d="' + path + '"></path></svg>';
+
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          move(direction);
+        });
+
+        holder.appendChild(button);
+      }
+
+      const visibility = getLinks().length > 1 ? 'visible' : 'hidden';
+      if (button.style.visibility !== visibility) {
+        button.style.visibility = visibility;
+      }
+    });
+  }
+
+  function setupColors(root) {
+    const options = root.querySelector('#prod_options');
+    if (!options) return;
+
+    options.querySelectorAll('.option_title').forEach(title => {
+      const titleText = title.textContent
+        .replace(/\s+/g, '')
+        .toUpperCase();
+
+      /* COLOR * 제목인 경우에만 적용 */
+      if (titleText !== 'COLOR*') return;
+
+      const group = title.parentElement;
+      const labels = Array.from(
+        group.querySelectorAll('label.radio_color_option')
+      );
+
+      if (!labels.length) return;
+
+      group.classList.add('gngr-color-option-group');
+
+      let output = group.querySelector('.gngr-color-option-name');
+
+      if (!output) {
+        output = document.createElement('div');
+        output.className = 'gngr-color-option-name';
+        output.setAttribute('aria-live', 'polite');
+        title.after(output);
+      }
+
+      function getName(label) {
+        const attrs = savedAttributes.get(label);
+
+        return (
+          attrs?.['data-title'] ||
+          attrs?.title ||
+          attrs?.['data-original-title'] ||
+          ''
+        )
+          .replace(/\s*\([^)]*원[^)]*\)\s*$/, '')
+          .trim();
+      }
+
+      function show(label) {
+        const name = label ? getName(label) : '';
+        if (output.textContent !== name) {
+          output.textContent = name;
+        }
+      }
+
+      function showSelected() {
+        const selected = group.querySelector(
+          '.radio_color_option input[type="radio"]:checked'
+        )?.closest('label');
+
+        show(selected);
+      }
+
+      labels.forEach(label => {
+        if (!savedAttributes.has(label)) {
+          savedAttributes.set(label, {
+            'data-title': label.getAttribute('data-title'),
+            'title': label.getAttribute('title'),
+            'data-original-title':
+              label.getAttribute('data-original-title')
+          });
+        }
+
+        /* PC에서 말풍선 속성 제거 / 모바일에서 복원 */
+        Object.entries(savedAttributes.get(label)).forEach(
+          ([attribute, value]) => {
+            if (desktop.matches) {
+              if (label.hasAttribute(attribute)) {
+                label.removeAttribute(attribute);
+              }
+            } else if (
+              value !== null &&
+              label.getAttribute(attribute) !== value
+            ) {
+              label.setAttribute(attribute, value);
+            }
+          }
+        );
+
+        if (boundLabels.has(label)) return;
+        boundLabels.add(label);
+
+        label.addEventListener('mouseenter', () => {
+          if (desktop.matches) show(label);
+        });
+
+        label.addEventListener('mouseleave', () => {
+          if (desktop.matches) showSelected();
+        });
+
+        label.addEventListener('click', () => {
+          if (!desktop.matches) return;
+          show(label);
+          requestAnimationFrame(showSelected);
+        });
+
+        label.addEventListener('change', showSelected);
+      });
+
+      if (!group.querySelector('.radio_color_option:hover')) {
+        showSelected();
+      }
+    });
+  }
+
+  function setup() {
+    const root = document.querySelector('#prod_detail');
+    if (!root) return;
+
+    setupGallery(root);
+    setupColors(root);
+  }
+
+  function schedule() {
+    if (scheduled) return;
+
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      setup();
+    });
+  }
+
+  function refreshCarousel() {
+    const carousel = document.querySelector(
+      '#prod_detail #prod_image_list .prod-owl-list'
+    );
+
+    if (carousel && window.jQuery) {
+      window.jQuery(carousel).trigger('refresh.owl.carousel');
+    }
+  }
+
+  function start() {
+    const root = document.querySelector('#prod_detail');
+    if (!root) return;
+
+    setup();
+
+    /* 옵션이나 이미지가 다시 생성되어도 적용 */
+    new MutationObserver(schedule).observe(root, {
+      childList: true,
+      subtree: true
+    });
+
+    desktop.addEventListener('change', () => {
+      schedule();
+      requestAnimationFrame(refreshCarousel);
+    });
+
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(refreshCarousel);
+    } else {
+      window.addEventListener('load', () => {
+        schedule();
+        requestAnimationFrame(refreshCarousel);
+      }, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+-->

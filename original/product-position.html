@@ -1,0 +1,53 @@
+<!-- 메시지 본문 원본. 전송용 이스케이프 해제·서식 정규화. -->
+<style>
+@media (min-width:992px) {
+  #prod_goods_form .goods_summary .accordion-bj { display:none!important; }
+  #prod_goods_form > .gngr-detail-accordion { display:none!important; clear:both; width:100%; margin-top:10px; margin-bottom:10px; }
+  #prod_goods_form > .gngr-detail-accordion.is-ready { display:block!important; }
+}
+</style>
+<script>
+(() => {
+  if (!matchMedia('(min-width: 992px)').matches) return;
+  if (window.__gngrAccordionBelowNpay) return;
+  window.__gngrAccordionBelowNpay = true;
+  let container;
+  let stableCount = 0;
+  let checking = false;
+  function isVisible(element) {
+    if (!element || !element.getClientRects().length) return false;
+    const rect = element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    for (let node = element; node && node !== document.documentElement; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+    }
+    return true;
+  }
+  async function check() {
+    if (checking) return;
+    const form = document.querySelector('#prod_goods_form');
+    if (!form) return;
+    const socialPay = form.querySelector('._social_pc_position');
+    const npayButton = socialPay?.querySelector('#naverPayWrap .npay_btn_pay');
+    if (!isVisible(npayButton)) { stableCount=0; return; }
+    if (++stableCount < 3) return;
+    const accordion = form.querySelector('.goods_summary .accordion.accordion-bj');
+    if (!accordion && !container) return;
+    checking=true;
+    if (document.readyState !== 'complete') await new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+    if (document.fonts) await document.fonts.ready;
+    if (!isVisible(npayButton)) { checking=false; stableCount=0; return; }
+    let target=socialPay;
+    while (target.parentElement && target.parentElement !== form) target=target.parentElement;
+    container=document.createElement('div');
+    container.className='gngr-detail-accordion fr-view';
+    container.appendChild(accordion);
+    target.after(container);
+    requestAnimationFrame(() => requestAnimationFrame(() => container.classList.add('is-ready')));
+    clearInterval(timer);
+  }
+  const timer=setInterval(check,100);
+  check();
+})();
+</script>

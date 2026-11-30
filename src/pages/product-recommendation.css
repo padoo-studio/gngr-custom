@@ -1,0 +1,28 @@
+/* ================================================
+   1. 상품 상세 탭·구분선 숨김
+================================================ */
+#prod_detail #fixed_tab,
+#prod_detail #fixed_tab_mobile,
+#prod_detail #prod_tab_target {
+  display: none !important;
+}
+
+/* ================================================
+   2. 추천상품 섹션 여백
+================================================ */
+#{{productRecommendation}} .inside {
+  padding: 0 !important;
+}
+#{{productRecommendation}}.extend_section main {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* ================================================
+   3. 위치 이동 중 포토 구매평 표시 제어
+   JS가 준비된 경우에만 잠시 숨김. 로딩 실패 시 기본 표시.
+================================================ */
+html.gngr-order-pending #prod_detail .iewb-744 {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

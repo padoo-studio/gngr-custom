@@ -1,0 +1,791 @@
+<style>
+/* ================================================
+   공통 설정
+================================================ */
+
+body.login,
+body.site_join_type_choice,
+body.site_join_pattern_choice  {
+  --gngr-account-width: 420px;
+  --gngr-account-gap: 10px;
+  --gngr-account-mobile-padding: 20px;
+}
+
+/* ================================================
+   로그인 페이지 초기 화면
+================================================ */
+
+body.login:not(.gngr-login-custom):not(.gngr-login-fallback)
+.widget.login {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login,
+body.login.gngr-login-fallback
+.widget.login {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ================================================
+   로그인 페이지
+================================================ */
+
+body.login.gngr-login-custom
+.widget.login {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+  margin: 0 auto !important;
+  color: #111 !important;
+}
+
+/* 제목 */
+body.login.gngr-login-custom
+.gngr-login-title {
+  margin: 0 0 22px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.02em !important;
+  text-align: left !important;
+}
+
+/* 숨김 요소 */
+body.login.gngr-login-custom
+.widget.login
+.divider,
+body.login.gngr-login-custom
+.widget.login
+.cheak_article {
+  display: none !important;
+}
+
+/* 로그인 폼 */
+body.login.gngr-login-custom
+.widget.login
+form {
+  margin: 0 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.input_block {
+  margin: 0 0 var(--gngr-account-gap) !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.input_form {
+  height: 46px !important;
+  margin: 0 !important;
+  border: 1px solid #d8d8d8 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+
+/* 이메일과 비밀번호 사이 이중선 제거 */
+body.login.gngr-login-custom
+.widget.login
+.input_form
++ .input_form {
+  border-top: 0 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.input_form
+input {
+  width: 100% !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #111 !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.input_form
+input::placeholder {
+  color: #aaa !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+form > p {
+  margin: 0 !important;
+}
+
+/* 로그인·회원가입 버튼 공통 */
+body.login.gngr-login-custom
+.widget.login
+form
+.btn-primary,
+body.login.gngr-login-custom
+.widget.login
+.gngr-signup-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+/* 로그인 버튼 */
+body.login.gngr-login-custom
+.widget.login
+form
+.btn-primary {
+  border: 1px solid #111 !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+
+/* 회원가입 버튼 */
+body.login.gngr-login-custom
+.widget.login
+.gngr-signup-button {
+  border: 1px solid #222 !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.gngr-signup-wrap {
+  margin: 0 0 var(--gngr-account-gap) !important;
+}
+
+/* 찾기·비회원 주문조회 */
+body.login.gngr-login-custom
+.widget.login
+.gngr-login-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+
+  margin: 12px 0 55px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.gngr-login-links
+a {
+  display: inline-block !important;
+  float: none !important;
+
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 13px !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+
+  color: #222 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.gngr-login-links
+a:first-child {
+  padding-left: 0 !important;
+}
+
+body.login.gngr-login-custom
+.widget.login
+.gngr-login-links
+a + a {
+  border-left: 1px solid #ccc !important;
+}
+
+/* SNS 디자인은 아임웹 기본값 유지 */
+body.login.gngr-login-custom
+.widget.login
+.sns_login_form {
+  margin: 0 !important;
+}
+
+/* 별도 텍스트 위젯 혜택 문구 */
+body.login
+.login-txt {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+
+font-size:12px;
+  margin-right: auto !important;
+  margin-left: auto !important;
+
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* ================================================
+   가입 방식 선택 페이지
+================================================ */
+
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+.widget.login {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* 전체 버튼 세로 배열 */
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+._sns_login_wrap,
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+.sns_login_form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--gngr-account-gap) !important;
+  margin: 0 !important;
+}
+
+/* 버튼 문단 기본 여백 제거 */
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+.sns_login_form
+> p,
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+._sns_login_wrap
+> p {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* '또는' 삭제 */
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+.divider {
+  display: none !important;
+}
+
+/* ID/PW 회원가입 */
+body.site_join_type_choice
+[data-widget-type="site_join_type_choice"]
+a.holder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  margin: 0 !important;
+
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #111 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+/* ================================================
+   신규회원 / 사업자 회원 선택 페이지
+================================================ */
+
+/* 전체 영역 */
+body.site_join_pattern_choice
+[data-widget-type="site_join_pattern_choice"]
+.widget.login {
+  width: 100% !important;
+  max-width: var(
+    --gngr-account-width,
+    420px
+  ) !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* 실제 버튼 그룹 */
+body.site_join_pattern_choice
+[data-widget-type="site_join_pattern_choice"]
+.btn-group-vertical {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(
+    --gngr-account-gap,
+    10px
+  ) !important;
+
+  width: 100% !important;
+}
+
+/* 신규회원 / 사업자 회원 버튼 */
+body.site_join_pattern_choice
+[data-widget-type="site_join_pattern_choice"]
+.btn-group-vertical
+> a.holder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 20px !important;
+
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #111 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+
+
+
+
+
+/* ================================================
+   모바일
+================================================ */
+
+@media (max-width: 767px) {
+  body.login.gngr-login-custom
+  .widget.login,
+  body.site_join_type_choice
+  [data-widget-type="site_join_type_choice"]
+  .widget.login {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding) !important;
+    padding-left: var(--gngr-account-mobile-padding) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.login.gngr-login-custom
+  .gngr-login-title {
+    margin-bottom: 18px !important;
+  }
+
+  body.login.gngr-login-custom
+  .gngr-login-links
+  a {
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+    font-size: 11px !important;
+  }
+
+  body.login.gngr-login-custom
+  .gngr-login-links
+  a:first-child {
+    padding-left: 0 !important;
+  }
+
+  body.login
+  .login-txt {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding) !important;
+    padding-left: var(--gngr-account-mobile-padding) !important;
+  }
+
+  /* 신규 사업자 모바일 */
+
+  body.site_join_pattern_choice
+  [data-widget-type="site_join_pattern_choice"]
+  .widget.login {
+    max-width: none !important;
+    padding-right: var(
+      --gngr-account-mobile-padding,
+      20px
+    ) !important;
+    padding-left: var(
+      --gngr-account-mobile-padding,
+      20px
+    ) !important;
+  }
+
+}
+</style>
+
+
+<script>
+(() => {
+  if (window.__gngrAccountPages) return;
+  window.__gngrAccountPages = true;
+
+  /*
+   * SNS 버튼의 실제 세로 규격을
+   * 다른 버튼에 복사
+   */
+  function syncButtonSize(source, targets) {
+    if (!source || !targets.length) return;
+
+    const properties = [
+      "height",
+      "min-height",
+      "padding-top",
+      "padding-bottom",
+      "line-height"
+    ];
+
+    function apply() {
+      if (!source.isConnected) return;
+
+      const sourceStyle =
+        getComputedStyle(source);
+
+      targets.forEach(target => {
+        if (!target) return;
+
+        properties.forEach(property => {
+          const value =
+            sourceStyle.getPropertyValue(
+              property
+            );
+
+          if (value) {
+            target.style.setProperty(
+              property,
+              value,
+              "important"
+            );
+          }
+        });
+      });
+    }
+
+    apply();
+    requestAnimationFrame(apply);
+
+    window.addEventListener(
+      "resize",
+      apply,
+      { passive: true }
+    );
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(apply)
+        .observe(source);
+    }
+  }
+
+  /*
+   * 늦게 생성되는 아임웹 위젯 대응
+   */
+  function retry(task, onFail) {
+    if (task()) return;
+
+    let count = 0;
+
+    const timer = setInterval(() => {
+      count += 1;
+
+      if (task()) {
+        clearInterval(timer);
+        return;
+      }
+
+      if (count >= 40) {
+        clearInterval(timer);
+        onFail?.();
+      }
+    }, 250);
+  }
+
+  /* ==============================================
+     로그인 페이지
+  ============================================== */
+
+  function setupLoginPage() {
+    const widget =
+      document.querySelector(
+        ".widget.login"
+      );
+
+    if (!widget) return false;
+
+    if (
+      widget.dataset.gngrCustom === "1"
+    ) {
+      document.body.classList.remove(
+        "gngr-login-fallback"
+      );
+
+      document.body.classList.add(
+        "gngr-login-custom"
+      );
+
+      return true;
+    }
+
+    const form =
+      widget.querySelector("form");
+
+    const loginButton =
+      form?.querySelector(
+        ".btn-primary"
+      );
+
+    const sns =
+      widget.querySelector(
+        ".sns_login_form"
+      );
+
+    const snsButton =
+      sns?.querySelector(
+        ".btn, a, button"
+      );
+
+    const oldLinks =
+      widget.querySelector(".over_h");
+
+    const signup =
+      oldLinks?.querySelector(
+        "a.float_l"
+      );
+
+    const finder =
+      oldLinks?.querySelector(
+        "a.float_r"
+      );
+
+    const guest =
+      widget.querySelector(
+        "a.non_btn"
+      );
+
+    if (
+      !form ||
+      !loginButton ||
+      !sns ||
+      !snsButton ||
+      !oldLinks ||
+      !signup ||
+      !finder ||
+      !guest
+    ) {
+      return false;
+    }
+
+    /* 제목 */
+    const title =
+      document.createElement("h1");
+
+    title.className =
+      "gngr-login-title";
+
+    title.textContent = "로그인";
+    widget.prepend(title);
+
+    /* 찾기·비회원 주문조회 */
+    const links =
+      document.createElement("div");
+
+    links.className =
+      "gngr-login-links";
+
+    finder.className =
+      "gngr-find-link";
+
+    finder.textContent =
+      "아이디 · 비밀번호 찾기";
+
+    guest.className =
+      "gngr-guest-link";
+
+    guest.textContent =
+      "비회원 주문조회";
+
+    links.append(finder, guest);
+    form.after(links);
+
+    /* SNS는 내부를 건드리지 않고 이동 */
+    links.after(sns);
+
+    /* 회원가입 */
+    const signupWrap =
+      document.createElement("div");
+
+    signupWrap.className =
+      "gngr-signup-wrap";
+
+    signup.className =
+      "gngr-signup-button";
+
+    signup.textContent = "회원가입";
+
+    signupWrap.appendChild(signup);
+    sns.after(signupWrap);
+
+    oldLinks.remove();
+
+    /* 비회원 링크가 있던 빈 문단 제거 */
+    const emptyParagraph =
+      widget.querySelector(
+        "p.txt_c.mb20"
+      );
+
+    if (
+      emptyParagraph &&
+      !emptyParagraph.textContent.trim()
+    ) {
+      emptyParagraph.remove();
+    }
+
+    syncButtonSize(
+      snsButton,
+      [loginButton, signup]
+    );
+
+    widget.dataset.gngrCustom = "1";
+
+    document.body.classList.remove(
+      "gngr-login-fallback"
+    );
+
+    document.body.classList.add(
+      "gngr-login-custom"
+    );
+
+    return true;
+  }
+
+  /* ==============================================
+     가입 방식 선택 페이지
+  ============================================== */
+
+  function setupJoinChoicePage() {
+    const root = document.querySelector(
+      '[data-widget-type="site_join_type_choice"]'
+    );
+
+    if (!root) return false;
+
+    if (
+      root.dataset.gngrCustom === "1"
+    ) {
+      return true;
+    }
+
+    const snsButton =
+      root.querySelector(
+        ".sns_login_form .btn"
+      );
+
+    const localButton =
+      root.querySelector(
+        "a.holder"
+      );
+
+    if (!snsButton || !localButton) {
+      return false;
+    }
+
+    syncButtonSize(
+      snsButton,
+      [localButton]
+    );
+
+    root.dataset.gngrCustom = "1";
+    return true;
+  }
+
+  function start() {
+    /* 로그인 */
+    if (
+      /^\/login\/?$/.test(
+        location.pathname
+      )
+    ) {
+      const fallbackTimer =
+        setTimeout(() => {
+          if (
+            !document.body.classList.contains(
+              "gngr-login-custom"
+            )
+          ) {
+            document.body.classList.add(
+              "gngr-login-fallback"
+            );
+          }
+        }, 5000);
+
+      retry(
+        () => {
+          const result =
+            setupLoginPage();
+
+          if (result) {
+            clearTimeout(
+              fallbackTimer
+            );
+          }
+
+          return result;
+        },
+        () => {
+          document.body.classList.add(
+            "gngr-login-fallback"
+          );
+        }
+      );
+    }
+
+    /* 가입 방식 선택 */
+    if (
+      document.body.classList.contains(
+        "site_join_type_choice"
+      )
+    ) {
+      retry(setupJoinChoicePage);
+    }
+  }
+
+  if (
+    document.readyState === "loading"
+  ) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      start,
+      { once: true }
+    );
+  } else {
+    start();
+  }
+})();
+</script>

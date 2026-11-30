@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""No third-party dependencies. Central IDs -> CSS/JS -> GitHub Pages."""
+import argparse
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = {
+    'common': ['common'],
+    'board': ['board'],
+    'menu': ['menu'],
+    'account': ['account'],
+    'curation': ['pages/curation'],
+    'about': ['pages/about'],
+    'product': ['pages/product-hidden', 'pages/product-recommendation',
+                'pages/product-accordion', 'pages/product-position'],
+}
+
+
+def render(text, config):
+    def replace(match):
+        key = match[1]
+        if key.startswith('text.'):
+            # Tokens appear inside JS quoted strings. Preserve escaping.
+            return json.dumps(config['text'][key[5:]], ensure_ascii=False)[1:-1]
+        return config['targets'][key]['id']
+    return re.sub(r'\{\{([A-Za-z][A-Za-z0-9_.]*)\}\}', replace, text)
+
+
+def build(site, out):
+    config = json.loads((ROOT / 'config' / f'{site}.json').read_text())
+    for key, target in config['targets'].items():
+        if not re.fullmatch(r'[sw][0-9a-f]{8,}', target['id']):
+            raise ValueError(f'Invalid ID for {key}: {target["id"]}')
+        if not target.get('name'):
+            raise ValueError(f'Missing readable name for {key}')
+    out.mkdir(parents=True, exist_ok=True)
+    assets = out / 'assets'
+    assets.mkdir(exist_ok=True)
+    manifest = {}
+    for module, sources in MODULES.items():
+        for extension in ('css', 'js'):
+            chunks = []
+            for source in sources:
+                if source == 'pages/product-hidden' and not config['product']['hideRecommendation']:
+                    continue
+                path = ROOT / 'src' / f'{source}.{extension}'
+                if path.exists():
+                    chunks.append(render(path.read_text(), config))
+            if not chunks:
+                continue
+            content = '\n\n'.join(chunks)
+            if re.search(r'\{\{[A-Za-z]', content):
+                raise ValueError(f'Unresolved token in {module}.{extension}')
+            # Fail a deployment if JS syntax is invalid.
+            if extension == 'js':
+                subprocess.run(['node', '--check', '-'], input=content, text=True, check=True)
+            digest = hashlib.sha256(content.encode()).hexdigest()[:12]
+            filename = f'{module}.{digest}.{extension}'
+            (assets / filename).write_text(content)
+            # Stable URLs for direct CSS/JS use are available as well.
+            (assets / f'{module}.{extension}').write_text(content)
+            manifest.setdefault(module, {})[extension] = filename
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    (out / '.nojekyll').touch()
+    shutil.copyfile(ROOT / 'scripts' / 'loader.js', out / 'loader.js')
+    make_index(out, config, manifest)
+    return manifest
+
+
+def make_index(out, config, manifest):
+    base = 'https://padoo-studio.github.io/gngr-custom/'
+    labels = {'common': '전체 공통 (가이드 표 포함)', 'board': '게시판',
+              'menu': '메뉴', 'account': '로그인·회원가입',
+              'curation': '큐레이션 페이지', 'about': '어바웃 페이지',
+              'product': '상품 상세 페이지'}
+    sections = []
+    for key, label in labels.items():
+        snippet = f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>'
+        sections.append(f'<section><h2>{html.escape(label)}</h2>'
+                        f'<p>해당 코드 위젯의 기존 CSS·JS를 제거한 후 아래 코드로 교체하세요.</p>'
+                        f'<pre><code>{html.escape(snippet)}</code></pre>'
+                        f'<button type="button" data-copy="{key}">연결 코드 복사</button>'
+                        f'<span role="status" id="copied-{key}"></span></section>')
+    rows = ''.join(f'<tr><td>{html.escape(key)}</td><td>{html.escape(t["name"])}</td>'
+                   f'<td><code>{html.escape(t["id"])}</code></td><td>{html.escape(t["module"])}</td></tr>'
+                   for key, t in config['targets'].items())
+    snippets = {key: f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>' for key in labels}
+    css = '''body{font:15px/1.65 system-ui,sans-serif;color:#222;background:#faf9f6;margin:0;padding:40px 24px}main{max-width:1050px;margin:auto}h1{font-size:28px}h2{font-size:18px}section{background:white;border:1px solid #ddd;padding:22px;margin:18px 0;border-radius:8px}pre{overflow:auto;padding:16px;background:#f3f3f3;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}button{padding:9px 15px;background:#222;color:white;border:0;border-radius:4px;cursor:pointer}a{color:#a6302b}.table-wrap{overflow:auto}li{margin:8px 0}small{color:#666}'''
+    text = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNGR 코드 연결 안내</title><style>{css}</style><main>
+<h1>GNGR 코드 연결 안내</h1><p>코드는 GitHub에서 수정하고, 아임웹에는 아래 연결 코드만 넣습니다.</p>
+<p><a href="https://github.com/padoo-studio/gngr-custom">GitHub 저장소</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/config/kr.json">섹션·위젯 ID 설정</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/README.md">수정·복제·복구 설명</a></p>
+<section><h2>적용 순서</h2><ol><li>아임웹 현재 코드를 별도로 백업합니다.</li><li>‘전체 코드 - 리뉴얼’ 위젯을 ‘전체 공통’ 연결 코드로 교체하고, 기존 ‘공통 코드’ 위젯은 비웁니다.</li><li>게시판·메뉴·로그인은 각각 해당 연결 코드로 교체합니다. 기존 적용 위치와 범위를 유지하세요.</li><li>큐레이션·어바웃은 각 페이지에만 연결합니다. 가이드 페이지의 표 CSS는 공통에 포함됐으므로 삭제합니다.</li><li>상품 상세의 전달한 코드 위젯들은 ‘상품 상세’ 연결 코드 하나로 합칩니다. 상품 설명·아코디언 HTML은 유지하세요.</li><li>PC 화면과 상품 옵션·결제·구매평·로그인 동작을 확인한 뒤 게시합니다.</li></ol>
+<p>모바일 전용 리뉴얼은 아직 진행하지 않았습니다. 기존 모바일 규칙은 보존했습니다. 추천상품 섹션은 숨김 상태이며, 비활성 상세 리뉴얼 코드는 원본에만 보관했습니다.</p></section>
+{''.join(sections)}<section><h2>섹션·위젯 ID 목록</h2><p>이름이 불확실한 항목은 ‘확인 필요’로 표시했습니다. 글로벌 복제 시 ID와 표시 문구를 사이트 설정에서 바꾸세요.</p><div class="table-wrap"><table><thead><tr><th>관리 키</th><th>영역 이름·용도</th><th>ID</th><th>모듈</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<small>자동 문법 검사 완료. 실제 아임웹 관리자 적용·결제 흐름 검증은 연결 후 필요합니다.</small></main>
+<script>const snippets={json.dumps(snippets, ensure_ascii=False)};document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(snippets[button.dataset.copy]);document.getElementById('copied-'+button.dataset.copy).textContent=' 복사했습니다';}}catch{{document.getElementById('copied-'+button.dataset.copy).textContent=' 위 코드를 직접 복사해주세요';}}}}));</script></html>'''
+    (out / 'index.html').write_text(text)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--site', default='kr')
+    parser.add_argument('--out', default='dist')
+    args = parser.parse_args()
+    build(args.site, ROOT / args.out)

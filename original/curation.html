@@ -1,0 +1,46 @@
+<style>
+/* 메뉴 경로 > 화살표 크기 */
+.doz_sys [data-widget-type="sub_menu"] .h-menu-type5 li::before { font-size:9px!important; position:relative; top:-0.5px!important; -webkit-text-stroke:0.4px currentColor; }
+@media (min-width:992px) {
+  .doz_sys .gngr-paired-gallery .img_wrap { height:var(--gngr-pair-height)!important; min-height:var(--gngr-pair-height)!important; max-height:none!important; aspect-ratio:auto!important; box-sizing:border-box!important; background-size:cover!important; background-position:center!important; }
+  .doz_sys .gngr-paired-gallery .text_wrap { height:var(--gngr-pair-height)!important; box-sizing:border-box!important; }
+}
+</style>
+<script>
+(() => {
+  function init() {
+    const desktop = window.matchMedia('(min-width: 992px)');
+    const pairs = [];
+    document.querySelectorAll('[doz_type="row"]').forEach(row => {
+      const columns = [...row.children].filter(child => child.matches('[doz_type="grid"]'));
+      const widgets = columns.flatMap(column => [...column.children].filter(child => child.matches('[doz_type="widget"]')).flatMap(widget => [...widget.children].filter(child => child.matches('[data-widget-type]'))));
+      const gallery = widgets.find(widget => widget.matches('[data-widget-type="gallery2"]'));
+      const showcase = widgets.find(widget => widget.matches('[data-widget-type="shop_showcase"]'));
+      if (!gallery || !showcase || gallery.querySelectorAll('.item_gallary').length !== 1) return;
+      pairs.push({gallery, showcase});
+    });
+    if (!pairs.length) return;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      pairs.forEach(({gallery, showcase}) => {
+        const height = showcase.getBoundingClientRect().height;
+        const enabled = desktop.matches && height > 0;
+        gallery.classList.toggle('gngr-paired-gallery', enabled);
+        if (enabled) gallery.style.setProperty('--gngr-pair-height', `${height}px`);
+        else gallery.style.removeProperty('--gngr-pair-height');
+      });
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    const observer = new ResizeObserver(schedule);
+    pairs.forEach(({showcase}) => observer.observe(showcase));
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule, {once:true});
+    desktop.addEventListener('change', schedule);
+    document.fonts?.ready.then(schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
+</script>
