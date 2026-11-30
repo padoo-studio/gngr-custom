@@ -1,5 +1,5 @@
 /* ================================================
-   1. 어바웃 — 섹션 등록·지도·갤러리 높이 동기화
+   1. 어바웃 — 섹션 등록·플래그십 갤러리 높이 동기화
 ================================================ */
 (() => {
   /* ==================================================
@@ -86,6 +86,11 @@
       .filter(Boolean);
 
     targets.forEach((section) => section.classList.add('gngr-about-section'));
+    // 이전 코드가 남긴 공통 높이 변수는 모든 화면 폭에서 제거.
+    targets.forEach((section) => {
+      section.style.removeProperty('--gngr-about-section-height');
+      section.style.removeProperty('--gngr-map-height');
+    });
 
     const flagship = document.getElementById(sections.flagship);
     const stockists = document.getElementById(sections.stockists);
@@ -111,11 +116,6 @@
       galleryWidget.classList.remove('gngr-about-gallery');
       galleryWidget.style.removeProperty('--gngr-about-gallery-height');
 
-      targets.forEach((section) => {
-        section.style.removeProperty('--gngr-map-height');
-        section.style.removeProperty('--gngr-about-section-height');
-      });
-
       lastGalleryHeight = '';
       return;
     }
@@ -133,8 +133,6 @@
 
     setVariable(galleryWidget, '--gngr-about-gallery-height', galleryValue);
     galleryWidget.classList.add('gngr-about-gallery');
-
-    if (stockists) setVariable(stockists, '--gngr-map-height', galleryValue);
 
     const changed = galleryValue !== lastGalleryHeight;
     lastGalleryHeight = galleryValue;

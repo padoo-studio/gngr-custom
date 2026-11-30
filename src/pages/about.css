@@ -51,6 +51,7 @@
 
 @media (min-width: 992px) {
   /* 설명글 높이에 맞춘 갤러리 */
+  .gngr-about-gallery > [data-widget-type='gallery2'] > ._gallery_wrap,
   .gngr-about-gallery .gallery2,
   .gngr-about-gallery .owl-stage-outer,
   .gngr-about-gallery .owl-stage,
