@@ -8,8 +8,8 @@
 
 1. 기존 아임웹 코드 위젯을 별도 백업합니다.
 2. **전체 코드 - 리뉴얼** 위젯은 안내 페이지의 `common` 연결 코드로 교체합니다. 기존 **공통 코드** 위젯은 비웁니다.
-3. **게시판 / 메뉴 / 로그인**은 기존 적용 위치에서 각각 `board / menu / account` 연결 코드로 교체합니다. 기존 적용 범위를 유지합니다.
-4. **큐레이션 / 어바웃**은 해당 페이지에서만 `curation / about` 연결 코드를 넣습니다.
+3. **게시판은 common에 포함**됐으므로 기존 board 연결 코드를 제거합니다. 메뉴 / 로그인은 각각 `menu / account`로 별도 연결합니다.
+4. **큐레이션은 사이트에 직접 유지**합니다. curation 외부 연결은 제거하고 원래 페이지 코드를 사용합니다. 경로 화살표 CSS는 common으로 이동했으므로 중복 부분은 제거할 수 있습니다. `site-inline/curation.html`에 직접 삽입용 코드가 있습니다. 어바웃은 해당 페이지에 about을 연결합니다.
 5. **가이드**의 표 스타일은 common에 포함되어 있으므로 페이지의 기존 표 CSS를 제거합니다. 표 HTML과 `gngr-repair-table`, `gngr-repair-table-wrap` 클래스는 유지합니다.
 6. **상품 상세**는 전달한 숨김·추천상품·아코디언 스타일/동작·위치 이동 코드들을 `product` 연결 코드 하나로 교체합니다. 상품 설명·아코디언 HTML은 유지합니다. 추천상품은 현재 숨김 유지입니다.
 7. 아임웹 미리보기에서 확인 후 게시합니다. 모바일 전용 리뉴얼 작업은 아직 하지 않았습니다.
@@ -17,6 +17,7 @@
 ```html
 <!-- 전체 공통 CSS: 사이트 헤더 코드에 권장 -->
 <link rel="stylesheet" href="https://padoo-studio.github.io/gngr-custom/assets/common.css">
+<script src="https://padoo-studio.github.io/gngr-custom/assets/common.js" defer></script>
 ```
 
 안내 페이지의 최신 연결 코드는 CSS와 JS를 직접 연결합니다. 첫 화면 디자인에 필요한 전체 공통·게시판·메뉴·로그인 CSS는 기존과 동일한 적용 범위의 헤더 코드에 넣는 것을 권장합니다. 페이지별 CSS는 해당 페이지 헤더 또는 맨 위 코드 위젯에 넣습니다. JS는 각 영역에 defer로 연결합니다. 이전 loader.js 연결 코드는 제거한 후 교체하세요. 새 직접 연결 코드를 중복 삽입하지 마세요.
@@ -30,11 +31,11 @@
 | 파일 | 역할 |
 |---|---|
 | `config/kr.json` | 실제 섹션·위젯 ID, 이름, 번역 문구, 추천상품 숨김 설정 |
-| `src/common.css` | 전체 공통·가이드 표 |
-| `src/board.css`, `src/board.js` | 게시판 |
+| `src/common.css` | 전체 공통·가이드 표·페이지 메뉴 경로 화살표 |
+| `src/board.css`, `src/board.js` | 게시판 소스 — common에 자동 합침 |
 | `src/menu.css`, `src/menu.js` | PC 메가메뉴 |
 | `src/account.css`, `src/account.js` | 로그인·회원가입 |
-| `src/pages/curation.*` | 큐레이션 |
+| `site-inline/curation.html` | 큐레이션 페이지 직접 삽입용 보관본 |
 | `src/pages/about.*` | 어바웃 |
 | `src/pages/product-*` | 상품 상세의 기능별 코드 |
 | `original/` | 전달받은 원본·비활성 코드 보관. 배포하지 않음 |
@@ -88,3 +89,5 @@ JS 문자열에서도 `'{{newSection}}'` 또는 `'#{{newSection}}'`로 참조합
 문제가 있으면 아임웹 위젯을 백업 코드로 되돌립니다. 외부 코드만 되돌리려면 GitHub에서 해당 변경을 되돌리는 커밋을 저장하고 배포 완료를 기다립니다.
 
 로컬 빌드: `python3 scripts/build.py` (Python 3, Node 필요). 선택 QA: `npm install` 후 `npm test`.
+
+기존 `data-gngr-module="common"` 연결은 계속 지원되며 게시판까지 함께 적용됩니다. 기존 board 로더를 함께 둬도 common으로 통합해 중복 실행을 막지만, 사용하지 않는 연결 코드는 제거하세요. 안내 페이지에서는 신규 board·curation 연결을 제공하지 않습니다. 이전 직접 board.css/board.js URL은 호환성을 위해 유지합니다.

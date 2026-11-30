@@ -1,13 +1,7 @@
 /* ================================================
-   1. 큐레이션 — 경로 화살표·PC 갤러리 높이
+   1. 큐레이션 — PC 갤러리 높이
 ================================================ */
-/* 메뉴 경로 > 화살표 크기 */
-.doz_sys [data-widget-type='sub_menu'] .h-menu-type5 li::before {
-  font-size: 9px !important;
-  position: relative;
-  top: -0.5px !important;
-  -webkit-text-stroke: 0.4px currentColor;
-}
+
 @media (min-width: 992px) {
   .doz_sys .gngr-paired-gallery .img_wrap {
     height: var(--gngr-pair-height) !important;

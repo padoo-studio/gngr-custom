@@ -75,7 +75,10 @@ async function main() {
     await pause(0);
     assert(copied.includes('assets/common.css'));
     assert(!copied.includes('loader.js')); 
-    assert(copied.startsWith('<link rel="stylesheet"')); 
+    assert(copied.startsWith('<link rel="stylesheet"'));
+    assert(copied.includes('assets/common.js'));
+    assert(generated('common', 'js').includes('__gngrBoardCustom'));
+    assert(generated('common', 'css').includes('-webkit-text-stroke: 0.4px'));  
     assert(dom.window.document.querySelector('#copied-common').textContent.includes('복사했습니다'));
     dom.window.close();
     passed('connection guide copies a direct stylesheet URL without the deferred loader');
@@ -221,8 +224,9 @@ async function main() {
     const links = [...dom.window.document.querySelectorAll('link[rel="stylesheet"]')].map(
       (node) => node.href.split('/').pop().split('.')[0],
     );
-    assert.deepEqual(links, ['common', 'board', 'menu']);
-    assert.equal(calls.board, 1);
+    assert.deepEqual(links, ['common', 'menu']);
+    assert.equal(calls.common, 1);
+    assert.equal(calls.board, undefined);
     assert.equal(calls.menu, 1);
     assert.equal(fetches, 0);
     assert.equal(errors.length, 0);

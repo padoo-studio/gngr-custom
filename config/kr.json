@@ -34,12 +34,12 @@
     "boardNavigation": {
       "id": "w2021032650ed9a6786aca",
       "name": "게시판 코드에서 참조한 메뉴 위젯 (이름 확인 필요)",
-      "module": "board"
+      "module": "common"
     },
     "boardGap": {
       "id": "s2026111805771c096f598",
       "name": "게시글과 푸터 사이 숨김 섹션",
-      "module": "board"
+      "module": "common"
     },
     "aboutBrand": {
       "id": "s20261119acf9993bd6910",

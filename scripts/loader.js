@@ -5,7 +5,7 @@
 (() => {
   const entry = document.currentScript;
   if (!entry?.src) return;
-  const modules = (entry.dataset.gngrModule || '').split(/[\s,]+/).filter(Boolean);
+  const modules = (entry.dataset.gngrModule || '').split(/[\s,]+/).filter(Boolean).map(module => module === 'board' ? 'common' : module);
   const base = new URL('./', entry.src).href;
   const state = (window.__gngrAssets ||= { bases: new Map(), modules: new Map() });
   const report = (error) => console.error('[GNGR 코드 연결]', error);

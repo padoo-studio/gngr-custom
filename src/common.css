@@ -757,3 +757,14 @@ table.gngr-repair-table.tableHorizontal td {
 .gngr-repair-table th:nth-child(4) {
   width: 20%;
 }
+
+/* ================================================
+   13. 페이지 메뉴 위젯 — 경로 화살표 크기
+================================================ */
+/* 페이지 메뉴 위젯 경로 > 화살표 크기 */
+.doz_sys [data-widget-type='sub_menu'] .h-menu-type5 li::before {
+  font-size: 9px !important;
+  position: relative;
+  top: -0.5px !important;
+  -webkit-text-stroke: 0.4px currentColor;
+}
