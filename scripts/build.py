@@ -82,7 +82,7 @@ def make_index(out, config, manifest, site):
     sections = []
     for key, label in labels.items():
         snippet = f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>'
-        sections.append(f'<section><h2>{html.escape(label)}</h2>'
+        sections.append(f'<section id="{key}"><h2>{html.escape(label)}</h2>'
                         f'<p>해당 코드 위젯의 기존 CSS·JS를 제거한 후 아래 코드로 교체하세요.</p>'
                         f'<pre><code>{html.escape(snippet)}</code></pre>'
                         f'<button type="button" data-copy="{key}">연결 코드 복사</button>'

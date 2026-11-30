@@ -61,6 +61,25 @@ async function main() {
   assert(!generated('product', 'js').includes('gngr-image-scale'));
   passed('guide rules are class-scoped; disabled product overhaul is excluded');
 
+  {
+    let copied;
+    const dom = new JSDOM(read('dist/index.html'), {
+      runScripts: 'dangerously',
+      beforeParse(w) {
+        Object.defineProperty(w.navigator, 'clipboard', {
+          value: {writeText: async value => { copied = value; }}
+        });
+      }
+    });
+    dom.window.document.querySelector('[data-copy="common"]').click();
+    await pause(0);
+    assert(copied.includes('data-gngr-module="common"'));
+    assert(copied.endsWith('</script>'));
+    assert(dom.window.document.querySelector('#copied-common').textContent.includes('복사했습니다'));
+    dom.window.close();
+    passed('connection guide copy button returns the complete script tag');
+  }
+
   const accordion = `<div class="accordion"><div class="accordion-title" id="outside">Other widget</div><div></div></div>
     <div id="prod_detail"><form id="prod_goods_form"><div class="goods_summary"><div class="accordion accordion-bj" id="accordion">
     <div class="accordion-wrap"><div class="accordion-title" id="first">First</div><div class="accordion-body"></div></div>
