@@ -768,3 +768,19 @@ table.gngr-repair-table.tableHorizontal td {
   top: -0.5px !important;
   -webkit-text-stroke: 0.4px currentColor;
 }
+
+/* ================================================
+   14. 경로형 페이지 메뉴 — 활성 항목 밑줄 숨김
+================================================ */
+.nav.sub-menu.sub_menu_hide.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  :is(a.active, a.active-real, li.active > a, li.active-real > a) {
+  border-bottom-color: transparent !important;
+  text-decoration: none !important;
+}
+
+.nav.sub-menu.sub_menu_hide.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  :is(a.active, a.active-real, li.active > a, li.active-real > a)
+  .plain_name::after {
+  display: none !important;
+  transform: scaleX(0) !important;
+}
