@@ -73,11 +73,12 @@ async function main() {
     });
     dom.window.document.querySelector('[data-copy="common"]').click();
     await pause(0);
-    assert(copied.includes('data-gngr-module="common"'));
-    assert(copied.endsWith('</script>'));
+    assert(copied.includes('assets/common.css'));
+    assert(!copied.includes('loader.js')); 
+    assert(copied.startsWith('<link rel="stylesheet"')); 
     assert(dom.window.document.querySelector('#copied-common').textContent.includes('복사했습니다'));
     dom.window.close();
-    passed('connection guide copy button returns the complete script tag');
+    passed('connection guide copies a direct stylesheet URL without the deferred loader');
   }
 
   const accordion = `<div class="accordion"><div class="accordion-title" id="outside">Other widget</div><div></div></div>
@@ -177,7 +178,7 @@ async function main() {
         requestInterceptor(async (request) => {
           const url = request.url;
           if (url.endsWith('loader.js'))
-            return new Response(read('scripts/loader.js'), {
+            return new Response(read('dist/loader.js'), {
               headers: { 'Content-Type': 'application/javascript' },
             });
           const file = new URL(url).pathname.split('/').pop();
@@ -217,17 +218,17 @@ async function main() {
       },
     });
     await pause(180);
-    const links = [...dom.window.document.querySelectorAll('link')].map(
+    const links = [...dom.window.document.querySelectorAll('link[rel="stylesheet"]')].map(
       (node) => node.href.split('/').pop().split('.')[0],
     );
     assert.deepEqual(links, ['common', 'board', 'menu']);
     assert.equal(calls.board, 1);
     assert.equal(calls.menu, 1);
-    assert.equal(fetches, 1);
+    assert.equal(fetches, 0);
     assert.equal(errors.length, 0);
     dom.window.close();
     passed(
-      'loader deduplicates modules/manifest and preserves CSS order despite delayed responses',
+      'loader avoids manifest requests, deduplicates modules, and preserves CSS order',
     );
   }
   console.log(`${checks} checks passed.`);

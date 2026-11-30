@@ -1,6 +1,6 @@
 /* ================================================
    1. 아임웹 연결 — 모듈별 CSS·JS 한 번만 로드
-   manifest는 매 방문 확인, 실제 파일은 내용별 주소로 캐시.
+   파일 목록은 배포 시 내장. CSS와 JS 다운로드를 미리 시작.
 ================================================ */
 (() => {
   const entry = document.currentScript;
@@ -9,23 +9,8 @@
   const base = new URL('./', entry.src).href;
   const state = (window.__gngrAssets ||= { bases: new Map(), modules: new Map() });
   const report = (error) => console.error('[GNGR 코드 연결]', error);
-  function getManifest() {
-    if (!state.bases.has(base)) {
-      state.bases.set(
-        base,
-        fetch(new URL('manifest.json', base), { cache: 'no-store' })
-          .then((response) => {
-            if (!response.ok) throw new Error(`배포 목록 응답 ${response.status}`);
-            return response.json();
-          })
-          .catch((error) => {
-            state.bases.delete(base);
-            throw error;
-          }),
-      );
-    }
-    return state.bases.get(base);
-  }
+  const manifest = /* GNGR_MANIFEST */ {};
+  function getManifest() { return Promise.resolve(manifest); }
   function load(url, type) {
     return new Promise((resolve, reject) => {
       const node = document.createElement(type === 'css' ? 'link' : 'script');
@@ -60,6 +45,13 @@
         );
         if (after) after.before(slot);
         else document.head.append(slot);
+        if (files.js) {
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'script';
+          preload.href = new URL('assets/' + files.js, base).href;
+          document.head.append(preload);
+        }
         if (files.css) {
           await new Promise((resolve, reject) => {
             const link = document.createElement('link');

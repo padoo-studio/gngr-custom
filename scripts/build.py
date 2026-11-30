@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """No third-party dependencies. Central IDs -> CSS/JS -> GitHub Pages."""
 import argparse
 import hashlib
@@ -68,7 +69,8 @@ def build(site, out):
             manifest.setdefault(module, {})[extension] = filename
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     (out / '.nojekyll').touch()
-    shutil.copyfile(ROOT / 'scripts' / 'loader.js', out / 'loader.js')
+    loader = (ROOT / 'scripts' / 'loader.js').read_text().replace('/* GNGR_MANIFEST */ {}', json.dumps(manifest))
+    (out / 'loader.js').write_text(loader)
     make_index(out, config, manifest, site)
     return manifest
 
@@ -79,9 +81,17 @@ def make_index(out, config, manifest, site):
               'menu': '메뉴', 'account': '로그인·회원가입',
               'curation': '큐레이션 페이지', 'about': '어바웃 페이지',
               'product': '상품 상세 페이지'}
+    snippets = {}
+    for key, files in manifest.items():
+        tags = []
+        if 'css' in files:
+            tags.append(f'<link rel="stylesheet" href="{base}assets/{key}.css">')
+        if 'js' in files:
+            tags.append(f'<script src="{base}assets/{key}.js" defer></script>')
+        snippets[key] = '\n'.join(tags)
     sections = []
     for key, label in labels.items():
-        snippet = f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>'
+        snippet = snippets[key]
         sections.append(f'<section id="{key}"><h2>{html.escape(label)}</h2>'
                         f'<p>해당 코드 위젯의 기존 CSS·JS를 제거한 후 아래 코드로 교체하세요.</p>'
                         f'<pre><code>{html.escape(snippet)}</code></pre>'
@@ -90,13 +100,12 @@ def make_index(out, config, manifest, site):
     rows = ''.join(f'<tr><td>{html.escape(key)}</td><td>{html.escape(t["name"])}</td>'
                    f'<td><code>{html.escape(t["id"])}</code></td><td>{html.escape(t["module"])}</td></tr>'
                    for key, t in config['targets'].items())
-    snippets = {key: f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>' for key in labels}
     snippets_json = json.dumps(snippets, ensure_ascii=False).replace('<', '\\u003c')
     css = '''body{font:15px/1.65 system-ui,sans-serif;color:#222;background:#faf9f6;margin:0;padding:40px 24px}main{max-width:1050px;margin:auto}h1{font-size:28px}h2{font-size:18px}section{background:white;border:1px solid #ddd;padding:22px;margin:18px 0;border-radius:8px}pre{overflow:auto;padding:16px;background:#f3f3f3;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}button{padding:9px 15px;background:#222;color:white;border:0;border-radius:4px;cursor:pointer}a{color:#a6302b}.table-wrap{overflow:auto}li{margin:8px 0}small{color:#666}'''
     text = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNGR 코드 연결 안내</title><style>{css}</style><main>
 <h1>GNGR 코드 연결 안내</h1><p>코드는 GitHub에서 수정하고, 아임웹에는 아래 연결 코드만 넣습니다.</p>
 <p><a href="https://github.com/padoo-studio/gngr-custom">GitHub 저장소</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/config/kr.json">섹션·위젯 ID 설정</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/README.md">수정·복제·복구 설명</a></p>
-<section><h2>적용 순서</h2><ol><li>아임웹 현재 코드를 별도로 백업합니다.</li><li>‘전체 코드 - 리뉴얼’ 위젯을 ‘전체 공통’ 연결 코드로 교체하고, 기존 ‘공통 코드’ 위젯은 비웁니다.</li><li>게시판·메뉴·로그인은 각각 해당 연결 코드로 교체합니다. 기존 적용 위치와 범위를 유지하세요.</li><li>큐레이션·어바웃은 각 페이지에만 연결합니다. 가이드 페이지의 표 CSS는 공통에 포함됐으므로 삭제합니다.</li><li>상품 상세의 전달한 코드 위젯들은 ‘상품 상세’ 연결 코드 하나로 합칩니다. 상품 설명·아코디언 HTML은 유지하세요.</li><li>PC 화면과 상품 옵션·결제·구매평·로그인 동작을 확인한 뒤 게시합니다.</li></ol>
+<section><h2>적용 순서</h2><p><strong>첫 화면 스타일 지연을 줄이려면 전체 공통 CSS는 사이트 헤더 코드에 넣으세요.</strong> 페이지별 CSS는 해당 페이지 헤더를 사용할 수 있으면 헤더에, 그렇지 않으면 페이지 맨 위 코드 위젯에 넣습니다. 새 연결 코드는 CSS·JS 직접 연결 방식입니다. 이전 loader.js 연결 코드는 제거하고 교체하세요.</p><ol><li>아임웹 현재 코드를 별도로 백업합니다.</li><li>‘전체 코드 - 리뉴얼’ 위젯을 ‘전체 공통’ 연결 코드로 교체하고, 기존 ‘공통 코드’ 위젯은 비웁니다.</li><li>게시판·메뉴·로그인은 각각 해당 연결 코드로 교체합니다. 기존 적용 위치와 범위를 유지하세요.</li><li>큐레이션·어바웃은 각 페이지에만 연결합니다. 가이드 페이지의 표 CSS는 공통에 포함됐으므로 삭제합니다.</li><li>상품 상세의 전달한 코드 위젯들은 ‘상품 상세’ 연결 코드 하나로 합칩니다. 상품 설명·아코디언 HTML은 유지하세요.</li><li>PC 화면과 상품 옵션·결제·구매평·로그인 동작을 확인한 뒤 게시합니다.</li></ol>
 <p>모바일 전용 리뉴얼은 아직 진행하지 않았습니다. 기존 모바일 규칙은 보존했습니다. 추천상품 섹션은 숨김 상태이며, 비활성 상세 리뉴얼 코드는 원본에만 보관했습니다.</p></section>
 {''.join(sections)}<section><h2>섹션·위젯 ID 목록</h2><p>이름이 불확실한 항목은 ‘확인 필요’로 표시했습니다. 글로벌 복제 시 ID와 표시 문구를 사이트 설정에서 바꾸세요.</p><div class="table-wrap"><table><thead><tr><th>관리 키</th><th>영역 이름·용도</th><th>ID</th><th>모듈</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <small>자동 문법 검사 완료. 실제 아임웹 관리자 적용·결제 흐름 검증은 연결 후 필요합니다.</small></main>

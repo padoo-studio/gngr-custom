@@ -15,11 +15,13 @@
 7. 아임웹 미리보기에서 확인 후 게시합니다. 모바일 전용 리뉴얼 작업은 아직 하지 않았습니다.
 
 ```html
-<!-- 전체 공통 예시. 모듈명만 해당 위치에 맞춰 변경 -->
-<script src="https://padoo-studio.github.io/gngr-custom/loader.js" data-gngr-module="common" defer></script>
+<!-- 전체 공통 CSS: 사이트 헤더 코드에 권장 -->
+<link rel="stylesheet" href="https://padoo-studio.github.io/gngr-custom/assets/common.css">
 ```
 
-`common`, `board`, `menu`, `account`, `curation`, `about`, `product`를 지원합니다. 각각 별도 코드 위젯에 넣어도 되고, 동일한 적용 범위라면 `data-gngr-module="common board menu account"`처럼 한 번에 넣어도 됩니다. 중복 연결은 한 페이지에서 한 번만 실행합니다.
+안내 페이지의 최신 연결 코드는 CSS와 JS를 직접 연결합니다. 첫 화면 디자인에 필요한 전체 공통·게시판·메뉴·로그인 CSS는 기존과 동일한 적용 범위의 헤더 코드에 넣는 것을 권장합니다. 페이지별 CSS는 해당 페이지 헤더 또는 맨 위 코드 위젯에 넣습니다. JS는 각 영역에 defer로 연결합니다. 이전 loader.js 연결 코드는 제거한 후 교체하세요. 새 직접 연결 코드를 중복 삽입하지 마세요.
+
+이전 loader.js 방식도 계속 지원하며, 파일 목록을 내장하고 JS를 미리 다운로드하도록 개선했습니다. 다만 defer 로더에서 CSS를 뒤늦게 찾는 구조이므로 첫 화면에는 직접 CSS 연결을 권장합니다.
 
 기존 CSS·JS를 남긴 채 연결 코드를 추가하면 충돌·중복 실행이 생길 수 있습니다. **교체** 방식으로 적용합니다.
 
