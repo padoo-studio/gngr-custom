@@ -810,8 +810,8 @@ table.gngr-repair-table.tableHorizontal td {
     padding-right: 0 !important;
   }
 
-  #doz_body .visual_section .gngr-main-visual__text {
-    padding-left: 15px !important;
-    padding-right: 15px !important;
-  }
+.gngr-main-visual__text {
+  padding: 30px 0px 30px;
+  text-align: left;
+}
 }
