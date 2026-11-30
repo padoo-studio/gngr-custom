@@ -5,7 +5,7 @@
 (() => {
   const entry = document.currentScript;
   if (!entry?.src) return;
-  const modules = (entry.dataset.gngrModule || '').split(/[\s,]+/).filter(Boolean).map(module => module === 'board' ? 'common' : module);
+  const modules = (entry.dataset.gngrModule || '').split(/[\s,]+/).filter(Boolean);
   const base = new URL('./', entry.src).href;
   const state = (window.__gngrAssets ||= { bases: new Map(), modules: new Map() });
   const report = (error) => console.error('[GNGR 코드 연결]', error);
@@ -36,8 +36,8 @@
       .then(async (manifest) => {
         const files = manifest[module];
         if (!files) throw new Error(`알 수 없는 모듈: ${module}`);
-        // 공통 -> 게시판 -> 메뉴 순으로 CSS 우선순위를 고정.
-        const order = ['common', 'board', 'menu', 'account', 'curation', 'about', 'product'];
+        // 남아 있는 외부 모듈의 CSS 우선순위를 고정.
+        const order = ['menu', 'account', 'curation', 'about', 'product'];
         const slot = document.createElement('meta');
         slot.dataset.gngrSlot = module;
         const after = [...document.head.querySelectorAll('meta[data-gngr-slot]')].find(

@@ -24,6 +24,6 @@ try:
         for target in config['targets'].values():
             assert target['id'] in contents, f'Missing replacement: {target["id"]}'
         assert kr_path.read_bytes() == original
-    print('PASS global-site copy replaces all 14 IDs and escapes translations; KR unchanged')
+    print(f'PASS global-site copy replaces all {len(old_ids)} remaining IDs and escapes translations; KR unchanged')
 finally:
     (ROOT / 'config' / f'{site}.json').unlink()

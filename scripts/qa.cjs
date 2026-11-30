@@ -45,21 +45,9 @@ async function main() {
   }
   passed('all compiled CSS parses; no unresolved ID/text tokens');
 
-  const common = postcss.parse(
-    generated('common', 'css')
-      .split('가이드 — 수리 안내 표')[1]
-      .split('*/')
-      .slice(1)
-      .join('*/'),
-  );
-  common.walkRules((rule) => {
-    if (rule.selector.includes('gngr-repair-table')) {
-      for (const selector of rule.selectors) assert(selector.includes('gngr-repair-table'));
-    }
-  });
   assert(generated('product', 'css').includes('display: none !important'));
   assert(!generated('product', 'js').includes('gngr-image-scale'));
-  passed('guide rules are class-scoped; disabled product overhaul is excluded');
+  passed('disabled product overhaul remains excluded');
 
   {
     let copied;
@@ -71,15 +59,13 @@ async function main() {
         });
       }
     });
-    dom.window.document.querySelector('[data-copy="common"]').click();
+    dom.window.document.querySelector('[data-copy="menu"]').click();
     await pause(0);
-    assert(copied.includes('assets/common.css'));
+    assert(copied.includes('assets/menu.css'));
     assert(!copied.includes('loader.js')); 
     assert(copied.startsWith('<link rel="stylesheet"'));
-    assert(copied.includes('assets/common.js'));
-    assert(generated('common', 'js').includes('__gngrBoardCustom'));
-    assert(generated('common', 'css').includes('-webkit-text-stroke: 0.4px'));  
-    assert(dom.window.document.querySelector('#copied-common').textContent.includes('복사했습니다'));
+    assert(copied.includes('assets/menu.js'));
+    assert(dom.window.document.querySelector('#copied-menu').textContent.includes('복사했습니다'));
     dom.window.close();
     passed('connection guide copies a direct stylesheet URL without the deferred loader');
   }
@@ -202,7 +188,7 @@ async function main() {
     const errors = [];
     virtualConsole.on('error', (...args) => errors.push(args));
     virtualConsole.on('jsdomError', (error) => errors.push(error));
-    const tags = ['menu', 'board', 'common', 'board']
+    const tags = ['account', 'menu', 'account']
       .map(
         (module) =>
           `<script src="https://assets.example/loader.js" data-gngr-module="${module}"></script>`,
@@ -224,8 +210,8 @@ async function main() {
     const links = [...dom.window.document.querySelectorAll('link[rel="stylesheet"]')].map(
       (node) => node.href.split('/').pop().split('.')[0],
     );
-    assert.deepEqual(links, ['common', 'menu']);
-    assert.equal(calls.common, 1);
+    assert.deepEqual(links, ['menu', 'account']);
+    assert.equal(calls.account, 1);
     assert.equal(calls.board, undefined);
     assert.equal(calls.menu, 1);
     assert.equal(fetches, 0);
