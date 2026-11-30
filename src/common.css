@@ -365,117 +365,120 @@ span.more__link {
   scale: 0.95 !important;
 }
 
-/* 상품 정보 배열 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  > a {
-  display: flex !important;
-  flex-direction: column !important;
-}
+/* PC에서만 상품명·가격·컬러칩 배열 변경 */
+@media (min-width: 992px) {
+  /* 상품 정보 배열 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    > a {
+    display: flex !important;
+    flex-direction: column !important;
+  }
 
-/* 상품명 왼쪽 / 가격 오른쪽 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay {
-  order: 0;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 8px 12px;
-}
+  /* 상품명 왼쪽 / 가격 오른쪽 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay {
+    order: 0;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
 
-/* 상품명 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay
-  > h2 {
-  display: block !important;
-  min-width: 0;
-  margin: 0 !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  text-align: left !important;
-  overflow-wrap: anywhere;
-}
+  /* 상품명 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay
+    > h2 {
+    display: block !important;
+    min-width: 0;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
 
-/* 가격 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay-detail {
-  display: flex !important;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: baseline;
-  gap: 4px 8px;
-  text-align: right !important;
-}
+  /* 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px 8px;
+    text-align: right !important;
+  }
 
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay-detail
-  p {
-  margin: 0 !important;
-  white-space: nowrap;
-}
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    p {
+    margin: 0 !important;
+    white-space: nowrap;
+  }
 
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay-detail
-  p:empty {
-  display: none !important;
-}
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    p:empty {
+    display: none !important;
+  }
 
-/* 할인 전 가격 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay-detail
-  .sale_price {
-  order: 0;
-  color: #cbcbcb !important;
-  font-size: 13px !important;
-  opacity: 1 !important;
-  text-decoration: line-through !important;
-}
+  /* 할인 전 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    .sale_price {
+    order: 0;
+    color: #cbcbcb !important;
+    font-size: 13px !important;
+    opacity: 1 !important;
+    text-decoration: line-through !important;
+  }
 
-/* 할인 가격 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .special-sale-wrap {
-  order: 1;
-}
+  /* 할인 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .special-sale-wrap {
+    order: 1;
+  }
 
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .item-pay-detail
-  .pay {
-  font-size: 13px !important;
-}
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    .pay {
+    font-size: 13px !important;
+  }
 
-/* 컬러칩은 상품명·가격 아래 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  > a
-  > .low-stock-nudge-product-list-color-anchor {
-  order: 1;
-  margin-top: 8px !important;
-}
+  /* 컬러칩은 상품명·가격 아래 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    > a
+    > .low-stock-nudge-product-list-color-anchor {
+    order: 1;
+    margin-top: 8px !important;
+  }
 
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail
-  .color_tools {
-  margin: 0 !important;
-  text-align: left !important;
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .color_tools {
+    margin: 0 !important;
+    text-align: left !important;
+  }
 }
 
 /* 할인율·타임세일 안내 숨김 */
@@ -489,29 +492,32 @@ span.more__link {
    8. 비주얼 섹션
 ================================================ */
 
-/* 좌우 50% */
-#{{visualLeft}},
-#{{visualRight}} {
-  display: block !important;
-  float: left !important;
-  clear: none !important;
+/* PC에서만 두 비주얼을 좌우 50%로 배치 */
+@media (min-width: 992px) {
+  /* 좌우 50% */
+  #{{visualLeft}},
+  #{{visualRight}} {
+    display: block !important;
+    float: left !important;
+    clear: none !important;
 
-  width: 50% !important;
-  min-width: 0 !important;
-  max-width: 50% !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    max-width: 50% !important;
 
-  margin: 0 !important;
-  box-sizing: border-box !important;
-}
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
 
-/* 비주얼 높이 */
-:is(#visual_{{visualLeft}}, #visual_{{visualRight}}),
-:is(#visual_{{visualLeft}}, #visual_{{visualRight}})
-  :is(.owl-stage-outer, .owl-stage, .owl-item, .item, .op, .header-content) {
-  height: 92.5vh !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  box-sizing: border-box !important;
+  /* 비주얼 높이 */
+  :is(#visual_{{visualLeft}}, #visual_{{visualRight}}),
+  :is(#visual_{{visualLeft}}, #visual_{{visualRight}})
+    :is(.owl-stage-outer, .owl-stage, .owl-item, .item, .op, .header-content) {
+    height: 92.5vh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
 }
 
 /* 링크가 있는 비주얼 이미지 확대 */
@@ -783,4 +789,29 @@ table.gngr-repair-table.tableHorizontal td {
   .plain_name::after {
   display: none !important;
   transform: scaleX(0) !important;
+}
+
+/* ================================================
+   15. 모바일 메인 — 갤러리 화살표·비주얼 텍스트 여백
+================================================ */
+@media (max-width: 991px) {
+  /* 터치 화면에서는 지정 갤러리의 화살표를 항상 표시 */
+  .doz_sys #{{galleryArrow}}
+    a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
+    .text_wrap .title::after {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(0, 0) !important;
+  }
+
+  /* 비주얼 바깥 여백과 텍스트 안쪽 여백이 겹치지 않도록 정리 */
+  .visual_section .header-content:has(.gngr-main-visual__text) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .visual_section .gngr-main-visual__text {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
 }
