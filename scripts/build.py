@@ -91,6 +91,7 @@ def make_index(out, config, manifest, site):
                    f'<td><code>{html.escape(t["id"])}</code></td><td>{html.escape(t["module"])}</td></tr>'
                    for key, t in config['targets'].items())
     snippets = {key: f'<script src="{base}loader.js" data-gngr-module="{key}" defer></script>' for key in labels}
+    snippets_json = json.dumps(snippets, ensure_ascii=False).replace('<', '\\u003c')
     css = '''body{font:15px/1.65 system-ui,sans-serif;color:#222;background:#faf9f6;margin:0;padding:40px 24px}main{max-width:1050px;margin:auto}h1{font-size:28px}h2{font-size:18px}section{background:white;border:1px solid #ddd;padding:22px;margin:18px 0;border-radius:8px}pre{overflow:auto;padding:16px;background:#f3f3f3;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}button{padding:9px 15px;background:#222;color:white;border:0;border-radius:4px;cursor:pointer}a{color:#a6302b}.table-wrap{overflow:auto}li{margin:8px 0}small{color:#666}'''
     text = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNGR 코드 연결 안내</title><style>{css}</style><main>
 <h1>GNGR 코드 연결 안내</h1><p>코드는 GitHub에서 수정하고, 아임웹에는 아래 연결 코드만 넣습니다.</p>
@@ -99,7 +100,7 @@ def make_index(out, config, manifest, site):
 <p>모바일 전용 리뉴얼은 아직 진행하지 않았습니다. 기존 모바일 규칙은 보존했습니다. 추천상품 섹션은 숨김 상태이며, 비활성 상세 리뉴얼 코드는 원본에만 보관했습니다.</p></section>
 {''.join(sections)}<section><h2>섹션·위젯 ID 목록</h2><p>이름이 불확실한 항목은 ‘확인 필요’로 표시했습니다. 글로벌 복제 시 ID와 표시 문구를 사이트 설정에서 바꾸세요.</p><div class="table-wrap"><table><thead><tr><th>관리 키</th><th>영역 이름·용도</th><th>ID</th><th>모듈</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <small>자동 문법 검사 완료. 실제 아임웹 관리자 적용·결제 흐름 검증은 연결 후 필요합니다.</small></main>
-<script>const snippets={json.dumps(snippets, ensure_ascii=False)};document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(snippets[button.dataset.copy]);document.getElementById('copied-'+button.dataset.copy).textContent=' 복사했습니다';}}catch{{document.getElementById('copied-'+button.dataset.copy).textContent=' 위 코드를 직접 복사해주세요';}}}}));</script></html>'''
+<script>const snippets={snippets_json};document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(snippets[button.dataset.copy]);document.getElementById('copied-'+button.dataset.copy).textContent=' 복사했습니다';}}catch{{document.getElementById('copied-'+button.dataset.copy).textContent=' 위 코드를 직접 복사해주세요';}}}}));</script></html>'''
     (out / 'index.html').write_text(text)
 
 
