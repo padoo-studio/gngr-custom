@@ -158,10 +158,17 @@ a[data-additional-prod-idx]:not(:hover)::after {
   line-height: 1.5 !important;
 }
 #prod_detail #prod_options .gngr-lens-notice {
-  margin: 0 0 8px !important;
+  margin: 8px 0 8px !important;
 }
 #prod_detail #prod_options .gngr-color-link-notice {
   margin: 8px 0 0 !important;
+}
+
+/* 안내 위 간격은 8px만 적용하도록 이전 요소의 기본 여백 제거 */
+#prod_detail #prod_options .option_title:has(+ .gngr-lens-notice),
+#prod_detail #prod_options .txt_l:has(+ .gngr-color-link-notice) {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
 }
 
 /* PC·모바일 공통 컬러 박스 크기와 간격 */
