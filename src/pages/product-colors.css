@@ -253,3 +253,14 @@ a[data-additional-prod-idx]:not(:hover)::after {
 #prod_detail #prod_options .gngr-color-link-notice {
   display: none !important;
 }
+
+/* 모바일 구매 옵션 창 — 컬러는 본문의 컬러 박스에서 이동 */
+@media (max-width: 991px) {
+  body.shop_view #prod_options .row > div:has(> .form-select-wrap.color),
+  body.shop_view #prod_options .row:has(> div > .form-select-wrap.color)
+    > div:has(> .option_title.text-15),
+  body.shop_view #prod_additional,
+  body.shop_view #prod_additional_options {
+    display: none !important;
+  }
+}
