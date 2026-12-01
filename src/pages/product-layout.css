@@ -382,6 +382,7 @@ body.shop_view #hr_w2017102059e9cd3f31223 hr {
 }
 @media (min-width: 1600px) {
   #prod_detail #prod_goods_form {
-    margin: 60px 0 0 !important;
+    margin: 0 !important;
+    margin-top: 2.5vw !important;
   }
 }
