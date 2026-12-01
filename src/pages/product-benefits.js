@@ -8,7 +8,7 @@
   const shadowCss = `
     .fo-prod-detail-freebie-css-nmlta5 {
       margin-top: 8px !important;
-      padding: 15px !important;
+      padding: 12px !important;
       background-color: #f7f7f7 !important;
       border-radius: 0 !important;
       font-size: 13px !important;
@@ -26,7 +26,7 @@
       line-height: 20px !important;
     }
     [data-promotion-name] .fo-prod-detail-freebie-css-khyatu {
-      margin-top: 4px !important;
+      margin-top: 0 !important;
     }
     [data-promotion-name] .fo-prod-detail-freebie-css-1bhzqkh:first-child {
       display: block !important;
@@ -37,16 +37,20 @@
       top: 0;
       left: 0;
       width: 48px;
-      height: 48px;
+      height: 100%;
       object-fit: cover;
+    }
+    .fo-prod-detail-freebie-css-vtdz9 {
+      border-radius: 0 !important;
     }
     [data-promotion-name] .fo-prod-detail-freebie-css-1bhzqkh:not(:first-child) {
       margin-left: -60px;
       margin-top: 12px;
     }
     [data-promotion-name] .fo-prod-detail-freebie-css-1fgx2l8 {
-      font-size: 13px !important;
-      line-height: 20px !important;
+      font-size: 11px !important;
+      line-height: 16px !important;
+      letter-spacing: 3px;
     }
   `;
   let frame = 0;
