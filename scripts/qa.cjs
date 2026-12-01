@@ -120,6 +120,8 @@ async function main() {
     w.eval(read('src/pages/product-colors.js'));
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
     assert(d.querySelector('#unlinked').closest('.gngr-color-option-group'));
+    assert.equal(d.querySelector('.txt_l').nextElementSibling.className, 'gngr-color-link-notice');
+    assert.equal(d.querySelector('.gngr-color-link-notice').textContent, '* 컬러 선택시 해당 컬러의 상품페이지로 이동됩니다.');
     assert(!d.querySelector('#lens-title').parentElement.classList.contains('gngr-color-option-group'));
     assert.equal(d.querySelector('#clay').dataset.gngrColorLink, '/shop_view?idx=589');
     assert.equal(d.querySelector('#soy').dataset.gngrColorLink, '/shop_view?idx=590');
@@ -138,6 +140,7 @@ async function main() {
     d.querySelector('.prod_additional_list .list-item:last-child').insertAdjacentHTML('afterend', '<div class="list-item"><a data-additional-prod-idx="591"><img alt="OTHER clay"></a></div>');
     await pause(60);
     assert.equal(d.querySelector('#clay').dataset.gngrColorLink, 'none');
+    assert.equal(d.querySelectorAll('.gngr-color-link-notice').length, 1);
     dom.window.close();
     passed('COLOR title gets hover names; hidden add-ons map colors; missing/ambiguous options cannot select');
   }

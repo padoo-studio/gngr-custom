@@ -148,14 +148,20 @@ a[data-additional-prod-idx]:not(:hover)::after {
   display: block !important;
 }
 
-/* 렌즈 추가 옵션 안내 */
-#prod_detail #prod_options .gngr-lens-notice {
-  margin: 0 0 8px !important;
+/* 렌즈·컬러 옵션 안내 공통 글자 스타일 */
+#prod_detail #prod_options .gngr-lens-notice,
+#prod_detail #prod_options .gngr-color-link-notice {
   padding: 0 !important;
   color: #888 !important;
   font-size: 11px !important;
   font-weight: 400 !important;
   line-height: 1.5 !important;
+}
+#prod_detail #prod_options .gngr-lens-notice {
+  margin: 0 0 8px !important;
+}
+#prod_detail #prod_options .gngr-color-link-notice {
+  margin: 8px 0 0 !important;
 }
 
 /* PC·모바일 공통 컬러 박스 크기와 간격 */

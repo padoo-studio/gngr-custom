@@ -84,9 +84,22 @@
     });
   }
 
+  /* 컬러 박스 바로 아래 상품 이동 안내 */
+  function setupColorNotice(root) {
+    root.querySelectorAll('#prod_options .gngr-color-option-group .txt_l').forEach(boxes => {
+      if (!boxes.querySelector('label.radio_color_option')) return;
+      if (boxes.nextElementSibling?.classList.contains('gngr-color-link-notice')) return;
+      const notice = document.createElement('p');
+      notice.className = 'gngr-color-link-notice';
+      notice.textContent = '* 컬러 선택시 해당 컬러의 상품페이지로 이동됩니다.';
+      boxes.after(notice);
+    });
+  }
+
   function setup(root) {
     setupOptionalSelects(root);
     setupLensNotice(root);
+    setupColorNotice(root);
     const { labels, products, index } = collect(root);
     const lists = new Set();
     for (const { link, idx, title } of products) {
