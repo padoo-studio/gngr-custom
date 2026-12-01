@@ -2,6 +2,15 @@
 #prod_detail .opt-group .goods_wrap {
   padding-top: 0 !important;
 }
+/* 모바일 스크롤 영역 첫 제목이 경계에서 잘리지 않도록 여백 확보 */
+@media (max-width: 991px) {
+  #prod_detail .opt-group .goods_wrap {
+    padding-top: 8px !important;
+  }
+  #prod_detail .opt-group #prod_options .option_title {
+    line-height: 1.5 !important;
+  }
+}
 div[data-widget-type="shop_view"] .goods_form > header {
   padding-bottom: 0 !important;
 }
