@@ -63,7 +63,7 @@
 
       group.classList.add('gngr-optional-select-group');
       setAttribute(toggle, 'aria-label', title.textContent.trim());
-      toggle.textContent = '필요하신 경우 선택해 주세요.';
+      toggle.textContent = '옵션을 선택해주세요.';
     });
   }
 
