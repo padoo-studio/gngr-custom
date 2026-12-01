@@ -380,7 +380,7 @@ body.shop_view #hr_w2017102059e9cd3f31223 hr {
     content: none !important;
   }
 }
-@media (min-width: 1500px) {
+@media (min-width: 1600px) {
   #prod_detail #prod_goods_form {
     margin: 60px 0 0 !important;
   }
