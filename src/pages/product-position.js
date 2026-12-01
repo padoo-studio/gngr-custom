@@ -41,7 +41,7 @@
       restore();
       return;
     }
-    const candidate = form.querySelector('.goods_summary .accordion.accordion-bj');
+    const candidate = form.querySelector('.goods_summary .accordion.accordion-gg');
     if (candidate && candidate !== source) {
       restore();
       marker?.remove();
