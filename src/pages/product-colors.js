@@ -67,8 +67,26 @@
     });
   }
 
+  /* 렌즈 추가 옵션이 있는 상품에만 제목 아래 안내 표시 */
+  function setupLensNotice(root) {
+    root.querySelectorAll('#prod_options .form-select-wrap').forEach(wrap => {
+      const group = wrap.parentElement;
+      const title = group?.querySelector(':scope > .option_title');
+      if (!title) return;
+      const name = normalize(title.textContent);
+      if (!/(?:렌즈|lens).*추가|추가.*(?:렌즈|lens)/.test(name)) return;
+      if (group.querySelector(':scope > .gngr-lens-notice')) return;
+
+      const notice = document.createElement('p');
+      notice.className = 'gngr-lens-notice';
+      notice.textContent = '*렌즈 가공시 교환/환불이 어렵습니다.';
+      title.after(notice);
+    });
+  }
+
   function setup(root) {
     setupOptionalSelects(root);
+    setupLensNotice(root);
     const { labels, products, index } = collect(root);
     const lists = new Set();
     for (const { link, idx, title } of products) {
