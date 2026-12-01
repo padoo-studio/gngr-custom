@@ -12,11 +12,11 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
-    'menu': ['shared', 'menu'],
+    'menu': ['menu'],
     'account': ['account'],
     'curation': ['pages/curation'],
     'about': ['pages/about'],
-    'product': ['shared', 'pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
+    'product': ['pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
                 'pages/product-accordion', 'pages/product-position', 'pages/product-colors',
                 'pages/product-benefits'],
 }
