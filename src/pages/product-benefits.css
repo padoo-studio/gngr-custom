@@ -1,4 +1,7 @@
 /* 쿠폰·사은품 — 상품 상세 공통 */
+#prod_detail .opt-group .goods_wrap {
+  padding-top: 0 !important;
+}
 div[data-widget-type="shop_view"] .goods_form > header {
   padding-bottom: 0 !important;
 }
