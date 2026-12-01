@@ -86,7 +86,7 @@
 @media (min-width: 992px) {
   #prod_detail {
       --gngr-info-width: 100%;
-    --gngr-summary-gap: 4vw;
+    --gngr-summary-gap: min(4vw, 70px);
     --gngr-image-scale: 0.95;
     --gngr-thumb-width: 10%;
   }
