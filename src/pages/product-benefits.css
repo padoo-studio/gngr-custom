@@ -1,0 +1,28 @@
+/* 쿠폰·사은품 — 상품 상세 공통 */
+div[data-widget-type="shop_view"] .goods_form > header {
+  padding-bottom: 0 !important;
+}
+#prod_detail .prod-detail-coupon-container-style-a {
+  margin-top: 24px !important;
+  margin-bottom: 20px !important;
+}
+#prod_detail .prod-detail-coupon-container,
+#prod_detail .prod-detail-coupon-container .btn-coupon-square {
+  border-radius: 0 !important;
+}
+#prod_detail .prod-detail-coupon-container:has(.prod-detail-coupon-container-coupon-text),
+#prod_detail .prod-detail-coupon-container .btn-coupon-square {
+  border: 0 !important;
+}
+#prod_detail .prod-detail-coupon-container .prod-detail-coupon-container-coupon-text {
+  padding: 15px !important;
+}
+#prod_detail .prod-detail-coupon-container .prod-detail-coupon-container-btn {
+  padding: 0 15px !important;
+}
+#prod_goods_form .gngr-freebie-position {
+  display: block;
+  width: 100%;
+  clear: both;
+  margin-bottom: 20px;
+}

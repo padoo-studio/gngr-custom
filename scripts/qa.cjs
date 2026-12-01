@@ -195,6 +195,36 @@ async function main() {
     passed('failed sold-out lookup does not invent product links');
   }
   {
+    const { w, d, dom } = fixture('<div id="prod_detail"><div id="prod_goods_form"><magnet-shell><fo-prod-detail-freebie></fo-prod-detail-freebie></magnet-shell><div id="options">Options</div><div class="buy_btns pc">Buy</div></div></div>');
+    const host = d.querySelector('fo-prod-detail-freebie');
+    const shadow = host.attachShadow({ mode: 'open' });
+    w.eval(read('src/pages/product-benefits.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(!d.querySelector('.gngr-freebie-position'));
+    const card = d.createElement('div');
+    card.setAttribute('data-promotion-name', 'Tea');
+    card.innerHTML = '<span>1개 이상 구매 시</span> 사은품<div><img alt="사은품 이미지"><p>Ginger Tea</p></div>';
+    shadow.append(card);
+    let clicks = 0;
+    card.addEventListener('click', () => clicks++);
+    await pause(60);
+    assert.equal(d.querySelector('.buy_btns.pc').previousElementSibling, host.parentElement);
+    assert(host.parentElement.classList.contains('gngr-freebie-position'));
+    assert.equal(shadow.querySelectorAll('#gngr-freebie-style').length, 1);
+    postcss.parse(shadow.querySelector('style').textContent);
+    card.click();
+    assert.equal(clicks, 1);
+    shadow.querySelector('style').remove();
+    await pause(60);
+    assert.equal(shadow.querySelectorAll('#gngr-freebie-style').length, 1);
+    card.remove();
+    await pause(60);
+    assert(!d.querySelector('.gngr-freebie-position'));
+    dom.window.close();
+    passed('freebie moves below options, keeps events and shadow styling after rerenders, leaves no spacing without gifts');
+  }
+  {
     let copied;
     const dom = new JSDOM(read('dist/index.html'), {
       runScripts: 'dangerously',
