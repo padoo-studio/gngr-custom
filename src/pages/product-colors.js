@@ -79,7 +79,7 @@
 
       const notice = document.createElement('p');
       notice.className = 'gngr-lens-notice';
-      notice.textContent = '*렌즈 가공시 교환/환불이 어렵습니다.';
+      notice.textContent = '* 렌즈 가공 후 교환·환불이 어렵습니다.';
       title.after(notice);
     });
   }

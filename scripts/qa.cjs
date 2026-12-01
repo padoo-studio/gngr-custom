@@ -62,7 +62,7 @@ async function main() {
     assert.equal(toggle.textContent, '필요하신 경우 선택해 주세요.');
     assert(d.querySelector('#optional').classList.contains('gngr-optional-select-group'));
     assert.equal(d.querySelector('#optional > .option_title').nextElementSibling.className, 'gngr-lens-notice');
-    assert.equal(d.querySelector('.gngr-lens-notice').textContent, '*렌즈 가공시 교환/환불이 어렵습니다.');
+    assert.equal(d.querySelector('.gngr-lens-notice').textContent, '* 렌즈 가공 후 교환·환불이 어렵습니다.');
     assert.equal(toggle.getAttribute('aria-label'), '블루라이트 / UV 차단렌즈 추가');
     assert.equal(d.querySelector('#required').textContent, '필수 옵션 (필수)');
     toggle.textContent = '렌즈 가공 후에는 교환 및 환불이 어려운 점에 동의합니다.';
