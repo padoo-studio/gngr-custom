@@ -365,7 +365,10 @@ body.shop_view #hr_w2017102059e9cd3f31223 hr {
     color: #222 !important;
   }
   #prod_detail .sub_depth .icon-arrow-right {
+    position: static !important;
+    inset: auto !important;
     display: inline-block !important;
+    align-self: center !important;
     flex: 0 0 7px;
     width: 7px;
     height: 7px;
