@@ -195,3 +195,33 @@ a[data-additional-prod-idx]:not(:hover)::after {
     outline: 0 !important;
     box-shadow: none !important;
   }
+
+/* PC 선택 옵션 — 옵션명 왼쪽, 가격 오른쪽 */
+@media (min-width: 992px) {
+  #prod_detail #prod_options .form-select-wrap
+  .dropdown-item a.blocked:has(> span.no-margin) {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 16px;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  #prod_detail #prod_options .form-select-wrap
+  .dropdown-item a.blocked:has(> span.no-margin) > span:first-child {
+    display: block !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  #prod_detail #prod_options .form-select-wrap
+  .dropdown-item a.blocked > span.no-margin {
+    display: block !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    white-space: nowrap;
+    text-align: right !important;
+  }
+}
