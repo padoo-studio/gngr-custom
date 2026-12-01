@@ -143,6 +143,11 @@ a[data-additional-prod-idx]:not(:hover)::after {
 }
 
 
+/* 선택 옵션 제목은 모바일에서도 한 번 표시 */
+#prod_detail #prod_options .gngr-optional-select-group > .option_title {
+  display: block !important;
+}
+
 /* PC·모바일 공통 컬러 박스 크기와 간격 */
 /*컬러 옵션 박스 사이즈 조절*/
     #prod_detail #prod_options .gngr-color-option-group .txt_l {

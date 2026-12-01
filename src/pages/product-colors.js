@@ -48,7 +48,27 @@
     return '/shop_view?idx=' + idx;
   }
 
+  /* 선택 옵션의 제목은 한 번만 표시하고 미선택 안내 문구 교체 */
+  function setupOptionalSelects(root) {
+    root.querySelectorAll('#prod_options .form-select-wrap').forEach(wrap => {
+      const toggle = wrap.querySelector(':scope > .dropdown-toggle');
+      const group = wrap.parentElement;
+      const title = group?.querySelector(':scope > .option_title');
+      if (!toggle || !title) return;
+
+      const text = normalize(toggle.textContent);
+      const name = normalize(title.textContent);
+      if (!/\(선택\)$/.test(text)) return;
+      if (text.replace(/\s*\(선택\)$/, '').trim() !== name) return;
+
+      group.classList.add('gngr-optional-select-group');
+      setAttribute(toggle, 'aria-label', title.textContent.trim());
+      toggle.textContent = '필요하신 경우 선택해 주세요.';
+    });
+  }
+
   function setup(root) {
+    setupOptionalSelects(root);
     const { labels, products, index } = collect(root);
     const lists = new Set();
     for (const { link, idx, title } of products) {

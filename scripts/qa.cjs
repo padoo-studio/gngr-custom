@@ -50,6 +50,30 @@ async function main() {
   passed('product layout CSS and JavaScript are included in deployment');
 
   {
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
+      <div id="optional"><div class="option_title hidden-xs">블루라이트 / UV 차단렌즈 추가</div>
+        <div class="form-select-wrap"><a class="dropdown-toggle" href="#">블루라이트 / UV 차단렌즈 추가 (선택)</a></div></div>
+      <div><div class="option_title">필수 옵션</div>
+        <div class="form-select-wrap"><a class="dropdown-toggle" id="required">필수 옵션 (필수)</a></div></div>
+    </div></div>`);
+    w.eval(read('src/pages/product-colors.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    const toggle = d.querySelector('#optional .dropdown-toggle');
+    assert.equal(toggle.textContent, '필요하신 경우 선택해 주세요.');
+    assert(d.querySelector('#optional').classList.contains('gngr-optional-select-group'));
+    assert.equal(toggle.getAttribute('aria-label'), '블루라이트 / UV 차단렌즈 추가');
+    assert.equal(d.querySelector('#required').textContent, '필수 옵션 (필수)');
+    toggle.textContent = '렌즈 가공 후에는 교환 및 환불이 어려운 점에 동의합니다.';
+    await pause(60);
+    assert.equal(toggle.textContent, '렌즈 가공 후에는 교환 및 환불이 어려운 점에 동의합니다.');
+    toggle.textContent = '블루라이트 / UV 차단렌즈 추가 (선택)';
+    await pause(60);
+    assert.equal(toggle.textContent, '필요하신 경우 선택해 주세요.');
+    dom.window.close();
+    passed('optional placeholder removes duplicate title, preserves required and selected options, reapplies on reset');
+  }
+
+  {
     const { w, d, dom } = fixture(`<div id="prod_detail">
       <div id="prod_image_list"><div class="holder"><div class="prod-owl-list"></div></div>
         <div class="shop_goods_img"><ul><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ul></div>
