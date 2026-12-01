@@ -1,10 +1,10 @@
 /* ================================================
-   1. PC 아코디언 — 네이버페이 아래 배치
-   버튼이 없으면 원래 위치 유지. 모바일 전환 시 원위치 복구.
+   1. PC 공통 상세 아코디언 — 결제·품절 버튼 아래 배치
+   모바일에서는 공통 상세 영역의 원래 위치 유지.
 ================================================ */
 (() => {
-  if (window.__gngrAccordionBelowNpay) return;
-  window.__gngrAccordionBelowNpay = true;
+  if (window.__gngrDetailAccordionPosition) return;
+  window.__gngrDetailAccordionPosition = true;
   const desktop = matchMedia('(min-width: 992px)');
   let frame = 0;
   let source;
@@ -36,16 +36,21 @@
     const form = document.querySelector('#prod_goods_form');
     if (!form) return;
     const social = form.querySelector('._social_pc_position');
-    const button = social?.querySelector('#naverPayWrap .npay_btn_pay');
-    if (!desktop.matches || !visible(button)) {
+    const buyButtons = form.querySelector(':scope > .buy_btns.pc');
+    if (!desktop.matches) {
       restore();
       return;
     }
-    // 공통 상세 상단에 넣은 아코디언도 지원. 이동한 노드는 그대로 유지.
+    // 특정 결제 버튼 대신 페이 영역 전체 기준. 품절이면 PC 버튼 아래.
+    let target = visible(social) ? social : visible(buyButtons) ? buyButtons : null;
+    if (!target) return;
+    while (target.parentElement && target.parentElement !== form)
+      target = target.parentElement;
+    if (target.parentElement !== form) return;
+    // PC 공통 상세만 탐색. 상품 요약·모바일 상세의 아코디언은 이동하지 않음.
     const candidate =
       (source?.isConnected && source.parentElement === container && source) ||
-      document.querySelector('#prod_detail #prod_detail_body .accordion.accordion-gg') ||
-      form.querySelector('.goods_summary .accordion.accordion-gg');
+      document.querySelector('#prod_detail .detail_detail_wrap #prod_detail_body .accordion.accordion-gg');
     if (candidate && candidate !== source) {
       restore();
       marker?.remove();
@@ -54,13 +59,9 @@
       source.before(marker);
     }
     if (!source?.isConnected || !marker?.isConnected) return;
-    let target = social;
-    while (target.parentElement && target.parentElement !== form)
-      target = target.parentElement;
-    if (target.parentElement !== form) return;
     if (!container) {
       container = document.createElement('div');
-      container.className = 'gngr-detail-accordion fr-view is-ready';
+      container.className = 'gngr-detail-accordion fr-view';
       container.append(source);
     }
     if (target.nextElementSibling !== container) target.after(container);
@@ -71,13 +72,10 @@
   function start() {
     const root = document.querySelector('#prod_detail');
     if (!root) return;
-    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
-    // 결제 버튼의 지연 표시와 클래스/스타일 변화는 제한 시간 동안 확인.
-    let checks = 0;
-    const timer = setInterval(() => {
-      schedule();
-      if (++checks >= 100) clearInterval(timer);
-    }, 100);
+    new MutationObserver(schedule).observe(root, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ['class', 'style', 'hidden']
+    });
     desktop.addEventListener('change', schedule);
     window.addEventListener('resize', schedule, { passive: true });
     window.addEventListener('load', schedule, { once: true });
