@@ -26,6 +26,9 @@ div[data-widget-type="shop_view"] .goods_form > header {
 #prod_detail .prod-detail-coupon-container .prod-detail-coupon-container-btn {
   padding: 0 15px !important;
 }
+#prod_detail .prod-detail-coupon-container .coupon-sub-title {
+  font-weight: 600 !important;
+}
 #prod_goods_form .gngr-freebie-position {
   display: block;
   width: 100%;
