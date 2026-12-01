@@ -315,42 +315,7 @@
 
   /* 컬러 제목·호버명·말풍선은 product-colors.css에서 통합 관리 */
 
-/*컬러 옵션 박스 사이즈 조절*/
-    #prod_detail #prod_options .gngr-color-option-group .txt_l {
-    display: flex !important;
-    flex-wrap: wrap;
-    gap: 12px !important; /* 네모 사이 간격 */
-  }
 
-  #prod_detail #prod_options
-  .gngr-color-option-group .radio_color_option {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
-  }
-
-  #prod_detail #prod_options
-  .gngr-color-option-group .radio_color_option > span,
-  #prod_detail #prod_options
-  .gngr-color-option-group .radio_color_option ._bg {
-    width: 18px !important; /* 네모 가로 */
-    height: 18px !important; /* 네모 세로 */
-    min-width: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box;
-  }
-#prod_detail #prod_options .gngr-color-option-group
-  .radio_color_option,
-  #prod_detail #prod_options .gngr-color-option-group
-  .radio_color_option span,
-  #prod_detail #prod_options .gngr-color-option-group
-  .radio_color_option span::before,
-  #prod_detail #prod_options .gngr-color-option-group
-  .radio_color_option span::after {
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-  }
 }
 
 @media (max-width: 991px) {
