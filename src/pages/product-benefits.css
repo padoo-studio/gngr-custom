@@ -15,7 +15,7 @@ div[data-widget-type="shop_view"] .goods_form > header {
 }
 #prod_detail .prod-detail-coupon-container:has(.prod-detail-coupon-container-coupon-text),
 #prod_detail .prod-detail-coupon-container .btn-coupon-square {
-  border: 0 !important;
+  border: 1px solid #ddd !important;
 }
 #prod_detail .prod-detail-coupon-container .prod-detail-coupon-container-coupon-text {
   padding: 15px !important;
