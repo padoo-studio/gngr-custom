@@ -313,30 +313,7 @@
     outline-offset: -4px;
   }
 
-  /* COLOR * 옵션 제목만 숨김 */
-  #prod_detail #prod_options
-  .gngr-color-option-group > .option_title {
-    display: none !important;
-  }
-
-  /* 옵션 제목 위치에 컬러명 표시 */
-  #prod_detail #prod_options .gngr-color-option-name {
-    display: block;
-    min-height: 1.5em;
-    margin: 0 0 12px;
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: inherit;
-  }
-
-  /* 컬러 옵션 말풍선 숨김 */
-  #prod_detail .gngr-color-option-group .radio_color_option::before,
-  #prod_detail .gngr-color-option-group .radio_color_option::after,
-  #prod_detail .gngr-color-option-group .tooltip {
-    display: none !important;
-    content: none !important;
-  }
+  /* 컬러 제목·호버명·말풍선은 product-colors.css에서 통합 관리 */
 
 /*컬러 옵션 박스 사이즈 조절*/
     #prod_detail #prod_options .gngr-color-option-group .txt_l {
@@ -377,8 +354,7 @@
 }
 
 @media (max-width: 991px) {
-  #prod_detail .gngr-detail-arrow,
-  #prod_detail .gngr-color-option-name {
+  #prod_detail .gngr-detail-arrow {
     display: none !important;
   }
 }

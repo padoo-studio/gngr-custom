@@ -1,133 +1,109 @@
-(() => {
-  if (window.__gngrOtherColorProducts) return;
-  window.__gngrOtherColorProducts = true;
-
-  const selector = '#prod_detail a[data-additional-prod-idx]';
-
-  function setup() {
-    document.querySelectorAll(selector).forEach(link => {
-      const idx = link.getAttribute('data-additional-prod-idx');
-      if (!/^[1-9]\d*$/.test(idx || '')) return;
-
-      const name = link.querySelector('img')?.alt?.trim() || '';
-
-      link.setAttribute('data-gngr-product-name', name);
-      link.setAttribute('aria-label', name + ' 상품 보기');
-      link.setAttribute('href', '/shop_view?idx=' + idx);
-      link.removeAttribute('onclick');
-
-      const list = link.closest('.prod_additional_list');
-      const heading = list?.parentElement?.previousElementSibling;
-
-      if (
-        heading?.classList.contains('option_title') &&
-        heading.textContent.trim() !== 'OTHER COLOR'
-      ) {
-        heading.textContent = 'OTHER COLOR';
-      }
-    });
-  }
-
-  /* 상품 추가를 실행하지 않고 해당 상세페이지로 이동 */
-  document.addEventListener('click', event => {
-    const link = event.target instanceof Element
-      ? event.target.closest(selector)
-      : null;
-
-    if (!link) return;
-
-    const idx = link.getAttribute('data-additional-prod-idx');
-    if (!/^[1-9]\d*$/.test(idx || '')) return;
-
-    /* 기본 링크 이동은 유지하고 기존 클릭 처리만 차단 */
-    link.setAttribute('href', '/shop_view?idx=' + idx);
-    event.stopImmediatePropagation();
-  }, true);
-
-  function start() {
-    setup();
-
-    /* 옵션 변경 등으로 추가 상품이 다시 생성되는 경우 대응 */
-    const root = document.querySelector('#prod_detail');
-    if (!root) return;
-
-    new MutationObserver(setup).observe(root, {
-      childList: true,
-      subtree: true
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
-  } else {
-    start();
-  }
-})();
-
 /* ================================================
-   컬러 옵션 — 추가 상품과 연결, 미연결 옵션 선택 차단
+   1. 컬러 옵션·추가 상품 연결 — 단일 초기화·DOM 감시
 ================================================ */
 (() => {
   if (window.__gngrColorNavigationV2) return;
   window.__gngrColorNavigationV2 = true;
 
-  const selector = '#prod_detail #prod_options label.radio_color_option[data-opttype="color"]';
+  const labelSelector = '#prod_detail #prod_options label.radio_color_option[data-opttype="color"]';
+  const productSelector = 'a[data-additional-prod-idx]';
   const normalize = value => (value || '')
     .normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 
-  function destination(label) {
-    const color = normalize(label.getAttribute('data-title') || label.getAttribute('data-gngr-color-name'));
-    const detail = label.closest('#prod_detail');
-    if (!color || !detail) return null;
+  function setAttribute(element, name, value) {
+    if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+  }
 
-    const colors = [...detail.querySelectorAll(selector)].map(item =>
-      normalize(item.getAttribute('data-title') || item.getAttribute('data-gngr-color-name'))
-    ).filter(Boolean);
-    const matches = new Set();
-    detail.querySelectorAll('a[data-additional-prod-idx]').forEach(link => {
-      const idx = link.getAttribute('data-additional-prod-idx');
-      if (!/^[1-9]\d*$/.test(idx || '')) return;
-      const name = normalize(link.querySelector('img')?.alt || link.getAttribute('data-gngr-product-name'));
-      if (name !== color && !name.endsWith(' ' + color)) return;
-      /* milk가 soy milk 상품에 중복 연결되지 않도록 긴 컬러명 우선 */
-      if (colors.some(other => other.length > color.length &&
-        (name === other || name.endsWith(' ' + other)))) return;
-      matches.add(idx);
-    });
-    if (matches.size !== 1) return null;
+  function colorName(label) {
+    return label.getAttribute('data-title') || label.getAttribute('data-gngr-color-name') || '';
+  }
+
+  /* 한 번의 조회로 상품·컬러 정보를 모아 모든 옵션에서 재사용 */
+  function collect(root) {
+    const labels = [...root.querySelectorAll(labelSelector)];
+    const colors = [...new Set(labels.map(label => normalize(colorName(label))).filter(Boolean))];
+    const products = [...root.querySelectorAll(productSelector)].map(link => ({
+      link,
+      idx: link.getAttribute('data-additional-prod-idx'),
+      title: (link.querySelector('img')?.alt || link.getAttribute('data-gngr-product-name') || '').trim()
+    })).filter(product => /^[1-9]\d*$/.test(product.idx || ''));
+    const index = new Map();
+    for (const product of products) {
+      const name = normalize(product.title);
+      /* 긴 컬러명을 우선하여 milk와 soy milk의 중복 매칭 방지 */
+      const color = colors.filter(color => name === color || name.endsWith(' ' + color))
+        .sort((a, b) => b.length - a.length)[0];
+      if (!color) continue;
+      if (!index.has(color)) index.set(color, new Set());
+      index.get(color).add(product.idx);
+    }
+    return { labels, products, index };
+  }
+
+  function destination(label, index) {
+    const matches = index.get(normalize(colorName(label)));
+    if (matches?.size !== 1) return null;
     const idx = [...matches][0];
     if (idx === new URL(location.href).searchParams.get('idx')) return null;
     return '/shop_view?idx=' + idx;
   }
 
-  function setup() {
-    document.querySelectorAll(selector).forEach(label => {
-      const name = label.getAttribute('data-title');
-      if (name) label.setAttribute('data-gngr-color-name', name);
-      const url = destination(label);
-      label.setAttribute('data-gngr-color-link', url || 'none');
-      label.setAttribute('aria-disabled', String(!url));
-    });
+  function setup(root) {
+    const { labels, products, index } = collect(root);
+    const lists = new Set();
+    for (const { link, idx, title } of products) {
+      setAttribute(link, 'data-gngr-product-name', title);
+      setAttribute(link, 'aria-label', title + ' 상품 보기');
+      setAttribute(link, 'href', '/shop_view?idx=' + idx);
+      if (link.hasAttribute('onclick')) link.removeAttribute('onclick');
+      const list = link.closest('.prod_additional_list');
+      if (list) lists.add(list);
+    }
+    for (const list of lists) {
+      const heading = list.parentElement?.previousElementSibling;
+      if (heading?.classList.contains('option_title') && heading.textContent.trim() !== 'OTHER COLOR') {
+        heading.textContent = 'OTHER COLOR';
+      }
+    }
+    for (const label of labels) {
+      const name = colorName(label);
+      if (name) setAttribute(label, 'data-gngr-color-name', name);
+      const url = destination(label, index);
+      setAttribute(label, 'data-gngr-color-link', url || 'none');
+      setAttribute(label, 'aria-disabled', String(!url));
+    }
   }
 
   function getLabel(target) {
-    return target instanceof Element ? target.closest(selector) : null;
+    return target instanceof Element ? target.closest(labelSelector) : null;
   }
 
   function activate(event, label) {
-    /* 연결 여부와 관계없이 원래 옵션 추가·선택 동작은 차단 */
     event.preventDefault();
     event.stopImmediatePropagation();
     const output = label.closest('.gngr-color-option-group')?.querySelector('.gngr-color-option-name');
-    const name = label.getAttribute('data-title') || label.getAttribute('data-gngr-color-name') || '';
+    const name = colorName(label);
     if (output && output.textContent !== name) output.textContent = name;
-    const url = destination(label);
+    /* 클릭 직전 최신 DOM을 확인하여 재생성 직후의 잘못된 연결 방지 */
+    const root = label.closest('#prod_detail');
+    const url = destination(label, collect(root).index);
     if (url) location.assign(url);
   }
 
   window.addEventListener('click', event => {
     const label = getLabel(event.target);
-    if (label) activate(event, label);
+    if (label) {
+      activate(event, label);
+      return;
+    }
+    const link = event.target instanceof Element
+      ? event.target.closest('#prod_detail a[data-additional-prod-idx]') : null;
+    if (!link) return;
+    const idx = link.getAttribute('data-additional-prod-idx');
+    if (!/^[1-9]\d*$/.test(idx || '')) return;
+    setAttribute(link, 'href', '/shop_view?idx=' + idx);
+    /* 기본 링크 이동을 유지하고 기존 추가 상품 선택 처리는 차단 */
+    event.stopImmediatePropagation();
   }, true);
 
   window.addEventListener('keydown', event => {
@@ -142,13 +118,13 @@
   }, true);
 
   function start() {
-    setup();
     const root = document.querySelector('#prod_detail');
     if (!root) return;
+    setup(root);
     let frame = 0;
     new MutationObserver(() => {
       if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; setup(); });
+      frame = requestAnimationFrame(() => { frame = 0; setup(root); });
     }).observe(root, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') {
