@@ -41,7 +41,11 @@
       restore();
       return;
     }
-    const candidate = form.querySelector('.goods_summary .accordion.accordion-gg');
+    // 공통 상세 상단에 넣은 아코디언도 지원. 이동한 노드는 그대로 유지.
+    const candidate =
+      (source?.isConnected && source.parentElement === container && source) ||
+      document.querySelector('#prod_detail #prod_detail_body .accordion.accordion-gg') ||
+      form.querySelector('.goods_summary .accordion.accordion-gg');
     if (candidate && candidate !== source) {
       restore();
       marker?.remove();

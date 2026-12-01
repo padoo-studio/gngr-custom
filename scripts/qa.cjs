@@ -216,6 +216,30 @@ async function main() {
     );
   }
   {
+    const { w, d, media, dom } = fixture(accordion);
+    const common = d.createElement('div');
+    common.id = 'prod_detail_body';
+    common.innerHTML = '<p id="detail-before">Before</p><p id="detail-after">After</p>';
+    d.getElementById('prod_detail').append(common);
+    common.insertBefore(d.getElementById('accordion'), d.getElementById('detail-after'));
+    w.eval(read('src/pages/product-position.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(d.querySelector('#pay-container + .gngr-detail-accordion #accordion'));
+    assert.equal(common.textContent, 'BeforeAfter');
+    media.matches = false;
+    media.dispatchEvent(new w.Event('change'));
+    await pause(60);
+    assert.equal(d.getElementById('accordion').previousElementSibling.id, 'detail-before');
+    assert.equal(d.getElementById('accordion').nextElementSibling.id, 'detail-after');
+    media.matches = true;
+    media.dispatchEvent(new w.Event('change'));
+    await pause(60);
+    assert.equal(d.querySelectorAll('.gngr-detail-accordion #accordion').length, 1);
+    dom.window.close();
+    passed('common detail accordion moves below Naver Pay and restores between original siblings on mobile');
+  }
+  {
     const { w, d, dom } = fixture(
       accordion.replace('class="npay_btn_pay"', 'class="unavailable"'),
     );
