@@ -264,3 +264,7 @@ a[data-additional-prod-idx]:not(:hover)::after {
     display: none !important;
   }
 }
+/* 상세 옵션 그룹 아래 여백 */
+#prod_detail #prod_options .margin-bottom-xxxl {
+  margin-bottom: 30px !important;
+}
