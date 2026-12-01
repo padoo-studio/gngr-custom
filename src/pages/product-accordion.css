@@ -8,40 +8,40 @@
 }
 
 /* 리스트 여백 */
-.accordion-bj .accordion-content ul,
-.accordion-bj .accordion-content ol {
+.accordion-gg .accordion-content ul,
+.accordion-gg .accordion-content ol {
   margin: 0 0 0 10px !important;
   padding-left: 0 !important;
 }
 
 /* 리스트 점 표시 */
-.accordion-bj .accordion-content ul {
+.accordion-gg .accordion-content ul {
   list-style-type: disc !important;
 }
 
-.accordion-bj .accordion-content ul > li {
+.accordion-gg .accordion-content ul > li {
   display: list-item !important;
 }
 
 /* 리스트 점 크기 */
-.accordion-bj .accordion-content ul > li::marker {
+.accordion-gg .accordion-content ul > li::marker {
   font-size: 8px !important;
 }
 
 /*아코디언*/
 
-:where(.accordion-bj).accordion {
+:where(.accordion-gg).accordion {
   width: 100%;
   margin: 0;
   padding-top: 20px;
   border-bottom: 1px solid #e9e7e4;
 }
 
-:where(.accordion-bj) .accordion-wrap {
+:where(.accordion-gg) .accordion-wrap {
   border-top: 1px solid #e9e7e4;
 }
 
-:where(.accordion-bj) .accordion-title {
+:where(.accordion-gg) .accordion-title {
   position: relative;
   display: flex;
   align-items: center;
@@ -56,11 +56,11 @@
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.accordion-bj .accordion-title:hover {
+.accordion-gg .accordion-title:hover {
   color: #222 !important;
 }
 
-:where(.accordion-bj) .accordion-title::after {
+:where(.accordion-gg) .accordion-title::after {
   content: '\f01b';
   font-family: 'Black Tie';
   font-size: 8px;
@@ -69,17 +69,17 @@
   margin-left: 12px;
 }
 
-:where(.accordion-bj) .accordion-title.active::after {
+:where(.accordion-gg) .accordion-title.active::after {
   content: '\f021';
 }
 
-:where(.accordion-bj) .accordion-body {
+:where(.accordion-gg) .accordion-body {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.4s ease-in-out;
 }
 
-:where(.accordion-bj) .accordion-content {
+:where(.accordion-gg) .accordion-content {
   padding: 20px 0 20px;
   font-size: 12px;
   line-height: 1.4;
@@ -87,40 +87,40 @@
   opacity: 0.8;
 }
 
-:where(.accordion-bj) .accordion-content p {
+:where(.accordion-gg) .accordion-content p {
   margin: 0 0 10px;
 }
 
-:where(.accordion-bj) .accordion-content p:last-child {
+:where(.accordion-gg) .accordion-content p:last-child {
   margin-bottom: 0;
 }
 
-:where(.accordion-bj) .accordion-content td,
-:where(.accordion-bj) .accordion-content th {
+:where(.accordion-gg) .accordion-content td,
+:where(.accordion-gg) .accordion-content th {
   font-size: 12px !important;
   color: #3c3a3b;
 }
 
-:where(.accordion-bj) .accordion-content img {
+:where(.accordion-gg) .accordion-content img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-:where(.accordion-bj) .tx-bold {
+:where(.accordion-gg) .tx-bold {
   font-weight: 700;
 }
 
 /* 사이즈 가이드 표 */
-:where(.accordion-bj) .accordion-content .tableHorizontal {
+:where(.accordion-gg) .accordion-content .tableHorizontal {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
   border-spacing: 0;
 }
 
-:where(.accordion-bj) .accordion-content .tableHorizontal th,
-:where(.accordion-bj) .accordion-content .tableHorizontal td {
+:where(.accordion-gg) .accordion-content .tableHorizontal th,
+:where(.accordion-gg) .accordion-content .tableHorizontal td {
   width: 20%;
   padding: 6px 3px !important;
   text-align: left;
@@ -128,8 +128,8 @@
   border-bottom: 1px solid #e9e7e4 !important;
 }
 
-:where(.accordion-bj) .accordion-content .tableHorizontal thead,
-:where(.accordion-bj) .accordion-content .tableHorizontal thead tr,
-:where(.accordion-bj) .accordion-content .tableHorizontal tbody tr {
+:where(.accordion-gg) .accordion-content .tableHorizontal thead,
+:where(.accordion-gg) .accordion-content .tableHorizontal thead tr,
+:where(.accordion-gg) .accordion-content .tableHorizontal tbody tr {
   border: 0 !important;
 }
