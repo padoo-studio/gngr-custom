@@ -126,6 +126,11 @@ async function main() {
     assert.equal(d.querySelector('#clay').dataset.gngrColorLink, '/shop_view?idx=589');
     assert.equal(d.querySelector('#soy').dataset.gngrColorLink, '/shop_view?idx=590');
     assert.equal(d.querySelector('#milk').dataset.gngrColorLink, 'none');
+    assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'black');
+    d.querySelector('#clay').dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'CLAY');
+    d.querySelector('#clay').dispatchEvent(new w.Event('mouseleave'));
+    assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'black');
     let nativeChanges = 0;
     const input = d.querySelector('#unlinked input');
     input.addEventListener('change', () => nativeChanges++);

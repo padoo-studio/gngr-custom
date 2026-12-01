@@ -6,6 +6,9 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const savedAttributes = new WeakMap();
   const boundLabels = new WeakSet();
+  const defaultLabels = new WeakMap();
+  const normalizeName = value => (value || '').normalize('NFKC')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
 
   let scheduled = false;
 
@@ -144,7 +147,7 @@
           '.radio_color_option input[type="radio"]:checked'
         )?.closest('label');
 
-        show(selected);
+        show(defaultLabels.get(group) || selected);
       }
 
       labels.forEach(label => {
@@ -195,6 +198,21 @@
         label.addEventListener('focusout', showSelected);
         label.addEventListener('change', showSelected);
       });
+
+      /* 추가 상품에 없는 컬러를 기본 표시. 여러 개면 현재 상품명과 일치하는 컬러 우선 */
+      const products = [...root.querySelectorAll('a[data-additional-prod-idx]')].map(link =>
+        normalizeName(link.querySelector('img')?.alt || link.getAttribute('data-gngr-product-name'))
+      );
+      const unlinked = labels.filter(label => {
+        const color = normalizeName(getName(label));
+        return color && !products.some(name => name === color || name.endsWith(' ' + color));
+      });
+      const currentName = normalizeName(root.querySelector('#prod_goods_form .view_tit, #prod_goods_form h1')?.textContent);
+      const current = unlinked.filter(label => {
+        const color = normalizeName(getName(label));
+        return currentName === color || currentName.endsWith(' ' + color);
+      }).sort((a, b) => getName(b).length - getName(a).length)[0];
+      defaultLabels.set(group, current || unlinked[0] || null);
 
       if (!group.querySelector('.radio_color_option:hover')) {
         showSelected();
