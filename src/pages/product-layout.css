@@ -3,6 +3,14 @@
     padding: 5px 0 0;
 }
 
+/* 상품명 옆 배지는 글자 기준선을 맞춰 아래로 정렬 */
+#prod_detail #prod_goods_form .view_tit {
+  align-items: baseline !important;
+}
+#prod_detail #prod_goods_form .view_tit > .ns-icon {
+  align-self: baseline;
+}
+
 
 /*네이버 구매하기 버튼*/
   @media (min-width: 992px) {
@@ -78,7 +86,7 @@
 @media (min-width: 992px) {
   #prod_detail {
       --gngr-info-width: 100%;
-    --gngr-summary-gap: 70px;
+    --gngr-summary-gap: 4vw;
     --gngr-image-scale: 0.95;
     --gngr-thumb-width: 10%;
   }

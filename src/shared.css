@@ -1,0 +1,8 @@
+/* 사이트 공통 상품 배지 */
+.prod_icon {
+  background: none !important;
+  border: none !important;
+  color: #222 !important;
+  font-weight: 500 !important;
+  font-family: 'Pretendard', sans-serif !important;
+}
