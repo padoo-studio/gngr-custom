@@ -249,3 +249,7 @@ a[data-additional-prod-idx]:not(:hover)::after {
     text-align: right !important;
   }
 }
+/* 컬러 이동 안내 임시 숨김 — 다시 공개할 때 이 규칙만 제거 */
+#prod_detail #prod_options .gngr-color-link-notice {
+  display: none !important;
+}

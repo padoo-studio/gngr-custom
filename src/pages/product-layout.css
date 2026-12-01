@@ -329,3 +329,7 @@
     transition-duration: 0s !important;
   }
 }
+/* 상품 Q&A 아래 구분선만 제거. 푸터 구분선은 유지. */
+body.shop_view #hr_w2017102059e9cd3f31223 hr {
+  border: 0 !important;
+}
