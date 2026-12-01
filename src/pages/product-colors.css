@@ -146,7 +146,7 @@ a[data-additional-prod-idx]:not(:hover)::after {
 /* 기타 옵션 제목 글꼴 */
 #prod_detail #prod_options .option_title {
   font-size: 13px !important;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
 }
 
 /* 선택 옵션 제목은 모바일에서도 한 번 표시 */
