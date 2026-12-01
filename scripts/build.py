@@ -17,7 +17,7 @@ MODULES = {
     'curation': ['pages/curation'],
     'about': ['pages/about'],
     'product': ['pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
-                'pages/product-accordion', 'pages/product-position'],
+                'pages/product-accordion', 'pages/product-position', 'pages/product-colors'],
 }
 
 

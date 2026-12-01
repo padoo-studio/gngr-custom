@@ -38,3 +38,7 @@ config/kr.json의 targets에 실제 ID·영역 이름을 적고 src에서 `{{관
 ## 상품 상세 리뉴얼 활성화
 
 `original/product-disabled.html`의 HTML 주석 안 CSS·JS를 `src/pages/product-layout.css`와 `src/pages/product-layout.js`로 분리하여 상품 상세 배포에 포함합니다. PC 이미지·썸네일 배치, 좌우 화살표, 컬러명 표시와 버튼 스타일을 활성화했습니다. 컬러 옵션의 `data-title`은 상품 이동 코드와 함께 사용할 수 있도록 유지합니다. 원본 파일은 복구용 보관본이며 실행 대상은 src 파일입니다. 추천상품 숨김 설정은 해제되어 있습니다.
+
+## 컬러 옵션과 추가 상품 연결
+
+`src/pages/product-colors.css`·`src/pages/product-colors.js`에 OTHER COLOR 숨김·스타일과 상품 이동을 통합했습니다. 추가 상품은 DOM에 유지하여 연결 정보를 읽습니다. 컬러명과 상품명 끝부분을 비교하며, 연결 대상이 없거나 중복되는 컬러는 호버명만 표시하고 선택을 차단합니다. COLOR와 COLOR * 모두 제목 대신 컬러명을 표시합니다.

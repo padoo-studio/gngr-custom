@@ -98,8 +98,8 @@
         .replace(/\s+/g, '')
         .toUpperCase();
 
-      /* COLOR * 제목인 경우에만 적용 */
-      if (titleText !== 'COLOR*') return;
+      /* 필수·선택 여부와 관계없이 COLOR 제목에 적용 */
+      if (!['COLOR', 'COLOR*'].includes(titleText)) return;
 
       const group = title.parentElement;
       const labels = Array.from(
@@ -178,11 +178,11 @@
         boundLabels.add(label);
 
         label.addEventListener('mouseenter', () => {
-          if (desktop.matches) show(label);
+          show(label);
         });
 
         label.addEventListener('mouseleave', () => {
-          if (desktop.matches) showSelected();
+          showSelected();
         });
 
         label.addEventListener('click', () => {
@@ -191,6 +191,8 @@
           requestAnimationFrame(showSelected);
         });
 
+        label.addEventListener('focusin', () => show(label));
+        label.addEventListener('focusout', showSelected);
         label.addEventListener('change', showSelected);
       });
 

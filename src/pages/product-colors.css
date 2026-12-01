@@ -1,0 +1,143 @@
+/* OTHER COLOR 제목과 상품 영역 숨김 */
+#prod_detail
+div:has(> .option_title):has(> div > .prod_additional_list) {
+  display: none !important;
+}
+
+
+/* 다른 컬러 상품 */
+#prod_detail .prod_additional_list {
+  --thumb-size: 50px; /* 썸네일 크기 */
+  --thumb-gap: 8px;   /* 썸네일 간격 */
+
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  gap: var(--thumb-gap) !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 0 30px !important;
+  overflow: visible !important;
+}
+
+#prod_detail .prod_additional_list > .list-item {
+  position: static !important;
+  flex: 0 0 var(--thumb-size) !important;
+  width: var(--thumb-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#prod_detail .prod_additional_list a[data-additional-prod-idx] {
+  position: static !important;
+  display: block !important;
+  width: var(--thumb-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+/* 썸네일 테두리 */
+#prod_detail .prod_additional_list .prod-additional-item {
+  display: block !important;
+  width: var(--thumb-size) !important;
+  height: var(--thumb-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #ddd !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: #f7f7f7;
+  transition: border-color 0.2s ease;
+}
+
+#prod_detail .prod_additional_list .prod-additional-item > div:first-child {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#prod_detail .prod_additional_list .prod-additional-item img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+}
+
+/* 기존 상품명·가격 숨김 */
+#prod_detail .prod_additional_list .prod-additional-item > div:nth-child(2) {
+  display: none !important;
+}
+
+/* 상품명은 썸네일 목록 아래 왼쪽에 표시 */
+#prod_detail .prod_additional_list
+a[data-additional-prod-idx]::after {
+  content: attr(data-gngr-product-name);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: #222;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #prod_detail .prod_additional_list
+  a[data-additional-prod-idx]:hover::after {
+    opacity: 1;
+  }
+
+  #prod_detail .prod_additional_list
+  a[data-additional-prod-idx]:hover .prod-additional-item {
+    border-color: #222 !important;
+  }
+}
+
+/* 키보드로 선택할 때도 상품명 표시 */
+#prod_detail .prod_additional_list
+a[data-additional-prod-idx]:focus-visible::after {
+  opacity: 1;
+}
+
+/* 호버와 키보드 선택이 겹쳐도 상품명 하나만 표시 */
+#prod_detail .prod_additional_list:has(a:hover)
+a[data-additional-prod-idx]:not(:hover)::after {
+  opacity: 0;
+}
+
+/* COLOR·COLOR * 제목 대신 컬러명 표시 */
+#prod_detail #prod_options .gngr-color-option-group > .option_title {
+  display: none !important;
+}
+#prod_detail #prod_options .gngr-color-option-name {
+  display: block !important;
+  min-height: 1.5em;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: inherit;
+}
+/* 연결 상품이 없는 컬러도 호버는 유지 */
+#prod_detail #prod_options .radio_color_option[data-gngr-color-link="none"] {
+  cursor: default !important;
+}
+#prod_detail .gngr-color-option-group .radio_color_option::before,
+#prod_detail .gngr-color-option-group .radio_color_option::after,
+#prod_detail .gngr-color-option-group .tooltip {
+  display: none !important;
+  content: none !important;
+}
+

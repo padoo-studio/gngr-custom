@@ -77,6 +77,44 @@ async function main() {
   }
 
   {
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
+      <div><div class="option_title">COLOR</div><div class="txt_l">
+        <label id="unlinked" class="radio_color_option" data-opttype="color" data-title="black"><input type="radio" name="color"><span></span></label>
+        <label id="clay" class="radio_color_option" data-opttype="color" data-title=" CLAY "><input type="radio" name="color"><span></span></label>
+        <label id="soy" class="radio_color_option" data-opttype="color" data-title="soy milk"><input type="radio" name="color"><span></span></label>
+        <label id="milk" class="radio_color_option" data-opttype="color" data-title="milk"><input type="radio" name="color"><span></span></label>
+      </div></div><div><div class="option_title" id="lens-title">Lens</div></div>
+      </div><div><div class="option_title">추가 상품</div><div><div class="prod_additional_list">
+        <div class="list-item"><a data-additional-prod-idx="589"><img alt="SAMPLE TOFU clay"></a></div>
+        <div class="list-item"><a data-additional-prod-idx="590"><img alt="SAMPLE TOFU soy milk"></a></div>
+      </div></div></div></div>`);
+    w.eval(read('src/pages/product-layout.js'));
+    w.eval(read('src/pages/product-colors.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    assert(d.querySelector('#unlinked').closest('.gngr-color-option-group'));
+    assert(!d.querySelector('#lens-title').parentElement.classList.contains('gngr-color-option-group'));
+    assert.equal(d.querySelector('#clay').dataset.gngrColorLink, '/shop_view?idx=589');
+    assert.equal(d.querySelector('#soy').dataset.gngrColorLink, '/shop_view?idx=590');
+    assert.equal(d.querySelector('#milk').dataset.gngrColorLink, 'none');
+    let nativeChanges = 0;
+    const input = d.querySelector('#unlinked input');
+    input.addEventListener('change', () => nativeChanges++);
+    input.click();
+    assert.equal(input.checked, false);
+    assert.equal(nativeChanges, 0);
+    d.querySelector('#unlinked').dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'black');
+    const arrow = new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+    input.dispatchEvent(arrow);
+    assert(arrow.defaultPrevented);
+    d.querySelector('.prod_additional_list .list-item:last-child').insertAdjacentHTML('afterend', '<div class="list-item"><a data-additional-prod-idx="591"><img alt="OTHER clay"></a></div>');
+    await pause(60);
+    assert.equal(d.querySelector('#clay').dataset.gngrColorLink, 'none');
+    dom.window.close();
+    passed('COLOR title gets hover names; hidden add-ons map colors; missing/ambiguous options cannot select');
+  }
+
+  {
     let copied;
     const dom = new JSDOM(read('dist/index.html'), {
       runScripts: 'dangerously',
