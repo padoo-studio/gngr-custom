@@ -45,9 +45,32 @@ async function main() {
   }
   passed('all compiled CSS parses; no unresolved ID/text tokens');
 
-  assert(generated('product', 'css').includes('display: none !important'));
-  assert(!generated('product', 'js').includes('gngr-image-scale'));
-  passed('disabled product overhaul remains excluded');
+  assert(generated('product', 'css').includes('--gngr-image-scale'));
+  assert(generated('product', 'js').includes('__gngrProductDetailFull'));
+  passed('product layout CSS and JavaScript are included in deployment');
+
+  {
+    const { w, d, dom } = fixture(`<div id="prod_detail">
+      <div id="prod_image_list"><div class="holder"><div class="prod-owl-list"></div></div>
+        <div class="shop_goods_img"><ul><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ul></div>
+      </div>
+      <div id="prod_options"><div><div class="option_title">COLOR *</div>
+        <label class="radio_color_option" data-title="clay" title="clay"><input type="radio"><span></span></label>
+      </div></div>
+    </div>`);
+    w.eval(read('src/pages/product-layout.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    assert.equal(d.querySelectorAll('.gngr-detail-arrow').length, 2);
+    const label = d.querySelector('.radio_color_option');
+    assert.equal(label.getAttribute('data-title'), 'clay');
+    label.dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'clay');
+    d.querySelector('.gngr-detail-arrow--next').click();
+    await pause(0);
+    assert.equal(w.location.hash, '#two');
+    dom.window.close();
+    passed('gallery arrows navigate and color hover preserves the product-link name');
+  }
 
   {
     let copied;

@@ -16,7 +16,7 @@ MODULES = {
     'account': ['account'],
     'curation': ['pages/curation'],
     'about': ['pages/about'],
-    'product': ['pages/product-hidden', 'pages/product-recommendation',
+    'product': ['pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
                 'pages/product-accordion', 'pages/product-position'],
 }
 
@@ -113,7 +113,7 @@ def make_index(out, config, manifest, site):
     text = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNGR 코드 연결 안내</title><style>{css}</style><main>
 <h1>GNGR 코드 연결 안내</h1><p>코드는 GitHub에서 수정하고, 아임웹에는 아래 연결 코드만 넣습니다.</p>
 <p><a href="https://github.com/padoo-studio/gngr-custom">GitHub 저장소</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/config/kr.json">섹션·위젯 ID 설정</a> · <a href="https://github.com/padoo-studio/gngr-custom/blob/main/README.md">수정·복제·복구 설명</a></p>
-<section><h2>적용 순서</h2><p><strong>공통·게시판 코드는 사이트 직접 삽입 방식으로 이전하여 GitHub 파일과 공개 배포에서 제거했습니다.</strong> 기존 common·board 외부 연결은 사용하지 마세요.</p><ol><li>공통 코드는 전달받은 전체 style·script를 사이트에 직접 넣습니다. 공통·게시판 외부 연결 코드는 제거합니다.</li><li>메뉴·로그인은 아래의 별도 연결 코드를 사용합니다.</li><li>큐레이션 코드는 해당 페이지에 직접 유지합니다. 어바웃·상품 상세만 해당 페이지에 외부 연결합니다.</li><li>페이지별 CSS는 해당 페이지 헤더 또는 페이지 맨 위 코드 위젯에 넣습니다. 상품 설명·아코디언 HTML은 유지하세요.</li><li>수정 후 실제 화면과 상품 옵션·결제·구매평·로그인 동작을 확인합니다.</li></ol><p>추천상품 섹션은 숨김 상태를 유지합니다.</p></section>
+<section><h2>적용 순서</h2><p><strong>공통·게시판 코드는 사이트 직접 삽입 방식으로 이전하여 GitHub 파일과 공개 배포에서 제거했습니다.</strong> 기존 common·board 외부 연결은 사용하지 마세요.</p><ol><li>공통 코드는 전달받은 전체 style·script를 사이트에 직접 넣습니다. 공통·게시판 외부 연결 코드는 제거합니다.</li><li>메뉴·로그인은 아래의 별도 연결 코드를 사용합니다.</li><li>큐레이션 코드는 해당 페이지에 직접 유지합니다. 어바웃·상품 상세만 해당 페이지에 외부 연결합니다.</li><li>페이지별 CSS는 해당 페이지 헤더 또는 페이지 맨 위 코드 위젯에 넣습니다. 상품 설명·아코디언 HTML은 유지하세요.</li><li>수정 후 실제 화면과 상품 옵션·결제·구매평·로그인 동작을 확인합니다.</li></ol><p>상품 상세 리뉴얼 코드와 추천상품 섹션이 활성화되어 있습니다.</p></section>
 {''.join(sections)}<section><h2>섹션·위젯 ID 목록</h2><p>이름이 불확실한 항목은 ‘확인 필요’로 표시했습니다. 글로벌 복제 시 ID와 표시 문구를 사이트 설정에서 바꾸세요.</p><div class="table-wrap"><table><thead><tr><th>관리 키</th><th>영역 이름·용도</th><th>ID</th><th>모듈</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <p>큐레이션은 사이트 직접 삽입 방식으로 유지합니다. <a href="https://github.com/padoo-studio/gngr-custom/blob/main/site-inline/curation.html">큐레이션 직접 삽입 코드 보관본</a></p><small>자동 문법 검사 완료. 실제 아임웹 관리자 적용·결제 흐름 검증은 연결 후 필요합니다.</small></main>
 <script>const snippets={snippets_json};document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(snippets[button.dataset.copy]);document.getElementById('copied-'+button.dataset.copy).textContent=' 복사했습니다';}}catch{{document.getElementById('copied-'+button.dataset.copy).textContent=' 위 코드를 직접 복사해주세요';}}}}));</script></html>'''

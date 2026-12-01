@@ -34,3 +34,7 @@ config/kr.json의 targets에 실제 ID·영역 이름을 적고 src에서 `{{관
 자동 검사 실패 시 새 배포를 진행하지 않습니다. 실제 아임웹의 결제·로그인 동작은 적용 후 확인해야 합니다. 문제 발생 시 변경을 되돌리는 커밋을 저장하고 배포 완료를 기다립니다.
 
 로컬 빌드: `python3 scripts/build.py`. 선택 QA: `npm install` 후 `npm test`.
+
+## 상품 상세 리뉴얼 활성화
+
+`original/product-disabled.html`의 HTML 주석 안 CSS·JS를 `src/pages/product-layout.css`와 `src/pages/product-layout.js`로 분리하여 상품 상세 배포에 포함합니다. PC 이미지·썸네일 배치, 좌우 화살표, 컬러명 표시와 버튼 스타일을 활성화했습니다. 컬러 옵션의 `data-title`은 상품 이동 코드와 함께 사용할 수 있도록 유지합니다. 원본 파일은 복구용 보관본이며 실행 대상은 src 파일입니다. 추천상품 숨김 설정은 해제되어 있습니다.

@@ -1,0 +1,263 @@
+(() => {
+  if (window.__gngrProductDetailFull) return;
+  window.__gngrProductDetailFull = true;
+
+  const desktop = matchMedia('(min-width: 992px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const savedAttributes = new WeakMap();
+  const boundLabels = new WeakSet();
+
+  let scheduled = false;
+
+  function setupGallery(root) {
+    const gallery = root.querySelector('#prod_image_list');
+    const holder = gallery?.querySelector(':scope > .holder');
+    const carousel = holder?.querySelector('.prod-owl-list');
+
+    if (!holder || !carousel) return;
+
+    const getLinks = () => Array.from(
+      gallery.querySelectorAll('.shop_goods_img > ul > li > a')
+    );
+
+    function move(direction) {
+      if (!desktop.matches) return;
+
+      const links = getLinks();
+      if (links.length < 2) return;
+
+      const speed = reducedMotion.matches ? 0 : 550;
+      const $ = window.jQuery;
+      const owl = $ && $(carousel).data('owl.carousel');
+
+      let current;
+
+      if (owl) {
+        current = owl.relative(owl.current());
+      } else {
+        const slides = Array.from(
+          carousel.querySelectorAll('.owl-stage > .owl-item:not(.cloned)')
+        );
+        current = slides.findIndex(slide =>
+          slide.classList.contains('active')
+        );
+      }
+
+      if (current < 0 || current == null) current = 0;
+
+      const index =
+        (current + direction + links.length) % links.length;
+
+      if (owl) {
+        $(carousel).trigger('to.owl.carousel', [index, speed, true]);
+      } else {
+        links[index].click();
+      }
+    }
+
+    [
+      ['prev', -1, '이전 상품 이미지', 'M14 2 2 14l12 12'],
+      ['next', 1, '다음 상품 이미지', 'M2 2l12 12L2 26']
+    ].forEach(([name, direction, label, path]) => {
+      let button = holder.querySelector(
+        '.gngr-detail-arrow--' + name
+      );
+
+      if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className =
+          'gngr-detail-arrow gngr-detail-arrow--' + name;
+        button.setAttribute('aria-label', label);
+        button.innerHTML =
+          '<svg viewBox="0 0 16 28" aria-hidden="true">' +
+          '<path d="' + path + '"></path></svg>';
+
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          move(direction);
+        });
+
+        holder.appendChild(button);
+      }
+
+      const visibility = getLinks().length > 1 ? 'visible' : 'hidden';
+      if (button.style.visibility !== visibility) {
+        button.style.visibility = visibility;
+      }
+    });
+  }
+
+  function setupColors(root) {
+    const options = root.querySelector('#prod_options');
+    if (!options) return;
+
+    options.querySelectorAll('.option_title').forEach(title => {
+      const titleText = title.textContent
+        .replace(/\s+/g, '')
+        .toUpperCase();
+
+      /* COLOR * 제목인 경우에만 적용 */
+      if (titleText !== 'COLOR*') return;
+
+      const group = title.parentElement;
+      const labels = Array.from(
+        group.querySelectorAll('label.radio_color_option')
+      );
+
+      if (!labels.length) return;
+
+      group.classList.add('gngr-color-option-group');
+
+      let output = group.querySelector('.gngr-color-option-name');
+
+      if (!output) {
+        output = document.createElement('div');
+        output.className = 'gngr-color-option-name';
+        output.setAttribute('aria-live', 'polite');
+        title.after(output);
+      }
+
+      function getName(label) {
+        const attrs = savedAttributes.get(label);
+
+        return (
+          attrs?.['data-title'] ||
+          attrs?.title ||
+          attrs?.['data-original-title'] ||
+          ''
+        )
+          .replace(/\s*\([^)]*원[^)]*\)\s*$/, '')
+          .trim();
+      }
+
+      function show(label) {
+        const name = label ? getName(label) : '';
+        if (output.textContent !== name) {
+          output.textContent = name;
+        }
+      }
+
+      function showSelected() {
+        const selected = group.querySelector(
+          '.radio_color_option input[type="radio"]:checked'
+        )?.closest('label');
+
+        show(selected);
+      }
+
+      labels.forEach(label => {
+        if (!savedAttributes.has(label)) {
+          savedAttributes.set(label, {
+            'data-title': label.getAttribute('data-title'),
+            'title': label.getAttribute('title'),
+            'data-original-title':
+              label.getAttribute('data-original-title')
+          });
+        }
+
+        /* 컬러 이동용 옵션명 속성을 유지하고 기본 말풍선만 정리 */
+        Object.entries(savedAttributes.get(label)).forEach(
+          ([attribute, value]) => {
+            if (attribute === 'data-title') return;
+            if (desktop.matches) {
+              if (label.hasAttribute(attribute)) {
+                label.removeAttribute(attribute);
+              }
+            } else if (
+              value !== null &&
+              label.getAttribute(attribute) !== value
+            ) {
+              label.setAttribute(attribute, value);
+            }
+          }
+        );
+
+        if (boundLabels.has(label)) return;
+        boundLabels.add(label);
+
+        label.addEventListener('mouseenter', () => {
+          if (desktop.matches) show(label);
+        });
+
+        label.addEventListener('mouseleave', () => {
+          if (desktop.matches) showSelected();
+        });
+
+        label.addEventListener('click', () => {
+          if (!desktop.matches) return;
+          show(label);
+          requestAnimationFrame(showSelected);
+        });
+
+        label.addEventListener('change', showSelected);
+      });
+
+      if (!group.querySelector('.radio_color_option:hover')) {
+        showSelected();
+      }
+    });
+  }
+
+  function setup() {
+    const root = document.querySelector('#prod_detail');
+    if (!root) return;
+
+    setupGallery(root);
+    setupColors(root);
+  }
+
+  function schedule() {
+    if (scheduled) return;
+
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      setup();
+    });
+  }
+
+  function refreshCarousel() {
+    const carousel = document.querySelector(
+      '#prod_detail #prod_image_list .prod-owl-list'
+    );
+
+    if (carousel && window.jQuery) {
+      window.jQuery(carousel).trigger('refresh.owl.carousel');
+    }
+  }
+
+  function start() {
+    const root = document.querySelector('#prod_detail');
+    if (!root) return;
+
+    setup();
+
+    /* 옵션이나 이미지가 다시 생성되어도 적용 */
+    new MutationObserver(schedule).observe(root, {
+      childList: true,
+      subtree: true
+    });
+
+    desktop.addEventListener('change', () => {
+      schedule();
+      requestAnimationFrame(refreshCarousel);
+    });
+
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(refreshCarousel);
+    } else {
+      window.addEventListener('load', () => {
+        schedule();
+        requestAnimationFrame(refreshCarousel);
+      }, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
