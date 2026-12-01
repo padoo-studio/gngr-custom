@@ -47,6 +47,10 @@
     while (target.parentElement && target.parentElement !== form)
       target = target.parentElement;
     if (target.parentElement !== form) return;
+    // 사은품과 함께 움직일 때도 페이 → 사은품 → 아코디언 순서 유지.
+    if (target.nextElementSibling?.classList.contains('gngr-freebie-position')) {
+      target = target.nextElementSibling;
+    }
     // PC 공통 상세만 탐색. 상품 요약·모바일 상세의 아코디언은 이동하지 않음.
     const candidate =
       (source?.isConnected && source.parentElement === container && source) ||

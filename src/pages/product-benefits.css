@@ -10,6 +10,9 @@ div[data-widget-type="shop_view"] .goods_form > header {
 #prod_detail .prod-detail-coupon-container .btn-coupon-square {
   border-radius: 0 !important;
 }
+#prod_detail .prod-detail-coupon-container:has(.prod-detail-coupon-container-price-text) {
+  border: 1px solid #ddd !important;
+}
 #prod_detail .prod-detail-coupon-container:has(.prod-detail-coupon-container-coupon-text),
 #prod_detail .prod-detail-coupon-container .btn-coupon-square {
   border: 0 !important;
@@ -24,5 +27,6 @@ div[data-widget-type="shop_view"] .goods_form > header {
   display: block;
   width: 100%;
   clear: both;
+  margin-top: 20px;
   margin-bottom: 20px;
 }

@@ -1,5 +1,5 @@
 /* ================================================
-   1. 사은품 — 옵션 아래·구매 버튼 위, 컴포넌트 내부 스타일
+   1. 사은품 — 페이·품절 버튼 아래·아코디언 위
 ================================================ */
 (() => {
   if (window.__gngrProductBenefits) return;
@@ -50,6 +50,15 @@
     }
   `;
   let frame = 0;
+  function visible(element) {
+    if (!element || !element.getClientRects().length) return false;
+    if (element.getBoundingClientRect().height <= 0) return false;
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+    }
+    return true;
+  }
   function styleHost(host) {
     const shadow = host.shadowRoot;
     if (!shadow) return;
@@ -76,10 +85,14 @@
         if (block.classList.contains('gngr-freebie-position')) block.classList.remove('gngr-freebie-position');
         return;
       }
+      const social = form.querySelector('._social_pc_position');
       const buttons = form.querySelector(':scope > .buy_btns.pc');
-      if (buttons && block.parentElement === form) {
+      let target = visible(social) ? social : visible(buttons) ? buttons : null;
+      if (target && block.parentElement === form) {
+        while (target.parentElement && target.parentElement !== form) target = target.parentElement;
+        if (target.parentElement !== form) return;
         if (!block.classList.contains('gngr-freebie-position')) block.classList.add('gngr-freebie-position');
-        if (buttons.previousElementSibling !== block) buttons.before(block);
+        if (target.nextElementSibling !== block) target.after(block);
       }
     });
   }
@@ -89,10 +102,14 @@
   function start() {
     const root = document.querySelector('#prod_detail');
     if (!root) return;
-    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+    new MutationObserver(schedule).observe(root, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ['class', 'style', 'hidden']
+    });
     // ShadowRoot 부착 자체는 DOM 변경 이벤트가 없어 정의 완료 후 한 번 더 확인.
     if (window.customElements) customElements.whenDefined('fo-prod-detail-freebie').then(schedule);
     window.addEventListener('load', schedule, { once: true });
+    window.addEventListener('resize', schedule, { passive: true });
     schedule();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

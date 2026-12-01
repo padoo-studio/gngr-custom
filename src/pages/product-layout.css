@@ -152,7 +152,7 @@
     max-width: var(
       --gngr-info-width
     ) !important;
-    margin: 60px 0 0 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box !important;
   }
@@ -332,4 +332,56 @@
 /* 상품 Q&A 아래 구분선만 제거. 푸터 구분선은 유지. */
 body.shop_view #hr_w2017102059e9cd3f31223 hr {
   border: 0 !important;
+}
+
+/* PC 경로 메뉴 — 샵 카테고리와 같은 글자·좌측 시작 위치 */
+@media (min-width: 992px) {
+  #prod_detail ul.sub_depth {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 5px 0 0 !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+  #prod_detail .sub_depth > li:not(:first-child) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #prod_detail .sub_depth > li > a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    color: #222 !important;
+  }
+  #prod_detail .sub_depth .icon-arrow-right {
+    display: inline-block !important;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    margin: 0 2px 0 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid #222;
+    border-right: 1px solid #222;
+    transform: rotate(45deg);
+    line-height: 1;
+  }
+  #prod_detail .sub_depth .icon-arrow-right::before {
+    content: none !important;
+  }
+}
+@media (min-width: 1500px) {
+  #prod_detail #prod_goods_form {
+    margin: 60px 0 0 !important;
+  }
 }

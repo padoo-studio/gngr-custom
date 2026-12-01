@@ -209,7 +209,7 @@ async function main() {
     let clicks = 0;
     card.addEventListener('click', () => clicks++);
     await pause(60);
-    assert.equal(d.querySelector('.buy_btns.pc').previousElementSibling, host.parentElement);
+    assert.equal(d.querySelector('.buy_btns.pc').nextElementSibling, host.parentElement);
     assert(host.parentElement.classList.contains('gngr-freebie-position'));
     assert.equal(shadow.querySelectorAll('#gngr-freebie-style').length, 1);
     postcss.parse(shadow.querySelector('style').textContent);
@@ -222,7 +222,7 @@ async function main() {
     await pause(60);
     assert(!d.querySelector('.gngr-freebie-position'));
     dom.window.close();
-    passed('freebie moves below options, keeps events and shadow styling after rerenders, leaves no spacing without gifts');
+    passed('freebie moves below purchase buttons, keeps events and shadow styling after rerenders, leaves no spacing without gifts');
   }
   {
     let copied;
@@ -339,6 +339,34 @@ async function main() {
     assert(d.querySelector('.detail_detail_wrap_mobile #mobile-accordion'));
     dom.window.close();
     passed('absent payment uses sold-out buttons; summary and mobile accordions remain untouched');
+  }
+  {
+    const { w, d, dom } = fixture(accordion);
+    const shell = d.createElement('magnet-shell');
+    const host = d.createElement('fo-prod-detail-freebie');
+    shell.append(host);
+    d.getElementById('prod_goods_form').prepend(shell);
+    const shadow = host.attachShadow({mode: 'open'});
+    shadow.innerHTML = '<div data-promotion-name="Tea"><img alt="Gift"><p>Tea</p></div>';
+    w.eval(read('src/pages/product-position.js'));
+    w.eval(read('src/pages/product-benefits.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(100);
+    assert.equal(d.getElementById('pay-container').nextElementSibling, shell);
+    assert(shell.nextElementSibling.classList.contains('gngr-detail-accordion'));
+    d.querySelector('._social_pc_position').style.display = 'none';
+    await pause(100);
+    assert.equal(d.getElementById('buy-buttons').nextElementSibling, shell);
+    assert(shell.nextElementSibling.classList.contains('gngr-detail-accordion'));
+    const parent = shell.parentElement;
+    let moves = 0;
+    const observer = new w.MutationObserver(records => { moves += records.filter(r => r.type === 'childList').length; });
+    observer.observe(parent, { childList: true });
+    await pause(100);
+    assert.equal(moves, 0);
+    observer.disconnect();
+    dom.window.close();
+    passed('payment or sold-out buttons precede freebie then accordion; modules settle without repeated moves');
   }
   {
     const { w, d, dom } = fixture(
