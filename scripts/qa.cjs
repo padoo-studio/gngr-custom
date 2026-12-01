@@ -151,6 +151,50 @@ async function main() {
   }
 
   {
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
+      <label id="soldout-color" class="radio_color_option" data-opttype="color" data-title="black"></label>
+      <label id="missing-color" class="radio_color_option" data-opttype="color" data-title="blue"></label>
+      </div><div class="prod_additional_list"><div class="list-item disabled" id="soldout-item">
+      <a href="javascript:;"><img alt="SAMPLE TOFU black"></a></div></div></div>`);
+    w.history.replaceState(null, '', '/shop_view?idx=592');
+    let requests = 0;
+    w.fetch = async (url, options) => {
+      requests++;
+      assert.equal(url, '/shop/load_prod_additional.cm');
+      assert.equal(new URLSearchParams(options.body).get('prod_idx'), '592');
+      return { ok: true, json: async () => ({ msg: 'SUCCESS', prod_additional: { prod_list: [
+        { idx: 579, name: { kr: 'SAMPLE TOFU black' }, prod_status: 'soldout' }
+      ] } }) };
+    };
+    w.eval(read('src/pages/product-colors.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert.equal(d.getElementById('soldout-color').dataset.gngrColorLink, '/shop_view?idx=579');
+    assert.equal(d.getElementById('soldout-color').getAttribute('aria-disabled'), 'false');
+    assert.equal(d.getElementById('missing-color').dataset.gngrColorLink, 'none');
+    assert(d.getElementById('soldout-item').classList.contains('disabled'));
+    d.getElementById('soldout-item').innerHTML = '<a href="javascript:;"><img alt="SAMPLE TOFU black"></a>';
+    await pause(60);
+    assert.equal(d.querySelector('#soldout-item a').dataset.additionalProdIdx, '579');
+    assert.equal(requests, 1);
+    dom.window.close();
+    passed('sold-out add-ons recover dynamic product IDs, survive rerender, keep unavailable colors blocked and stock state unchanged');
+  }
+  {
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
+      <label class="radio_color_option" data-opttype="color" data-title="black"></label></div>
+      <div class="prod_additional_list"><div class="list-item disabled"><a><img alt="SAMPLE TOFU black"></a></div></div></div>`);
+    w.history.replaceState(null, '', '/shop_view?idx=592');
+    w.fetch = async () => { throw new Error('Offline'); };
+    w.eval(read('src/pages/product-colors.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert.equal(d.querySelector('label').dataset.gngrColorLink, 'none');
+    assert(!d.querySelector('a').hasAttribute('data-additional-prod-idx'));
+    dom.window.close();
+    passed('failed sold-out lookup does not invent product links');
+  }
+  {
     let copied;
     const dom = new JSDOM(read('dist/index.html'), {
       runScripts: 'dangerously',

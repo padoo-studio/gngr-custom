@@ -9,6 +9,53 @@
   const productSelector = 'a[data-additional-prod-idx]';
   const normalize = value => (value || '')
     .normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  let additionalRequestStarted = false;
+  const additionalIdsByName = new Map();
+
+  /* 품절 추가상품은 아임웹 HTML에서 상품번호가 빠지므로 원본 목록에서 보완. */
+  function restoreSoldOutLinks(root) {
+    const links = [...root.querySelectorAll(
+      '.prod_additional_list .list-item.disabled a:not([data-additional-prod-idx])'
+    )];
+    if (!links.length) return;
+    for (const link of links) {
+      const name = normalize(link.querySelector('img')?.alt);
+      const ids = additionalIdsByName.get(name);
+      if (ids?.size === 1) setAttribute(link, 'data-additional-prod-idx', [...ids][0]);
+    }
+    if (additionalRequestStarted || !links.some(link => !link.hasAttribute('data-additional-prod-idx'))) return;
+    const idx = new URL(location.href).searchParams.get('idx');
+    if (!/^[1-9]\d*$/.test(idx || '')) return;
+    additionalRequestStarted = true;
+    fetch('/shop/load_prod_additional.cm', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: new URLSearchParams({ prod_idx: idx, selected_additional_prod_idx: '0' }).toString()
+    }).then(response => {
+      if (!response.ok) throw new Error('Additional product lookup failed');
+      return response.json();
+    }).then(data => {
+      if (data.msg !== 'SUCCESS') return;
+      for (const product of data.prod_additional?.prod_list || []) {
+        const productIdx = String(product.idx || '');
+        if (!/^[1-9]\d*$/.test(productIdx)) continue;
+        const names = typeof product.name === 'string' ? [product.name] : Object.values(product.name || {});
+        for (const value of names) {
+          const name = normalize(value);
+          if (!name) continue;
+          if (!additionalIdsByName.has(name)) additionalIdsByName.set(name, new Set());
+          additionalIdsByName.get(name).add(productIdx);
+        }
+      }
+      if (root.isConnected) setup(root);
+    }).catch(() => {
+      // 조회 실패 시 번호를 추측하지 않고 기존 비활성 상태 유지.
+    });
+  }
 
   function setAttribute(element, name, value) {
     if (element.getAttribute(name) !== value) element.setAttribute(name, value);
@@ -97,6 +144,7 @@
   }
 
   function setup(root) {
+    restoreSoldOutLinks(root);
     setupOptionalSelects(root);
     setupLensNotice(root);
     setupColorNotice(root);
