@@ -71,7 +71,7 @@ async function main() {
   }
 
   const accordion = `<div class="accordion"><div class="accordion-title" id="outside">Other widget</div><div></div></div>
-    <div id="prod_detail"><form id="prod_goods_form"><div class="goods_summary"><div class="accordion accordion-bj" id="accordion">
+    <div id="prod_detail"><form id="prod_goods_form"><div class="goods_summary"><div class="accordion accordion-gg" id="accordion">
     <div class="accordion-wrap"><div class="accordion-title" id="first">First</div><div class="accordion-body"></div></div>
     <div class="accordion-wrap"><div class="accordion-title" id="second">Second</div><div class="accordion-body"></div></div>
     </div></div><div id="pay-container"><div class="_social_pc_position"><div id="naverPayWrap"><a class="npay_btn_pay">Pay</a></div></div></div></form></div>`;
