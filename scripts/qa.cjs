@@ -65,9 +65,13 @@ async function main() {
     assert.equal(label.getAttribute('data-title'), 'clay');
     label.dispatchEvent(new w.Event('mouseenter'));
     assert.equal(d.querySelector('.gngr-color-option-name').textContent, 'clay');
+    let nextThumbnailClicks = 0;
+    d.querySelector('.shop_goods_img a[href="#two"]').addEventListener('click', event => {
+      event.preventDefault();
+      nextThumbnailClicks++;
+    });
     d.querySelector('.gngr-detail-arrow--next').click();
-    await pause(0);
-    assert.equal(w.location.hash, '#two');
+    assert.equal(nextThumbnailClicks, 1);
     dom.window.close();
     passed('gallery arrows navigate and color hover preserves the product-link name');
   }
