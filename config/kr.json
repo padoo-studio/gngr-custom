@@ -28,7 +28,7 @@
     },
     "productRecommendation": {
       "id": "s2026111807905a64c1a5d",
-      "name": "상품 상세 — 추천상품 (현재 숨김)",
+      "name": "상품 상세 — 추천상품",
       "module": "product"
     }
   },
@@ -40,6 +40,6 @@
     "submenuLabel": "하위 메뉴"
   },
   "product": {
-    "hideRecommendation": true
+    "hideRecommendation": false
   }
 }
