@@ -60,7 +60,7 @@
 
   function refreshOpenAccordions() {
     document
-      .querySelectorAll('#prod_detail .accordion-bj .accordion-title.active')
+      .querySelectorAll('#prod_detail .accordion-gg .accordion-title.active')
       .forEach(function (title) {
         var body = title.nextElementSibling;
         if (!body) return;
@@ -69,7 +69,7 @@
   }
 
   function init() {
-    document.querySelectorAll('#prod_detail .accordion-bj').forEach(function (accordion) {
+    document.querySelectorAll('#prod_detail .accordion-gg').forEach(function (accordion) {
       setupAccordion(accordion);
     });
 
