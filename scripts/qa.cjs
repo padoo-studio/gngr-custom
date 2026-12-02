@@ -254,6 +254,8 @@ async function main() {
     assert(!generated('product', 'js').includes('window.__gngrProductAccordion'));
     assert(!generated('product', 'js').includes('window.__gngrDetailAccordionPosition'));
     const { w, d, dom } = fixture(accordion);
+    // 캐시된 구 상세 코드의 공통 상세 이동 초기화가 먼저 실행된 상황.
+    w.__gngrDetailAccordionPosition = true;
     w.eval(generated('product-accordion', 'js'));
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
     await pause(60);
@@ -264,7 +266,7 @@ async function main() {
     assert(!w.__gngrColorNavigationV2);
     assert(!w.__gngrProductBenefits);
     dom.window.close();
-    passed('standalone accordion bundle works without loading layout, color navigation or benefits; main bundle excludes its implementation');
+    passed('standalone accordion works despite legacy initialization flags and does not load layout, colors or benefits');
   }
   {
     const { w, d, dom } = fixture(accordion);

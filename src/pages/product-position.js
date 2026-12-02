@@ -3,8 +3,9 @@
    모바일에서는 상품 설명의 원래 위치 유지.
 ================================================ */
 (() => {
-  if (window.__gngrDetailAccordionPosition) return;
-  window.__gngrDetailAccordionPosition = true;
+  // 분리 전 상세 코드가 캐시에 남아 있어도 새 상품 설명 이동은 초기화.
+  if (window.__gngrSummaryAccordionPosition) return;
+  window.__gngrSummaryAccordionPosition = true;
   const desktop = matchMedia('(min-width: 992px)');
   let frame = 0;
   let source;
