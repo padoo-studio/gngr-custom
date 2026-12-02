@@ -17,8 +17,8 @@ MODULES = {
     'curation': ['pages/curation'],
     'about': ['pages/about'],
     'product': ['pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
-                'pages/product-accordion', 'pages/product-position', 'pages/product-colors',
-                'pages/product-benefits'],
+                'pages/product-colors', 'pages/product-benefits'],
+    'product-accordion': ['pages/product-accordion', 'pages/product-position'],
 }
 
 
@@ -89,7 +89,8 @@ def make_index(out, config, manifest, site):
     base = 'https://padoo-studio.github.io/gngr-custom/' + ('' if site == 'kr' else site + '/')
     labels = {'menu': '메뉴', 'account': '로그인·회원가입',
               'about': '어바웃 페이지',
-              'product': '상품 상세 페이지'}
+              'product': '상품 상세 페이지',
+              'product-accordion': '상품 설명 아코디언 (단독 연결)'}
     snippets = {}
     for key, files in manifest.items():
         tags = []

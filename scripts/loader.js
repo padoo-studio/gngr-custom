@@ -37,7 +37,7 @@
         const files = manifest[module];
         if (!files) throw new Error(`알 수 없는 모듈: ${module}`);
         // 남아 있는 외부 모듈의 CSS 우선순위를 고정.
-        const order = ['menu', 'account', 'curation', 'about', 'product'];
+        const order = ['menu', 'account', 'curation', 'about', 'product', 'product-accordion'];
         const slot = document.createElement('meta');
         slot.dataset.gngrSlot = module;
         const after = [...document.head.querySelectorAll('meta[data-gngr-slot]')].find(

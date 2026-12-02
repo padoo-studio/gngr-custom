@@ -1,6 +1,6 @@
 /* ================================================
-   1. PC 공통 상세 아코디언 — 결제·품절 버튼 아래 배치
-   모바일에서는 공통 상세 영역의 원래 위치 유지.
+   1. PC 상품 설명 아코디언 — 페이·사은품 아래 배치
+   모바일에서는 상품 설명의 원래 위치 유지.
 ================================================ */
 (() => {
   if (window.__gngrDetailAccordionPosition) return;
@@ -51,10 +51,10 @@
     if (target.nextElementSibling?.classList.contains('gngr-freebie-position')) {
       target = target.nextElementSibling;
     }
-    // PC 공통 상세만 탐색. 상품 요약·모바일 상세의 아코디언은 이동하지 않음.
+    // 상품 설명의 아코디언만 이동. 상세 상단 공통 영역은 건드리지 않음.
     const candidate =
       (source?.isConnected && source.parentElement === container && source) ||
-      document.querySelector('#prod_detail .detail_detail_wrap #prod_detail_body .accordion.accordion-gg');
+      form.querySelector('.goods_summary .accordion.accordion-gg');
     if (candidate && candidate !== source) {
       restore();
       marker?.remove();

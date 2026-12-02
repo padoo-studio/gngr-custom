@@ -246,10 +246,37 @@ async function main() {
   }
 
   const accordion = `<div class="accordion"><div class="accordion-title" id="outside">Other widget</div><div></div></div>
-    <div id="prod_detail"><form id="prod_goods_form"><div class="goods_summary"></div><div class="buy_btns pc" id="buy-buttons">Buy</div><div id="pay-container"><div class="_social_pc_position"><div id="naverPayWrap"><a class="npay_btn_pay">Pay</a></div></div></div></form><div class="detail_detail_wrap"><div id="prod_detail_body"><div class="accordion accordion-gg" id="accordion">
+    <div id="prod_detail"><form id="prod_goods_form"><div class="goods_summary"><div class="fr-view"><div class="accordion accordion-gg" id="accordion">
     <div class="accordion-wrap"><div class="accordion-title" id="first">First</div><div class="accordion-body"></div></div>
     <div class="accordion-wrap"><div class="accordion-title" id="second">Second</div><div class="accordion-body"></div></div>
-    </div></div></div></div>`;
+    </div></div></div><div class="buy_btns pc" id="buy-buttons">Buy</div><div id="pay-container"><div class="_social_pc_position"><div id="naverPayWrap"><a class="npay_btn_pay">Pay</a></div></div></div></form><div class="detail_detail_wrap"><div id="prod_detail_body"></div></div></div>`;
+  {
+    assert(!generated('product', 'js').includes('window.__gngrProductAccordion'));
+    assert(!generated('product', 'js').includes('window.__gngrDetailAccordionPosition'));
+    const { w, d, dom } = fixture(accordion);
+    w.eval(generated('product-accordion', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(d.querySelector('#pay-container + .gngr-detail-accordion #accordion'));
+    d.getElementById('first').click();
+    assert(d.getElementById('first').classList.contains('active'));
+    assert(!w.__gngrProductDetailFull);
+    assert(!w.__gngrColorNavigationV2);
+    assert(!w.__gngrProductBenefits);
+    dom.window.close();
+    passed('standalone accordion bundle works without loading layout, color navigation or benefits; main bundle excludes its implementation');
+  }
+  {
+    const { w, d, dom } = fixture(accordion);
+    d.getElementById('prod_detail_body').append(d.getElementById('accordion'));
+    w.eval(generated('product-accordion', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(d.querySelector('#prod_detail_body #accordion'));
+    assert(!d.querySelector('.gngr-detail-accordion'));
+    dom.window.close();
+    passed('common detail accordion is never relocated when the product summary has no accordion');
+  }
   {
     const { w, d, dom } = fixture(accordion);
     w.eval(read('src/pages/product-accordion.js'));
@@ -278,7 +305,7 @@ async function main() {
     media.matches = false;
     media.dispatchEvent(new w.Event('change'));
     await pause(60);
-    assert(d.querySelector('.detail_detail_wrap #accordion'));
+    assert(d.querySelector('.goods_summary #accordion'));
     assert(!d.querySelector('.gngr-detail-accordion'));
     media.matches = true;
     media.dispatchEvent(new w.Event('change'));
@@ -291,7 +318,7 @@ async function main() {
   }
   {
     const { w, d, media, dom } = fixture(accordion);
-    const common = d.getElementById('prod_detail_body');
+    const common = d.querySelector('.goods_summary .fr-view');
     common.insertAdjacentHTML('afterbegin', '<p id="detail-before">Before</p>');
     common.insertAdjacentHTML('beforeend', '<p id="detail-after">After</p>');
     w.eval(read('src/pages/product-position.js'));
@@ -309,7 +336,7 @@ async function main() {
     await pause(60);
     assert.equal(d.querySelectorAll('.gngr-detail-accordion #accordion').length, 1);
     dom.window.close();
-    passed('common detail accordion moves below payment and restores between original siblings on mobile');
+    passed('summary accordion moves below payment and restores between original siblings on mobile');
   }
   {
     const { w, d, dom } = fixture(
@@ -329,16 +356,16 @@ async function main() {
   {
     const { w, d, dom } = fixture(accordion);
     d.getElementById('pay-container').remove();
-    d.querySelector('.goods_summary').innerHTML = '<div class="accordion accordion-gg" id="old-summary"></div>';
+    d.getElementById('prod_detail_body').innerHTML = '<div class="accordion accordion-gg" id="common-accordion"></div>';
     d.getElementById('prod_detail').insertAdjacentHTML('afterbegin', '<div class="detail_detail_wrap_mobile"><div id="prod_detail_body"><div class="accordion accordion-gg" id="mobile-accordion"></div></div></div>');
     w.eval(read('src/pages/product-position.js'));
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
     await pause(60);
     assert(d.querySelector('#buy-buttons + .gngr-detail-accordion #accordion'));
-    assert(d.querySelector('.goods_summary #old-summary'));
+    assert(d.querySelector('.detail_detail_wrap #common-accordion'));
     assert(d.querySelector('.detail_detail_wrap_mobile #mobile-accordion'));
     dom.window.close();
-    passed('absent payment uses sold-out buttons; summary and mobile accordions remain untouched');
+    passed('absent payment uses sold-out buttons; common and mobile accordions remain untouched');
   }
   {
     const { w, d, dom } = fixture(accordion);
