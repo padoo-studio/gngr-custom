@@ -311,6 +311,13 @@ span.more__link {
 }
 
 /* 제목에 gngr-gallery-arrow 클래스를 넣은 항목에만 화살표 */
+.doz_sys [data-widget-type='gallery2'] .text_wrap .gngr-gallery-arrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  vertical-align: bottom;
+}
+
 .doz_sys
   [data-widget-type='gallery2']
   a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
@@ -323,12 +330,13 @@ span.more__link {
 
   width: 16px !important;
   height: 16px !important;
-  margin: 0 0 0 10px !important;
+  flex: 0 0 16px;
+  margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
 
   background: currentColor !important;
-  vertical-align: baseline;
+  vertical-align: middle;
   pointer-events: none;
 
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M5 5h14v14' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E")
@@ -338,7 +346,7 @@ span.more__link {
 
   opacity: 0 !important;
   visibility: visible !important;
-  transform: translate(-4px, 3px) !important;
+  transform: translate(-4px, 0) !important;
 
   transition:
     opacity 0.35s ease,
@@ -1024,10 +1032,20 @@ table.gngr-repair-table.tableHorizontal td {
   padding: 30px 20px;
   text-align: left;
 }
-/*갤러리 위젯 */
-.widget._gallery_wrap p.title{
-   padding: 20px!important;
-}
+  /* 갤러리 제목 패딩: 모바일 갤러리 전체를 이 값 한 곳에서 조절 */
+  .doz_sys [data-widget-type='gallery2'] {
+    --gngr-gallery-caption-padding: 20px;
+  }
+
+  .doz_sys [data-widget-type='gallery2'] .item_gallary .text_wrap > .title {
+    padding: var(--gngr-gallery-caption-padding) !important;
+  }
+
+  /* 화살표 제목 아래의 글자 기준선 여백 제거 — 설명 행간은 유지 */
+  .doz_sys [data-widget-type='gallery2'] .item_gallary
+    .text_wrap > .title:has(.gngr-gallery-arrow) {
+    line-height: 1 !important;
+  }
 
     .doz_sys .extend_section main > .doz_row .widget.calendar, .doz_sys main > .doz_row .widget.calendar, .doz_sys .extend_section main > .doz_row .widget.gallery.list-style-card .ma-item, .doz_sys main > .doz_row .widget.board .list-style.card, .doz_sys .extend_section .doz_row .widget.form-widget, .doz_sys .extend_section main > .doz_row .widget.form-widget, .doz_sys main > .doz_row .widget.form-widget, .doz_sys .extend_section .doz_row .widget.widget_text_wrap, .doz_sys .extend_section main > .doz_row .widget.widget_text_wrap, .doz_sys main > .doz_row .widget.widget_text_wrap, .doz_sys .extend_section .doz_row .widget.board, .doz_sys .extend_section main > .doz_row .widget.board, .doz_sys main > .doz_row .widget.board, .doz_sys main > .doz_row .widget .menu-vertical, .doz_sys .extend_section .doz_row .widget .menu-vertical, .doz_sys main > .doz_row .widget.menu-vertical, .doz_sys .extend_section .doz_row .widget.button, .doz_sys .extend_section main > .doz_row .widget.button, .doz_sys main > .doz_row .widget.button, .doz_sys .extend_section .doz_row [data-widget-type="attendance_event"], .doz_sys .extend_section main > .doz_row [data-widget-type="attendance_event"], .doz_sys main > .doz_row [data-widget-type="attendance_event"] {
         padding-left: 20px;
