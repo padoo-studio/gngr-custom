@@ -1037,7 +1037,7 @@ table.gngr-repair-table.tableHorizontal td {
 }
   /* 갤러리 제목 패딩: 모바일 갤러리 전체를 이 값 한 곳에서 조절 */
   .doz_sys [data-widget-type='gallery2'] {
-    --gngr-gallery-caption-padding: 20px;
+    --gngr-gallery-caption-padding: 20px 20px 30px;
   }
 
   .doz_sys [data-widget-type='gallery2'] .item_gallary .text_wrap > .title {
