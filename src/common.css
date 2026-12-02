@@ -888,6 +888,37 @@ table.gngr-repair-table.tableHorizontal td {
    15. 모바일 — 갤러리 간격·상품 여백·비주얼 텍스트
 ================================================ */
 @media (max-width: 991px) {
+  /* 모바일 헤더: 메뉴·로고·회원·장바구니의 세로 중앙선 통일 */
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn']) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    :is(.inline-col-group, .inline-col, .login_btn .btn-wrap, .login_btn_item, .icon_class) {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    .inline-col-group-right {
+    justify-content: flex-end;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    .inline-col-group-center {
+    justify-content: center;
+  }
+
+  /* 이미지·아이콘 아래에 생기는 글자 기준선 여백 제거 */
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    :is([data-widget-type='inline_logo'] .img_box > a,
+        [data-widget-type='inline_logo'] img,
+        .login_btn .icon_class > i) {
+    display: block !important;
+  }
+
   /* 반복 푸터: 고객센터 / 안내·서비스 2열 / 소셜 */
   #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) {
     display: grid !important;
