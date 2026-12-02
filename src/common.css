@@ -288,10 +288,13 @@ span.underr {
   word-break: keep-all;
 }
 
-span.more__link {
+.doz_sys [data-widget-type='gallery2'] .text_wrap .more__link {
+  display: inline-block;
   font-size: 12px !important;
   text-decoration: underline;
-  line-height: 4.5 !important;
+  line-height: 1.4 !important;
+  margin-top: 20px;
+  vertical-align: bottom;
 }
 
 /* 링크가 있는 갤러리 이미지 확대 */
