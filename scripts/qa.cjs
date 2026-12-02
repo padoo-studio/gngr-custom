@@ -480,7 +480,7 @@ async function main() {
     const errors = [];
     virtualConsole.on('error', (...args) => errors.push(args));
     virtualConsole.on('jsdomError', (error) => errors.push(error));
-    const tags = ['account', 'menu', 'account']
+    const tags = ['account', 'menu', 'common', 'common', 'account']
       .map(
         (module) =>
           `<script src="https://assets.example/loader.js" data-gngr-module="${module}"></script>`,
@@ -502,7 +502,8 @@ async function main() {
     const links = [...dom.window.document.querySelectorAll('link[rel="stylesheet"]')].map(
       (node) => node.href.split('/').pop().split('.')[0],
     );
-    assert.deepEqual(links, ['menu', 'account']);
+    assert.deepEqual(links, ['common', 'menu', 'account']);
+    assert.equal(calls.common, 1);
     assert.equal(calls.account, 1);
     assert.equal(calls.board, undefined);
     assert.equal(calls.menu, 1);

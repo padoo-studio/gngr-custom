@@ -2,20 +2,30 @@
 
 연결 안내: https://padoo-studio.github.io/gngr-custom/
 
-**공통·게시판 코드는 사이트 직접 삽입 방식으로 이전했습니다.** 사용자가 사이트 교체를 완료한 후 현재 저장소의 해당 소스·원본 사본과 공개 배포를 제거했습니다. 과거 커밋에는 변경 이력이 남아 있습니다.
+**공통 코드는 2026-12-02에 전달받은 첨부본을 기준으로 다시 외부 배포합니다.** 게시판 공통도 공통 배포에 포함합니다. 메뉴·로그인·회원가입과 페이지별 코드는 기존 연결 상태를 유지합니다.
 
 ## 현재 관리 범위
 
 | 내용 | 수정 파일 |
 |---|---|
+| 공통·게시판·메인 비주얼·마이페이지 | `src/common.css`, `src/common.js` |
 | 메뉴 | `src/menu.css`, `src/menu.js` |
 | 로그인·회원가입 | `src/account.css`, `src/account.js` |
 | 어바웃 | `src/pages/about.css`, `src/pages/about.js` |
 | 상품 상세 | `src/pages/product-*` |
-| 남은 모듈의 섹션·위젯 ID·문구 | `config/kr.json` |
+| 섹션·위젯 ID·문구 | `config/kr.json` |
 | 큐레이션 직접 삽입용 보관본 | `site-inline/curation.html` |
 
-공통 코드 수정은 아임웹에 직접 넣은 코드에서 진행하세요. `common.css`, `common.js`, `board.css`, `board.js` 외부 주소와 `data-gngr-module="common"`·`board` 연결은 더 이상 제공하지 않습니다.
+`common.css`·`common.js`에는 첨부 공통 코드만 포함됩니다. 로그인·회원가입 코드는 공통에 합치거나 수정하지 않았습니다. `account.css`·`account.js` 등 기존 연결 상태를 유지하세요. `board`는 별도 배포하지 않습니다.
+
+사이트 공통 **Header Code**에서 다음 두 줄로 연결합니다. 기존 공통 인라인 스타일·스크립트만 이 연결로 교체합니다.
+
+```html
+<link rel="stylesheet" href="https://padoo-studio.github.io/gngr-custom/assets/common.css">
+<script src="https://padoo-studio.github.io/gngr-custom/assets/common.js" defer></script>
+```
+
+첨부 원본은 `original/common-20261202.html`에 그대로 보관하고, 메인 비주얼의 섹션 지정은 유지했습니다. 이 첨부본에 없는 별도 페이지 코드나 연관상품·게시판 인접 글 목록 코드를 새로 합치지는 않았습니다. 해당 코드가 사이트에 별도로 설치되어 있다면 유지하세요.
 
 ## 외부 연결
 
