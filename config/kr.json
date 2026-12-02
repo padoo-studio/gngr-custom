@@ -41,11 +41,6 @@
       "name": "어바웃 ONLINE — 버튼 위젯",
       "module": "common"
     },
-    "galleryArrow": {
-      "id": "w20261105bd067b58afaf7",
-      "name": "메인 — 제목 옆 화살표 갤러리",
-      "module": "common"
-    },
     "visualLeft": {
       "id": "s202611041309cbc1a976f",
       "name": "메인 — 좌측 50% 비주얼",

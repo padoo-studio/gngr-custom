@@ -1,13 +1,12 @@
 /* ================================================
-   한국어 | 섹션·위젯 ID 목록
+   한국어 | 섹션·위젯 ID · 선택 클래스 목록
 ================================================
    공통 푸터 : 버튼 + 세로 구분선
    #{{footerPrimary}}
    어바웃의 ONLINE 영역 : 버튼
    #{{onlineButtons}}
    메인페이지 : 
-   제목 옆 호버 화살표 갤러리
-   #{{galleryArrow}}
+   제목 옆 호버 화살표 : 제목에 .gngr-gallery-arrow 클래스
    좌 50% 비주얼 1
    #{{visualLeft}}
    우 50% 비주얼 2
@@ -314,12 +313,12 @@ span.more__link {
   transition: transform 0.7s ease;
 }
 
-/* 지정한 위젯에만 제목 옆 화살표 */
+/* 제목에 gngr-gallery-arrow 클래스를 넣은 항목에만 화살표 */
 .doz_sys
-  #{{galleryArrow}}
+  [data-widget-type='gallery2']
   a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
   .text_wrap
-  .title::after {
+  .gngr-gallery-arrow::after {
   content: '' !important;
   position: relative !important;
   inset: auto !important;
@@ -359,10 +358,10 @@ span.more__link {
   }
 
   .doz_sys
-    #{{galleryArrow}}
+    [data-widget-type='gallery2']
     a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']):hover
     .text_wrap
-    .title::after {
+    .gngr-gallery-arrow::after {
     opacity: 1 !important;
     transform: translate(0, 0) !important;
   }
@@ -370,10 +369,10 @@ span.more__link {
 
 /* 갤러리 키보드 포커스 */
 .doz_sys
-  #{{galleryArrow}}
+  [data-widget-type='gallery2']
   a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']):focus-visible
   .text_wrap
-  .title::after {
+  .gngr-gallery-arrow::after {
   opacity: 1 !important;
   transform: translate(0, 0) !important;
 }
@@ -709,7 +708,7 @@ span.more__link {
 
 @media (prefers-reduced-motion: reduce) {
   .doz_sys [data-widget-type='gallery2'] a.item_container[href] > .img_wrap,
-  .doz_sys #{{galleryArrow}} a.item_container .text_wrap .title::after,
+  .doz_sys [data-widget-type='gallery2'] a.item_container .text_wrap .gngr-gallery-arrow::after,
   .visual_section [id^='visual_'] .item::before,
   .doz_sys [data-widget-type='shopping'] .shop-item-thumb::after,
   .doz_sys [data-widget-type='shop_showcase'] .item-thumbs::after {
@@ -892,10 +891,10 @@ table.gngr-repair-table.tableHorizontal td {
    15. 모바일 메인 — 갤러리 화살표·비주얼 텍스트 여백
 ================================================ */
 @media (max-width: 991px) {
-  /* 터치 화면에서는 지정 갤러리의 화살표를 항상 표시 */
-  .doz_sys #{{galleryArrow}}
+  /* 모바일에서는 클래스가 있는 제목의 화살표를 항상 표시 */
+  .doz_sys [data-widget-type='gallery2']
     a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
-    .text_wrap .title::after {
+    .text_wrap .gngr-gallery-arrow::after {
     opacity: 1 !important;
     visibility: visible !important;
     transform: translate(0, 0) !important;
