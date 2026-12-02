@@ -885,9 +885,29 @@ table.gngr-repair-table.tableHorizontal td {
 }
 
 /* ================================================
-   15. 모바일 메인 — 갤러리 화살표·비주얼 텍스트 여백
+   15. 모바일 — 갤러리 간격·상품 여백·비주얼 텍스트
 ================================================ */
 @media (max-width: 991px) {
+  /* 그리드 갤러리: 항목 사이 가로·세로 20px, 바깥 여백은 유지 */
+  #doz_body [data-widget-type='gallery2'] .gallery2.type_grid {
+    margin: -10px !important;
+  }
+
+  #doz_body [data-widget-type='gallery2']
+    .gallery2.type_grid .gallery_row > .item_gallary {
+    padding: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 확장 영역의 상품·기획전 위젯: 좌우 20px */
+  /* 일반 영역은 .inside에 이미 20px가 있어 중복 추가하지 않음 */
+  #doz_body .extend_section
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase']) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+
   /* 모바일에서는 클래스가 있는 제목의 화살표를 항상 표시 */
   .doz_sys [data-widget-type='gallery2']
     a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
