@@ -970,6 +970,16 @@ table.gngr-repair-table.tableHorizontal td {
     padding-right: 0 !important;
   }
 
+  /* 100% 채우기: 헤더 여백을 제외한 .op 내부 높이에 텍스트를 맞춤 */
+  /* 100vh를 다시 쓰면 헤더 높이만큼 아래로 넘쳐 링크가 잘림 */
+  .doz_sys#doz_body .visual_section.full_screen_show
+    .op > .header-content:has(.gngr-main-visual__text) {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
+
 .gngr-main-visual__text {
   padding: 30px 20px;
   text-align: left;
