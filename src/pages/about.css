@@ -91,3 +91,13 @@
     --gngr-map-height: 420px;
   }
 }
+
+/* ================================================
+   2. 어바웃 — 버튼 위젯 세로 배치·왼쪽 정렬
+   이 CSS를 연결한 페이지의 모든 버튼 위젯에 적용
+================================================ */
+.doz_sys [data-widget-type='button'] .button_wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}

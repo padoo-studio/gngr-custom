@@ -3,8 +3,6 @@
 ================================================
    공통 푸터 : 버튼 + 세로 구분선
    #{{footerPrimary}}
-   어바웃의 ONLINE 영역 : 버튼
-   #{{onlineButtons}}
    메인페이지 : 
    제목 옆 호버 화살표 : 제목에 .gngr-gallery-arrow 클래스
    좌 50% 비주얼 1
@@ -84,8 +82,7 @@ u {
    2. 반복 하단
 ================================================ */
 
-div#{{footerPrimary}} .button_wrap,
-div#{{onlineButtons}} .button_wrap {
+div#{{footerPrimary}} .button_wrap {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;

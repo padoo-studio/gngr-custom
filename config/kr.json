@@ -36,11 +36,6 @@
       "name": "공통 푸터 — 버튼·세로 구분선",
       "module": "common"
     },
-    "onlineButtons": {
-      "id": "w202611190de55e7af07f0",
-      "name": "어바웃 ONLINE — 버튼 위젯",
-      "module": "common"
-    },
     "visualLeft": {
       "id": "s202611041309cbc1a976f",
       "name": "메인 — 좌측 50% 비주얼",
