@@ -2,10 +2,20 @@
    1. PC 상품 설명 아코디언 — 페이·사은품 아래 여백
 ================================================ */
 @media (min-width: 992px) {
+  html:not(.gngr-accordion-original-visible)
+  #prod_goods_form .goods_summary .accordion.accordion-gg {
+    display: none !important;
+  }
   #prod_goods_form > .gngr-detail-accordion {
+    display: none !important;
     clear: both;
     width: 100%;
     margin-top: 10px;
     margin-bottom: 10px;
+    animation: none !important;
+    transition: none !important;
+  }
+  #prod_goods_form > .gngr-detail-accordion.is-positioned {
+    display: block !important;
   }
 }

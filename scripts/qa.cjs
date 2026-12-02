@@ -281,6 +281,27 @@ async function main() {
   }
   {
     const { w, d, dom } = fixture(accordion);
+    d.getElementById('buy-buttons').remove();
+    d.getElementById('pay-container').remove();
+    const nativeTimeout = w.setTimeout.bind(w);
+    let recover;
+    w.setTimeout = (callback, delay, ...args) => {
+      if (delay === 8000) { recover = callback; return 0; }
+      return nativeTimeout(callback, delay, ...args);
+    };
+    w.eval(generated('product-accordion', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(!d.querySelector('.gngr-detail-accordion'));
+    assert.equal(typeof recover, 'function');
+    recover();
+    assert(d.documentElement.classList.contains('gngr-accordion-original-visible'));
+    assert(d.querySelector('.goods_summary #accordion'));
+    dom.window.close();
+    passed('missing payment and buy area eventually reveals the original accordion instead of hiding it permanently');
+  }
+  {
+    const { w, d, dom } = fixture(accordion);
     w.eval(read('src/pages/product-accordion.js'));
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
     d.getElementById('first').click();
@@ -301,7 +322,7 @@ async function main() {
     await pause(60);
     assert.equal(
       d.querySelector('#pay-container').nextElementSibling.className,
-      'gngr-detail-accordion fr-view',
+      'gngr-detail-accordion fr-view is-positioned',
     );
     assert(d.querySelector('.gngr-detail-accordion #accordion'));
     media.matches = false;

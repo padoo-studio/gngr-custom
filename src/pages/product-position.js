@@ -11,6 +11,7 @@
   let source;
   let marker;
   let container;
+  let fallback;
   function visible(element) {
     if (!element || !element.getClientRects().length) return false;
     const rect = element.getBoundingClientRect();
@@ -70,6 +71,11 @@
       container.append(source);
     }
     if (target.nextElementSibling !== container) target.after(container);
+    if (!container.classList.contains('is-positioned')) container.classList.add('is-positioned');
+    clearTimeout(fallback);
+    if (document.documentElement.classList.contains('gngr-accordion-original-visible')) {
+      document.documentElement.classList.remove('gngr-accordion-original-visible');
+    }
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
@@ -77,6 +83,10 @@
   function start() {
     const root = document.querySelector('#prod_detail');
     if (!root) return;
+    // 배치할 버튼 영역이 끝내 나타나지 않아도 설명을 영구히 숨기지 않음.
+    fallback = setTimeout(() => {
+      if (!container?.isConnected) document.documentElement.classList.add('gngr-accordion-original-visible');
+    }, 8000);
     new MutationObserver(schedule).observe(root, {
       childList: true, subtree: true,
       attributes: true, attributeFilter: ['class', 'style', 'hidden']
