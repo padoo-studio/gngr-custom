@@ -912,6 +912,15 @@ table.gngr-repair-table.tableHorizontal td {
     grid-column: 1 / -1;
   }
 
+  /* 서비스 제목·목록: 가운데 열 시작점에 맞춰 왼쪽 거터 제거 */
+  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+    > .col-dz:nth-child(3),
+  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+    > .col-dz:nth-child(3) :is(.doz_row, .col-dz, .widget) {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
   /* 모바일 슬라이드 화살표: 좌우 끝에서 20px */
   .gallery .owl-controls .owl-prev::before,
   .gallery2 .owl-controls .owl-prev::before,
