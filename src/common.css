@@ -930,6 +930,99 @@ table.gngr-repair-table.tableHorizontal td {
    15. 모바일 — 갤러리 간격·상품 여백·비주얼 텍스트
 ================================================ */
 @media (max-width: 991px) {
+  /* 상품 카테고리 메뉴: 왼쪽 20px · 글자 12px */
+  /* 메뉴·여백 위젯만 있는 영역에서 바깥 패딩과 20px가 중복되지 않게 함 */
+  #doz_body :is(main, main > .inside):has(
+    [data-widget-type='sub_menu']
+      .nav.sub-menu.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3:not(.sub_menu_hide)
+  ):not(:has([data-widget-type]:not([data-widget-type='sub_menu'], [data-widget-type='padding']))) {
+    padding-left: 0 !important;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']:has(
+    .nav.sub-menu.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3:not(.sub_menu_hide)
+  ) > .widget {
+    padding-left: 20px !important;
+    box-sizing: border-box;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']
+    .nav.sub-menu.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+    :is(a, .plain_name) {
+    font-size: 12px !important;
+  }
+
+  /* 상품 정렬 도구: 위아래 빈 공간 없이 왼쪽 정렬 */
+  #doz_body .shop-content .shop-tools {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  #doz_body .shop-content .shop-tools::before,
+  #doz_body .shop-content .shop-tools::after {
+    display: none !important;
+  }
+
+  #doz_body .shop-content .shop-tools .down-btn {
+    float: none !important;
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
+    left: 0 !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  #doz_body .shop-content .shop-tools .down-btn select {
+    height: 30px !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* 모바일 상품 정보: 상품명 → 가격 → 컬러 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a > .item-pay {
+    order: 0;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a > :is(.low-stock-nudge-product-list-color-anchor, .color_tools) {
+    order: 1;
+    margin-top: 8px !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail .color_tools {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #doz_body .shop-item .item-detail .item-pay h2,
+  #doz_body .thumb-row .shop-item {
+    margin-bottom: 0 !important;
+  }
+
   /* 모바일 헤더: 메뉴·로고·회원·장바구니의 세로 중앙선 통일 */
   #doz_header .inline-section:has([data-widget-type='inline_menu_btn']) {
     display: flex !important;
