@@ -1053,6 +1053,16 @@ table.gngr-repair-table.tableHorizontal td {
     display: block;
   }
 
+  /* 모바일에서 앞 문구와 같은 줄로 연결 */
+  .gg-mo-inline {
+    display: inline !important;
+  }
+
+  /* 실제 줄바꿈 태그에 지정한 경우 모바일에서만 줄바꿈 제거 */
+  br.gg-mo-inline {
+    display: none !important;
+  }
+
   /* 사이드 섹션 본문: 모바일 좌우 20px — 사이드 메뉴 내부에는 중복 적용하지 않음 */
   .doz_sys#doz_body .section_wrap:is(.side_left, .side_right) > main > .inside {
     padding-inline: 20px !important;
