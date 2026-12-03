@@ -188,7 +188,7 @@ body.shop_mypage #mypage-summary .img-view > .tabled {
   line-height: 1.6;
   font-size: 15px;
   font-weight: 500;
-  padding-bottom: 15px;
+  padding-bottom: 0;
 }
 .about-14 {
   line-height: 1.7;
