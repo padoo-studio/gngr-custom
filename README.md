@@ -43,7 +43,7 @@
 
 안내 페이지의 해당 CSS·JS 연결 코드를 기존 위치에 넣습니다. 페이지별 코드는 해당 페이지에만 연결합니다. CSS는 해당 적용 범위의 헤더 코드에 배치하면 첫 화면 스타일 지연을 줄일 수 있습니다. 상품 설명·아코디언 HTML은 유지합니다.
 
-`h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3` 경로형 메뉴는 `sub_menu_hide` 유무와 관계없이 활성 밑줄을 숨깁니다. 모바일에서는 해당 메뉴 위젯의 왼쪽·아래 패딩을 20px, 글자 크기를 12px로 적용하며 `src/common.css`에서 관리합니다.
+`h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3` 경로형 메뉴는 `sub_menu_hide` 유무와 관계없이 활성 밑줄을 숨깁니다. 모바일에서는 해당 메뉴 위젯의 왼쪽 패딩 20px · 위 10px · 아래 0px, 글자 크기 12px를 적용하며 `src/common.css`에서 관리합니다. 경로 화살표는 PC·모바일 모두 양쪽 간격 8px로 맞추고, 높이는 PC 9px · 모바일 7px로 표시합니다.
 
 어바웃 버튼의 세로 배치·왼쪽 정렬은 `src/pages/about.css`에서 ONLINE 섹션 `#s202611205c0a326572760` 안의 버튼 위젯에만 적용합니다. 글로벌 복제 시 `config/kr.json`의 `aboutOnline` 섹션 번호를 변경하세요. 다른 섹션의 버튼에는 적용하지 않으며, `about.css`·`about.js`의 연결 주소는 그대로 유지합니다.
 
