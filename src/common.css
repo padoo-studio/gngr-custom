@@ -1018,6 +1018,11 @@ table.gngr-repair-table.tableHorizontal td {
     padding-left: 0 !important;
   }
 
+  /* 모바일 드롭다운 버튼 오른쪽 여백 */
+  .doz_sys .dropdown button {
+    margin-right: 20px;
+  }
+
   /* 모바일 상품 정보: 상품명 → 가격 → 컬러 */
   .doz_sys
     :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
