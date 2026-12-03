@@ -830,6 +830,8 @@ table.gngr-repair-table.tableHorizontal td {
 .gngr-repair-table-wrap {
   width: 100% !important;
   overflow-x: auto !important;
+  scrollbar-color: #222 transparent;
+  scrollbar-width: thin;
 }
 .gngr-repair-table {
   width: 100% !important;
@@ -863,16 +865,93 @@ table.gngr-repair-table.tableHorizontal td {
   background: transparent !important;
   vertical-align: middle !important;
 }
-.gngr-repair-table th:nth-child(1),
-.gngr-repair-table td:nth-child(1) {
-  width: 34% !important;
+.gngr-table-scrollbar {
+  display: none;
 }
-.gngr-repair-table th:nth-child(2) {
-  width: 26%;
+
+@media (min-width: 992px) {
+  .gngr-repair-table th:nth-child(1),
+  .gngr-repair-table td:nth-child(1) {
+    width: 34% !important;
+  }
+  .gngr-repair-table th:nth-child(2) {
+    width: 26%;
+  }
+  .gngr-repair-table th:nth-child(3),
+  .gngr-repair-table th:nth-child(4) {
+    width: 20%;
+  }
 }
-.gngr-repair-table th:nth-child(3),
-.gngr-repair-table th:nth-child(4) {
-  width: 20%;
+
+@media (max-width: 991px) {
+  .gngr-repair-table-wrap {
+    /* 표의 최소 너비가 바깥 flex/table-cell 레이아웃까지 넓히지 않게 함 */
+    contain: inline-size;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doz_sys .gngr-repair-table {
+    min-width: 420px !important;
+    table-layout: fixed;
+    /* 각 경계에 한 번만 선을 그려 스크롤 영역 가장자리의 반 픽셀 잘림 방지 */
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #222 !important;
+  }
+
+  .doz_sys .gngr-repair-table :is(thead, tbody, tfoot, tr) {
+    border: 0 !important;
+  }
+
+  .doz_sys .gngr-repair-table :is(th, td) {
+    width: auto !important;
+    padding: 12px 8px 12px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #222 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    box-sizing: border-box;
+  }
+
+  .doz_sys .gngr-repair-table :is(th, td):nth-child(1) { width: 28% !important; }
+  .doz_sys .gngr-repair-table :is(th, td):nth-child(2) { width: 26% !important; }
+  .doz_sys .gngr-repair-table :is(th, td):nth-child(3) { width: 24% !important; }
+  .doz_sys .gngr-repair-table :is(th, td):nth-child(4) { width: 22% !important; }
+
+  /* 2열 연락처 표는 화면 폭에 맞춤 */
+  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) {
+    min-width: 0 !important;
+  }
+  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) :is(th, td):first-child {
+    width: 25% !important;
+  }
+  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) :is(th, td):last-child {
+    width: 75% !important;
+    padding-right: 0 !important;
+  }
+
+  /* iOS 자동 숨김 스크롤바 대신 항상 보이는 위치 표시 — 표 자체는 기본 터치 스크롤 */
+  .gngr-repair-table-wrap.gngr-table-scroll-ready { scrollbar-width: none; }
+  .gngr-repair-table-wrap.gngr-table-scroll-ready::-webkit-scrollbar { height: 0; }
+  .gngr-table-scrollbar {
+    display: block;
+    position: relative;
+    height: 3px;
+    margin-top: 6px;
+    background: #e6e6e0;
+    pointer-events: none;
+  }
+  .gngr-table-scrollbar[hidden] { display: none !important; }
+  .gngr-table-scrollbar__thumb {
+    display: block;
+    height: 100%;
+    width: var(--gngr-scrollbar-width, 100%);
+    transform: translateX(var(--gngr-scrollbar-left, 0px));
+    background: #222;
+  }
 }
 
 /* ================================================

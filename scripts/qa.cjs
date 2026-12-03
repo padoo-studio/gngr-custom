@@ -514,6 +514,35 @@ async function main() {
       'loader avoids manifest requests, deduplicates modules, and preserves CSS order',
     );
   }
+  {
+    const { w, d, dom } = fixture('<div class="gngr-repair-table-wrap"><table class="gngr-repair-table"><tbody><tr><td>수리 항목</td></tr></tbody></table></div>', false);
+    const wrap = d.querySelector('.gngr-repair-table-wrap');
+    let contentWidth = 500;
+    Object.defineProperty(wrap, 'clientWidth', { get: () => 200 });
+    Object.defineProperty(wrap, 'scrollWidth', { get: () => contentWidth });
+    w.eval(generated('common', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    const track = d.querySelector('.gngr-table-scrollbar');
+    assert(track && !track.hidden);
+    assert.equal(track.style.getPropertyValue('--gngr-scrollbar-width'), '80px');
+    assert.equal(track.style.getPropertyValue('--gngr-scrollbar-left'), '0px');
+    wrap.scrollLeft = 300;
+    wrap.dispatchEvent(new w.Event('scroll'));
+    await pause(40);
+    assert.equal(track.style.getPropertyValue('--gngr-scrollbar-left'), '120px');
+    contentWidth = 180;
+    w.dispatchEvent(new w.Event('resize'));
+    await pause(40);
+    assert(track.hidden, 'indicator hides when there is no overflow');
+    contentWidth = 500;
+    w.dispatchEvent(new w.Event('resize'));
+    await pause(40);
+    assert(!track.hidden, 'indicator returns after layout changes');
+    w.eval(generated('common', 'js'));
+    assert.equal(d.querySelectorAll('.gngr-table-scrollbar').length, 1);
+    dom.window.close();
+    passed('guide table indicator follows native scrolling, handles resize and avoids duplicates');
+  }
   console.log(`${checks} checks passed.`);
 }
 main().catch((error) => {

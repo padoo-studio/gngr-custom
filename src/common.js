@@ -147,3 +147,61 @@
     if (initialize() || count >= 40) clearInterval(timer);
   }, 250);
 })();
+
+/* ================================================
+   6. 가이드 표 — 모바일 스크롤 위치 항상 표시
+   iOS 기본 터치 스크롤 유지 / 페이지·위젯 ID 없이 클래스 기준 적용
+================================================ */
+(() => {
+  if (window.__gngrRepairTableScroll) return;
+  window.__gngrRepairTableScroll = true;
+
+  function start() {
+    document.querySelectorAll('.gngr-repair-table-wrap').forEach((wrap) => {
+      const table = wrap.querySelector('.gngr-repair-table');
+      if (!table) return;
+
+      const track = document.createElement('div');
+      track.className = 'gngr-table-scrollbar';
+      track.setAttribute('aria-hidden', 'true');
+      track.hidden = true;
+      const thumb = document.createElement('span');
+      thumb.className = 'gngr-table-scrollbar__thumb';
+      track.appendChild(thumb);
+      wrap.after(track);
+      wrap.classList.add('gngr-table-scroll-ready');
+
+      let frame = 0;
+      function update() {
+        frame = 0;
+        const width = wrap.clientWidth;
+        const maxScroll = wrap.scrollWidth - width;
+        track.hidden = width <= 0 || maxScroll <= 1;
+        if (track.hidden) return;
+        const thumbWidth = Math.min(width, Math.max(24, width * width / wrap.scrollWidth));
+        const progress = Math.min(1, Math.max(0, wrap.scrollLeft / maxScroll));
+        track.style.setProperty('--gngr-scrollbar-width', `${thumbWidth}px`);
+        track.style.setProperty('--gngr-scrollbar-left', `${progress * (width - thumbWidth)}px`);
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      wrap.addEventListener('scroll', schedule, { passive: true });
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(wrap);
+        observer.observe(table);
+      } else {
+        window.addEventListener('resize', schedule, { passive: true });
+      }
+      document.fonts?.ready.then(schedule);
+      update();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
