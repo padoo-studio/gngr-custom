@@ -3,7 +3,6 @@
 ================================================ */
 /* 이 페이지 코드 위젯이 있는 본문 섹션에만 적용 */
 .gngr-about-section {
-  --gngr-map-height: 550px;
   box-sizing: border-box;
 }
 
@@ -12,24 +11,29 @@
   filter: grayscale(100%) !important;
 }
 
-.gngr-map-section [data-widget-type='map_list'] .map-view-area,
-.gngr-map-section [data-widget-type='map_list'] .gmap_wrap,
-.gngr-map-section [data-widget-type='map_list'] [id^='gmap_'] {
-  height: var(--gngr-map-height) !important;
-  max-height: var(--gngr-map-height) !important;
-  min-height: 0 !important;
-}
-
-.gngr-map-section [data-widget-type='map_list'] .map-list {
-  height: calc(var(--gngr-map-height) - 40px) !important;
-}
-
-.gngr-map-section [data-widget-type='map_list'] .map-list-detail {
-  height: calc(var(--gngr-map-height) - 135px) !important;
-  overflow-y: auto !important;
-}
-
 @media (min-width: 992px) {
+  /* 지도 높이는 PC에서만 지정 — 모바일은 위젯 설정 유지 */
+  .gngr-map-section {
+    --gngr-map-height: 550px;
+  }
+
+  .gngr-map-section [data-widget-type='map_list'] .map-view-area,
+  .gngr-map-section [data-widget-type='map_list'] .gmap_wrap,
+  .gngr-map-section [data-widget-type='map_list'] [id^='gmap_'] {
+    height: var(--gngr-map-height) !important;
+    max-height: var(--gngr-map-height) !important;
+    min-height: 0 !important;
+  }
+
+  .gngr-map-section [data-widget-type='map_list'] .map-list {
+    height: calc(var(--gngr-map-height) - 40px) !important;
+  }
+
+  .gngr-map-section [data-widget-type='map_list'] .map-list-detail {
+    height: calc(var(--gngr-map-height) - 135px) !important;
+    overflow-y: auto !important;
+  }
+
   /* 설명글 높이에 맞춘 갤러리 */
   .gngr-about-gallery > [data-widget-type='gallery2'] > ._gallery_wrap,
   .gngr-about-gallery .gallery2,
@@ -63,12 +67,6 @@
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
-  }
-}
-
-@media (max-width: 991px) {
-  .gngr-about-section {
-    --gngr-map-height: 420px;
   }
 }
 
