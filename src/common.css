@@ -1036,6 +1036,11 @@ table.gngr-repair-table.tableHorizontal td {
     border-bottom-color: transparent !important;
   }
 
+  /* 모바일 공통 여백 높이 */
+  .hi_02 {
+    height: 20px;
+  }
+
   /* 상품 카테고리 메뉴: 왼쪽 20px */
   /* 메뉴·여백 위젯만 있는 영역에서 바깥 패딩과 20px가 중복되지 않게 함 */
   #doz_body :is(main, main > .inside):has(
