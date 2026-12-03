@@ -1610,12 +1610,12 @@ body:has(.widget.board .board_view)
     box-sizing: border-box !important;
   }
 
-  /* 상세 바로 다음의 가로선 전용 섹션 제거 — ID 없이 글로벌 복제에도 적용 */
+  /* 상세 바로 다음의 선만 투명하게 함 — 공통 하단 섹션·높이·패딩은 유지 */
   .doz_sys#doz_body .section_wrap:has(.widget.board .board_view)
     + .section_wrap:has([data-widget-type='hr']):not(:has(
       [data-widget-type]:not([data-widget-type='hr'], [data-widget-type='padding'])
-    )) {
-    display: none !important;
+    )) [data-widget-type='hr'] hr {
+    border-top-color: transparent !important;
   }
 
   .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
