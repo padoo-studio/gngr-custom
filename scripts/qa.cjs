@@ -599,6 +599,30 @@ async function main() {
     dom.window.close();
     passed('about gallery follows right-side content height across resize and mobile transitions');
   }
+  {
+    for (const desktop of [true, false]) {
+      const { w, d, dom } = fixture(`<a class="btn profile" href="#profile">
+        <div class="member-info">이름 <span class="badge member-group-badge">일반 회원</span>
+        <div class="email-info">test@example.com</div></div></a>
+        <a class="btn profile"><div class="member-info">기존님<span class="badge">회원</span></div></a>
+        <div class="mypage"><div class="member-info">마이페이지님</div></div>`, desktop);
+      let clicks = 0;
+      const profile = d.querySelector('a.profile');
+      profile.addEventListener('click', (event) => { event.preventDefault(); clicks++; });
+      w.eval(read('src/common.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      assert.equal(d.querySelectorAll('.gngr-profile-name').length, 1);
+      assert.equal(d.querySelector('.gngr-profile-name').textContent, '이름');
+      assert.equal(d.querySelector('.member-group-badge').textContent, '일반 회원');
+      assert.equal(d.querySelector('.email-info').textContent, 'test@example.com');
+      assert.equal(d.querySelector('.mypage .member-info').textContent, '마이페이지님');
+      profile.click();
+      assert.equal(clicks, 1);
+      dom.window.close();
+    }
+    passed('profile name suffix preserves membership, email and clicks without duplicating existing honorifics');
+  }
   console.log(`${checks} checks passed.`);
 }
 main().catch((error) => {

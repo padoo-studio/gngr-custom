@@ -1866,6 +1866,11 @@ body:has(.widget.board .board_view)
   }
 }
 
+/* 프로필 이름 뒤 호칭 — PC·모바일 공통, 회원등급·이메일과 분리 */
+.btn.profile .member-info > .gngr-profile-name::after {
+  content: '님';
+}
+
 /* ================================================
    25. 모바일 — 배경·지도 위젯 공통 여백
    섹션·위젯 ID 없이 적용 — 글로벌 복제 시 번호 변경 불필요

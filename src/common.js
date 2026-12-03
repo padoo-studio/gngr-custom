@@ -210,3 +210,30 @@
     start();
   }
 })();
+
+/* ================================================
+   7. 프로필 — 이름 뒤 호칭 표시 (PC·모바일 공통)
+   마이페이지의 기존 호칭과 회원등급·이메일은 변경하지 않음
+================================================ */
+(() => {
+  function start() {
+    document.querySelectorAll('.btn.profile .member-info').forEach((info) => {
+      if (info.querySelector(':scope > .gngr-profile-name')) return;
+      const nameNode = [...info.childNodes].find(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+      );
+      if (!nameNode) return;
+      const name = nameNode.textContent.trim();
+      if (name.endsWith('님')) return;
+      const span = document.createElement('span');
+      span.className = 'gngr-profile-name';
+      span.textContent = name;
+      nameNode.replaceWith(span, document.createTextNode(' '));
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
