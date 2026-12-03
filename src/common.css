@@ -882,17 +882,34 @@ table.gngr-repair-table.tableHorizontal td {
 /* ================================================
    14. 경로형 페이지 메뉴 — 활성 항목 밑줄 숨김
 ================================================ */
-.nav.sub-menu.sub_menu_hide.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+.nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
   :is(a.active, a.active-real, li.active > a, li.active-real > a) {
   border-bottom-color: transparent !important;
   text-decoration: none !important;
 }
 
-.nav.sub-menu.sub_menu_hide.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+.nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
   :is(a.active, a.active-real, li.active > a, li.active-real > a)
   .plain_name::after {
   display: none !important;
   transform: scaleX(0) !important;
+}
+
+/* 같은 경로형 메뉴의 모바일 여백·글자 크기 */
+@media (max-width: 991px) {
+  .doz_sys#doz_body [data-widget-type='sub_menu']:has(
+    .nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3:not(.sub_menu_hide)
+  ) > .widget {
+    padding-left: 20px !important;
+    padding-bottom: 20px !important;
+    box-sizing: border-box;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']
+    .nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+    :is(a, .plain_name) {
+    font-size: 12px !important;
+  }
 }
 
 /* ================================================
