@@ -171,6 +171,11 @@ body.shop_mypage #mypage-summary .img-view > .tabled {
     font-size: 20px;
     max-width: 75vw;
   }
+
+  p.about-sub-txt20 {
+    font-size: 17px;
+    font-weight: 400;
+  }
 }
 
 .about-sub-txt-L {
