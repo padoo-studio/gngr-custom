@@ -933,7 +933,7 @@ table.gngr-repair-table.tableHorizontal td {
     display: block;
     position: relative;
     height: 3px;
-    margin-top: 6px;
+    margin-top: 0;
     background: #e6e6e0;
     pointer-events: none;
   }
