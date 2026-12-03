@@ -904,6 +904,11 @@ table.gngr-repair-table.tableHorizontal td {
     border-top: 1px solid #222 !important;
   }
 
+  /* 2열 표는 화면 폭 100%, 3열 이상은 읽기 쉬운 너비로 내부 스크롤 */
+  .doz_sys .gngr-repair-table:has(tr > :nth-child(3)) {
+    min-width: 520px !important;
+  }
+
   .doz_sys .gngr-repair-table :is(thead, tbody, tfoot, tr) {
     border: 0 !important;
   }
