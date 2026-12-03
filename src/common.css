@@ -1610,7 +1610,6 @@ body:has(.widget.board .board_view)
     max-width: none !important;
     margin: 0 !important;
     padding: 20px 20px 1px !important;
-    border-top: 1px solid #f0f0f0 !important;
     border-bottom: 0 !important;
     box-sizing: border-box !important;
   }
