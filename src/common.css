@@ -1625,7 +1625,7 @@ body:has(.widget.board .board_view)
   .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
     position: static !important;
     width: 100% !important;
-    margin: 0 0 5px !important;
+    margin: 0 0 15px !important;
     padding: 0 !important;
   }
 
