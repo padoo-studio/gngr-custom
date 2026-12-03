@@ -80,17 +80,22 @@
   function start() {
     setup();
 
+    /* 아코디언 본문·헤더·푸터 변경에는 썸네일을 다시 탐색하지 않음 */
+    const imageBoards = [...document.querySelectorAll('.widget.board')].filter(
+      (board) => !board.querySelector('.acd_collapse'),
+    );
     let frame = 0;
-    new MutationObserver(() => {
+    const imageObserver = new MutationObserver(() => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         setup();
       });
-    }).observe(document.body, {
+    });
+    imageBoards.forEach((board) => imageObserver.observe(board, {
       childList: true,
       subtree: true,
-    });
+    }));
 
     if (isBoardView) {
       resetBoardScroll();

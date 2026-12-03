@@ -1803,5 +1803,11 @@ body:has(.widget.board .board_view)
    24. 아코디언 — 열림·닫힘 속도
 ================================================ */
 .widget.board .acd_collapse.collapsing {
-  transition: height 0.4s ease !important;
+  transition: height 0.2s ease !important;
+}
+
+@media (max-width: 991px) {
+  .doz_sys#doz_body .widget.board .acd_collapse .board_contents {
+    font-size: 14px !important;
+  }
 }

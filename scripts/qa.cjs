@@ -543,6 +543,32 @@ async function main() {
     dom.window.close();
     passed('guide table indicator follows native scrolling, handles resize and avoids duplicates');
   }
+  {
+    const { w, d, dom } = fixture('<div class="widget board" id="cards"><div class="card-thumbnail-wrap" style="background-image:url(first.jpg)"></div></div><div class="widget board" id="faq"><div class="acd_collapse"><div class="board_contents"></div></div></div>');
+    const NativeObserver = w.MutationObserver;
+    const observed = [];
+    w.MutationObserver = class extends NativeObserver {
+      observe(target, options) {
+        observed.push(target);
+        return super.observe(target, options);
+      }
+    };
+    w.eval(generated('common', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    assert.equal(d.querySelectorAll('#cards .board-zoom-image').length, 1);
+    assert(observed.includes(d.querySelector('#cards')));
+    assert(!observed.includes(d.body), 'unrelated page changes are not observed');
+    assert(!observed.includes(d.querySelector('#faq')), 'accordion content does not trigger thumbnail scans');
+    const next = d.createElement('div');
+    next.className = 'card-thumbnail-wrap';
+    next.style.backgroundImage = 'url(second.jpg)';
+    d.querySelector('#cards').append(next);
+    await pause(60);
+    assert(next.querySelector('.board-zoom-image'), 'new list thumbnails still initialize');
+    assert.equal(d.querySelectorAll('#cards .board-zoom-image').length, 2);
+    dom.window.close();
+    passed('thumbnail updates stay inside non-accordion boards and support newly loaded cards');
+  }
   console.log(`${checks} checks passed.`);
 }
 main().catch((error) => {
