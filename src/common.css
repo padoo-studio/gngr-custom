@@ -185,7 +185,7 @@ p.about-sub-txt20 {
   }
 
   p.about-sub-txt {
-    padding-bottom: 10px;
+    padding-bottom: 0;
   }
 }
 
@@ -1077,7 +1077,7 @@ table.gngr-repair-table.tableHorizontal td {
   }
 
   .hi-15 {
-    height: 30px;
+    height: 20px;
   }
 
   .vw_01 {
