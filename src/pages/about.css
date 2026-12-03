@@ -11,6 +11,15 @@
   filter: grayscale(100%) !important;
 }
 
+@media (max-width: 991px) {
+  /* 신규 모바일 전용 섹션은 .inside 없이 배치되어 텍스트 기본 패딩을 직접 보정 */
+  /* 반복 푸터와 여백 위젯은 제외 — 섹션·위젯 ID 없이 복제 사이트에도 적용 */
+  .doz_sys#doz_body .mobile_section:not([doz_footer_repeat='Y'])
+    > main > .doz_row .widget.widget_text_wrap {
+    padding-inline: 20px !important;
+  }
+}
+
 @media (min-width: 992px) {
   /* 지도 높이는 PC에서만 지정 — 모바일은 위젯 설정 유지 */
   .gngr-map-section {
