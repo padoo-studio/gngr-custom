@@ -1605,7 +1605,17 @@ body:has(.widget.board .board_view)
     max-width: none !important;
     margin: 0 !important;
     padding: 30px 20px !important;
+    border-top: 1px solid #f0f0f0 !important;
+    border-bottom: 0 !important;
     box-sizing: border-box !important;
+  }
+
+  /* 상세 바로 다음의 가로선 전용 섹션 제거 — ID 없이 글로벌 복제에도 적용 */
+  .doz_sys#doz_body .section_wrap:has(.widget.board .board_view)
+    + .section_wrap:has([data-widget-type='hr']):not(:has(
+      [data-widget-type]:not([data-widget-type='hr'], [data-widget-type='padding'])
+    )) {
+    display: none !important;
   }
 
   .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
@@ -1626,7 +1636,23 @@ body:has(.widget.board .board_view)
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    font-size: 1.5em !important;
     box-sizing: border-box !important;
+  }
+
+  /* 카테고리를 첫 줄, 제목을 다음 줄에 표시 */
+  .doz_sys#doz_body .widget.board .board_view .view_tit > a:has(.category) {
+    display: block !important;
+    margin: 0 0 8px !important;
+    line-height: 1.4 !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .view_tit .category {
+    display: inline-block !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
   }
 
   .doz_sys#doz_body .widget.board .board_view .grid_ignore_wrap {
