@@ -1041,6 +1041,17 @@ table.gngr-repair-table.tableHorizontal td {
     height: 20px;
   }
 
+  /* 문구에 선택적으로 넣는 모바일 줄바꿈 */
+  .gg-mo-br {
+    display: block;
+  }
+
+  /* 사이드 섹션 본문: 모바일 좌우 20px — 사이드 메뉴 내부에는 중복 적용하지 않음 */
+  .doz_sys#doz_body .section_wrap:is(.side_left, .side_right) > main > .inside {
+    padding-inline: 20px !important;
+    box-sizing: border-box;
+  }
+
   /* 상품 카테고리 메뉴: 왼쪽 20px */
   /* 메뉴·여백 위젯만 있는 영역에서 바깥 패딩과 20px가 중복되지 않게 함 */
   #doz_body :is(main, main > .inside):has(
