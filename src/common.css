@@ -46,6 +46,9 @@ ul {
 .hi_02 {
   height: 20vh;
 }
+.hi-15 {
+  height: 15px;
+}
 .vw_01 {
   height: 10vw;
 }
@@ -1070,6 +1073,10 @@ table.gngr-repair-table.tableHorizontal td {
   }
 
   .hi-60 {
+    height: 30px;
+  }
+
+  .hi-15 {
     height: 30px;
   }
 
