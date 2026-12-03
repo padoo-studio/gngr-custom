@@ -102,6 +102,8 @@ div#{{footerPrimary}} .button_wrap {
 @media (max-width: 991px) {
   .doz_sys .footer-info-txt {
     color: #999a96 !important;
+    font-size: 11px !important;
+    padding-top: 8px;
   }
 }
 
@@ -920,7 +922,7 @@ table.gngr-repair-table.tableHorizontal td {
   transform: scaleX(0) !important;
 }
 
-/* 같은 경로형 메뉴의 모바일 여백·글자 크기 */
+/* 경로형 메뉴의 모바일 표시·여백 */
 @media (max-width: 991px) {
   /* 경로·상품 카테고리 메뉴는 공개 모바일 화면에서도 표시 */
   .doz_sys#doz_body [data-widget-type='sub_menu']
@@ -933,7 +935,7 @@ table.gngr-repair-table.tableHorizontal td {
   ) > .widget {
     padding-left: 20px !important;
     padding-top: 10px !important;
-    padding-bottom: 0px !important;
+    padding-bottom: 3px !important;
     box-sizing: border-box;
   }
 
@@ -942,11 +944,6 @@ table.gngr-repair-table.tableHorizontal td {
     font-size: 7px !important;
   }
 
-  .doz_sys#doz_body [data-widget-type='sub_menu']
-    .nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
-    :is(a, .plain_name) {
-    font-size: 12px !important;
-  }
 }
 
 /* ================================================
@@ -960,7 +957,7 @@ table.gngr-repair-table.tableHorizontal td {
     border-bottom-color: transparent !important;
   }
 
-  /* 상품 카테고리 메뉴: 왼쪽 20px · 글자 12px */
+  /* 상품 카테고리 메뉴: 왼쪽 20px */
   /* 메뉴·여백 위젯만 있는 영역에서 바깥 패딩과 20px가 중복되지 않게 함 */
   #doz_body :is(main, main > .inside):has(
     [data-widget-type='sub_menu']
@@ -974,12 +971,6 @@ table.gngr-repair-table.tableHorizontal td {
   ) > .widget {
     padding-left: 20px !important;
     box-sizing: border-box;
-  }
-
-  .doz_sys#doz_body [data-widget-type='sub_menu']
-    .nav.sub-menu.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3
-    :is(a, .plain_name) {
-    font-size: 12px !important;
   }
 
   /* 상품 정렬 도구: 위 20px · 아래 5px 간격으로 왼쪽 정렬 */
