@@ -893,7 +893,9 @@ table.gngr-repair-table.tableHorizontal td {
 
   .doz_sys .gngr-repair-table {
     --gngr-repair-first-column: 160px;
-    min-width: 520px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    /* 첫 열만 지정하고 나머지 열은 남은 폭을 균등 배분 */
     table-layout: fixed;
     /* 각 경계에 한 번만 선을 그려 스크롤 영역 가장자리의 반 픽셀 잘림 방지 */
     border-collapse: separate !important;
