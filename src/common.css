@@ -156,8 +156,14 @@ body.shop_mypage #mypage-summary .img-view > .tabled {
 /* 모바일 여백 */
 @media (max-width: 991px) {
   body.shop_mypage #mypage-summary {
-    padding: 16px 0 !important;
+    padding: 0 0 16px 20px !important;
     margin-bottom: 24px !important;
+  }
+
+  body.shop_mypage #cart_menu,
+  body.shop_mypage #cart_menu .cart-menu-slide,
+  body.shop_mypage #cart_menu a {
+    background-color: #fafaf8 !important;
   }
 }
 
