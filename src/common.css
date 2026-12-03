@@ -957,9 +957,9 @@ table.gngr-repair-table.tableHorizontal td {
    15. 모바일 — 갤러리 간격·상품 여백·비주얼 텍스트
 ================================================ */
 @media (max-width: 991px) {
-  /* 겹치기가 꺼진 기본 모바일 상단만 보더 색을 투명하게 함 */
-  /* 보더 굵기·스타일과 겹치기·스크롤 고정 상태의 관리자 설정은 유지 */
-  body:not(.new_header_overlay_mobile):not(.new_fixed_header_active)
+  /* 기본 모바일 헤더·스크롤 후 고정 헤더는 보더 색만 투명하게 함 */
+  /* 최상단 겹치기 헤더의 보더 설정과 헤더 내용의 불투명도는 유지 */
+  body:is(:not(.new_header_overlay_mobile), .new_fixed_header_active)
     #doz_header .new_org_header #inline_header_mobile > .inline-section-wrap {
     border-bottom-color: transparent !important;
   }
