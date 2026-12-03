@@ -1865,3 +1865,27 @@ body:has(.widget.board .board_view)
     font-size: 14px !important;
   }
 }
+
+/* ================================================
+   25. 모바일 — 배경·지도 위젯 공통 여백
+   섹션·위젯 ID 없이 적용 — 글로벌 복제 시 번호 변경 불필요
+================================================ */
+@media (max-width: 991px) {
+  body.shop_payment_complete .section_wrap,
+  .shop_payment .tip-off,
+  .map-list {
+    background-color: #ffffff00 !important;
+  }
+
+  .toolbar_top.map-inner,
+  .toolbar_bottom.map-inner {
+    padding: 7px 0 !important;
+  }
+
+  .doz_sys#doz_body [data-widget-type='map_list'] {
+    width: auto !important;
+    min-width: 0;
+    margin-inline: 20px !important;
+    box-sizing: border-box;
+  }
+}
