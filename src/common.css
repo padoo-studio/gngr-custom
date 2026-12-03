@@ -1598,13 +1598,13 @@ body:has(.widget.board .board_view)
     padding-inline: 0 !important;
   }
 
-  /* 게시글 전체 여백은 이 한 곳에서 관리: 위아래 30px / 좌우 20px */
+  /* 게시글 전체 여백: 위 20px / 좌우 20px / 아래 1px */
   .doz_sys#doz_body .widget.board .board_view {
     display: block !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
-    padding: 30px 20px !important;
+    padding: 20px 20px 1px !important;
     border-top: 1px solid #f0f0f0 !important;
     border-bottom: 0 !important;
     box-sizing: border-box !important;
@@ -1621,7 +1621,7 @@ body:has(.widget.board .board_view)
   .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
     position: static !important;
     width: 100% !important;
-    margin: 0 0 30px !important;
+    margin: 0 0 5px !important;
     padding: 0 !important;
   }
 
@@ -1643,7 +1643,7 @@ body:has(.widget.board .board_view)
   /* 카테고리를 첫 줄, 제목을 다음 줄에 표시 */
   .doz_sys#doz_body .widget.board .board_view .view_tit > a:has(.category) {
     display: block !important;
-    margin: 0 0 8px !important;
+    margin: 0 !important;
     line-height: 1.4 !important;
   }
 
