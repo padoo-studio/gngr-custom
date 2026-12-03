@@ -1686,6 +1686,12 @@ body:has(.widget.board .board_view)
     height: auto !important;
   }
 
+  /* 공유하기 버튼 여백 — 아래 보더와 댓글 영역의 여백은 유지 */
+  .doz_sys#doz_body .widget.board .board_view
+    .btn-gruop-wrap .mobile_right button:last-child {
+    padding: 0 0 20px !important;
+  }
+
   /* 연관상품: 제목 13px / 상품명·가격 12px */
   .doz_sys#doz_body .widget.board .board_view .shoppable-related-title {
     font-size: 13px !important;
