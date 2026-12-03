@@ -1046,9 +1046,12 @@ table.gngr-repair-table.tableHorizontal td {
     text-align: left !important;
   }
 
-  #doz_body .shop-item .item-detail .item-pay h2,
-  #doz_body .thumb-row .shop-item {
+  #doz_body .shop-item .item-detail .item-pay h2 {
     margin-bottom: 0 !important;
+  }
+
+  #doz_body .thumb-row .shop-item {
+    margin-bottom: 10px !important;
   }
 
   /* 모바일 헤더: 메뉴·로고·회원·장바구니의 세로 중앙선 통일 */
