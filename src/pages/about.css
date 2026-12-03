@@ -7,26 +7,6 @@
   box-sizing: border-box;
 }
 
-/* 설명 텍스트 위젯의 상단 여백 제거 */
-#doz_body [data-widget-type='text'] .widget_text_wrap:has(.gngr-about-description) {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-/* 내부 문단과 텍스트 컨테이너 상단 여백 제거 */
-#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table,
-#doz_body .widget_text_wrap:has(.gngr-about-description) .text-table > div,
-#doz_body p.gngr-about-description {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-/* 글자 위쪽의 기본 행간 복원 */
-#doz_body p.gngr-about-description,
-#doz_body .gngr-about-intro p:first-child {
-  text-box-trim: none !important;
-}
-
 /* 실제 지도 영역 흑백 */
 .gngr-map-section [data-widget-type='map_list'] [id^='gmap_'] {
   filter: grayscale(100%) !important;

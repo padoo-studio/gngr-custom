@@ -569,6 +569,36 @@ async function main() {
     dom.window.close();
     passed('thumbnail updates stay inside non-accordion boards and support newly loaded cards');
   }
+  {
+    const targets = JSON.parse(read('config/kr.json')).targets;
+    const { w, d, dom, media } = fixture(`<section id="${targets.aboutFlagship.id}" doz_type="section"><div doz_type="row"><div doz_type="grid"><div doz_type="widget" id="gallery"><div data-widget-type="gallery2"></div></div></div><div doz_type="grid"><div doz_type="widget"><div data-widget-type="text" class="widget_text_wrap"><p class="about-14 gngr-about-description">설명글</p></div></div><div doz_type="widget" id="last-content"><div data-widget-type="button">예약하기</div></div><div doz_type="widget"><div data-widget-type="padding"></div></div></div></div></section>`);
+    const gallery = d.querySelector('#gallery');
+    gallery.getBoundingClientRect = () => ({ top: 100, bottom: 200, width: 300, height: 100 });
+    let contentBottom = 360;
+    d.querySelector('#last-content').getBoundingClientRect = () => ({ top: 300, bottom: contentBottom, width: 300, height: contentBottom - 300 });
+    w.eval(generated('about', 'js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await pause(60);
+    assert(gallery.classList.contains('gngr-about-gallery'));
+    assert.equal(gallery.style.getPropertyValue('--gngr-about-gallery-height'), '260px');
+    contentBottom = 470;
+    w.dispatchEvent(new w.Event('resize'));
+    await pause(60);
+    assert.equal(gallery.style.getPropertyValue('--gngr-about-gallery-height'), '370px');
+    media.matches = false;
+    media.dispatchEvent(new w.Event('change'));
+    await pause(40);
+    assert(!gallery.classList.contains('gngr-about-gallery'));
+    assert.equal(gallery.style.getPropertyValue('--gngr-about-gallery-height'), '');
+    media.matches = true;
+    media.dispatchEvent(new w.Event('change'));
+    await pause(40);
+    assert.equal(gallery.style.getPropertyValue('--gngr-about-gallery-height'), '370px');
+    assert(!d.querySelector('.gngr-about-intro'));
+    w.__gngrAboutLayout.cleanup();
+    dom.window.close();
+    passed('about gallery follows right-side content height across resize and mobile transitions');
+  }
   console.log(`${checks} checks passed.`);
 }
 main().catch((error) => {

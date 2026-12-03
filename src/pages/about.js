@@ -103,8 +103,6 @@
     const pair = findPair(galleryWidget, flagship);
     if (!pair) return;
     const { row, description } = pair;
-    const firstParagraph = description.querySelector('.about-14');
-    firstParagraph?.closest('.widget_text_wrap')?.classList.add('gngr-about-intro');
 
     const content = contentWidgets(description);
     const lastContent = content[content.length - 1];
