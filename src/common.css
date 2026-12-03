@@ -1,8 +1,10 @@
 /* ================================================
    한국어 | 섹션·위젯 ID · 선택 클래스 목록
 ================================================
-   공통 푸터 : 버튼 + 세로 구분선
+   footerPrimary: 공통 푸터 — 버튼 정렬·세로 구분선·모바일 버튼 간격 3px
    #{{footerPrimary}}
+   [글로벌 복제] config/kr.json → targets.footerPrimary.id를
+   복제 사이트의 공통 푸터 섹션 번호로 변경
    메인페이지 : 
    제목 옆 호버 화살표 : 제목에 .gngr-gallery-arrow 클래스
    좌 50% 비주얼 1
@@ -100,6 +102,11 @@ div#{{footerPrimary}} .button_wrap {
 }
 
 @media (max-width: 991px) {
+  /* 공통 푸터 버튼 간격 — 섹션 ID는 footerPrimary 설정에서 관리 */
+  div#{{footerPrimary}} .button_wrap {
+    gap: 3px;
+  }
+
   .doz_sys .footer-info-txt {
     color: #999a96 !important;
     font-size: 11px !important;

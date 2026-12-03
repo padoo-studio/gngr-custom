@@ -33,7 +33,7 @@
     },
     "footerPrimary": {
       "id": "s202611041e8c7e1b709b9",
-      "name": "공통 푸터 — 버튼·세로 구분선",
+      "name": "공통 푸터 — 버튼·세로 구분선·모바일 버튼 간격",
       "module": "common"
     },
     "visualLeft": {
