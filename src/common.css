@@ -871,6 +871,7 @@ table.gngr-repair-table.tableHorizontal td {
   border-top: 0 !important;
   border-right: 0 !important;
   border-left: 0 !important;
+  vertical-align: top !important;
 }
 .gngr-repair-table.tableHorizontal thead th {
   padding: 13px 10px 13px 0 !important;
@@ -884,7 +885,6 @@ table.gngr-repair-table.tableHorizontal td {
   padding: 13px 10px 13px 0 !important;
   border-bottom: 1px solid #222 !important;
   background: transparent !important;
-  vertical-align: middle !important;
 }
 .gngr-table-scrollbar {
   display: none;
