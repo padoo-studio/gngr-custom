@@ -180,6 +180,10 @@ p.about-sub-txt20 {
     font-size: 17px;
     font-weight: 500;
   }
+
+  p.about-sub-txt {
+    padding-bottom: 10px;
+  }
 }
 
 .about-sub-txt-L {
