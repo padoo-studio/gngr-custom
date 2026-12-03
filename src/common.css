@@ -1581,33 +1581,90 @@ body:has(.widget.board .board_view)
    23. 모바일
 ================================================ */
 @media (max-width: 767px) {
-  /*게시글 상세*/
-  .doz_sys [data-widget-type='board'] .board_view {
-    width: calc(100% - 24px) !important;
+  /* 섹션 기본 패딩과 상세 내부 패딩이 겹치지 않게 함 */
+  .doz_sys#doz_body main:has(.widget.board .board_view),
+  .doz_sys#doz_body .inside:has(.widget.board .board_view),
+  .doz_sys#doz_body .widget.board:has(.board_view) {
+    padding-inline: 0 !important;
   }
 
-  .widget.board .board_view {
+  /* 상세 화면의 그리드 거터 제거 — 게시판 목록에는 적용하지 않음 */
+  .doz_sys#doz_body .widget.board:has(.board_view) > .doz_row {
+    margin-inline: 0 !important;
+  }
+
+  .doz_sys#doz_body .widget.board > .doz_row > .col-dz:has(> .board_view) {
+    width: 100% !important;
+    padding-inline: 0 !important;
+  }
+
+  /* 게시글 전체 여백은 이 한 곳에서 관리: 위아래 30px / 좌우 20px */
+  .doz_sys#doz_body .widget.board .board_view {
     display: block !important;
-    padding-top: 30px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 30px 20px !important;
     box-sizing: border-box !important;
   }
 
-  .widget.board .board_view > .board-title {
+  .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
     position: static !important;
     width: 100% !important;
     margin: 0 0 30px !important;
     padding: 0 !important;
   }
 
-  .widget.board .board_view > .board_txt_area,
-  .widget.board .board_view > #comment_area,
-  .widget.board .board_view > .comment_section {
+  /* 제목 아래 구분선 제거 */
+  .doz_sys#doz_body .widget.board .board_view
+    :is(.board-title, .grid_ignore, .grid_ignore_wrap, .header, .view_tit, .board_summary) {
+    border-bottom: 0 !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .view_tit {
     width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .grid_ignore_wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 기본형·전체 폭 게시판의 본문/댓글 내부 패딩 중복 방지 */
+  .doz_sys#doz_body .widget.board .board_view > .inside,
+  .doz_sys#doz_body .widget.board .board_view .board_txt_area,
+  .doz_sys#doz_body .widget.board .board_view #comment_area,
+  .doz_sys#doz_body .widget.board .board_view .comment_section {
+    width: 100% !important;
+    max-width: none !important;
     margin-right: 0 !important;
     margin-left: 0 !important;
     padding-right: 0 !important;
     padding-left: 0 !important;
     box-sizing: border-box !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .board_txt_area > .margin-top-xxl img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* 연관상품: 제목 13px / 상품명·가격 12px */
+  .doz_sys#doz_body .widget.board .board_view .shoppable-related-title {
+    font-size: 13px !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view
+    :is(.shoppable-related-name, .shoppable-related-price-wrap,
+        .shoppable-related-price, .shoppable-related-price-org) {
+    font-size: 12px !important;
   }
 }
 
