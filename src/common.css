@@ -1073,6 +1073,10 @@ table.gngr-repair-table.tableHorizontal td {
     height: 30px;
   }
 
+  .vw_01 {
+    height: 100px;
+  }
+
   /* 문구에 선택적으로 넣는 모바일 줄바꿈 */
   .gg-mo-br {
     display: block;
