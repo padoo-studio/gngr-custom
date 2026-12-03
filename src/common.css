@@ -892,7 +892,8 @@ table.gngr-repair-table.tableHorizontal td {
   }
 
   .doz_sys .gngr-repair-table {
-    min-width: 420px !important;
+    --gngr-repair-first-column: 160px;
+    min-width: 520px !important;
     table-layout: fixed;
     /* 각 경계에 한 번만 선을 그려 스크롤 영역 가장자리의 반 픽셀 잘림 방지 */
     border-collapse: separate !important;
@@ -916,20 +917,12 @@ table.gngr-repair-table.tableHorizontal td {
     box-sizing: border-box;
   }
 
-  .doz_sys .gngr-repair-table :is(th, td):nth-child(1) { width: 28% !important; }
-  .doz_sys .gngr-repair-table :is(th, td):nth-child(2) { width: 26% !important; }
-  .doz_sys .gngr-repair-table :is(th, td):nth-child(3) { width: 24% !important; }
-  .doz_sys .gngr-repair-table :is(th, td):nth-child(4) { width: 22% !important; }
+  /* 연락처·비용 표의 첫 열 시작선을 같은 고정 너비로 맞춤 */
+  .doz_sys .gngr-repair-table :is(th, td):first-child {
+    width: var(--gngr-repair-first-column) !important;
+  }
 
-  /* 2열 연락처 표는 화면 폭에 맞춤 */
-  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) {
-    min-width: 0 !important;
-  }
-  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) :is(th, td):first-child {
-    width: 25% !important;
-  }
-  .doz_sys .gngr-repair-table:not(:has(tr > :nth-child(3))) :is(th, td):last-child {
-    width: 75% !important;
+  .doz_sys .gngr-repair-table :is(th, td):last-child {
     padding-right: 0 !important;
   }
 
