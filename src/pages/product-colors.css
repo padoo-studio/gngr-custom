@@ -137,7 +137,8 @@ a[data-additional-prod-idx]:not(:hover)::after {
   content: 'Out Of Stock';
   display: inline-block;
   margin-left: 8px;
-  font-size: inherit;
+  color: #646464;
+  font-size: 11px;
   font-weight: 400;
   text-transform: none;
 }
