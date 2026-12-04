@@ -177,6 +177,13 @@ body.shop_mypage #shop_mypage_pointlist .point-change.text-success {
   body.shop_mypage #cart_menu a {
     background-color: #fafaf8 !important;
   }
+
+  /* 적립금 내역의 금액 칸만 적용 — 주문·문의 등 다른 표는 제외 */
+  body.shop_mypage .mypage .shop-table.shop-point-table > tbody > tr > td.point-change {
+    padding: 11px 0 0 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+  }
 }
 
 
