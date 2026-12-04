@@ -96,6 +96,22 @@
     const options = root.querySelector('#prod_options');
     if (!options) return;
 
+    if (!desktop.matches) {
+      options.querySelectorAll('.gngr-color-option-group').forEach(group => {
+        group.classList.remove('gngr-color-option-group');
+      });
+      options.querySelectorAll('label.radio_color_option').forEach(label => {
+        const attrs = savedAttributes.get(label);
+        if (!attrs) return;
+        for (const attribute of ['title', 'data-original-title']) {
+          const value = attrs[attribute];
+          if (value === null) label.removeAttribute(attribute);
+          else if (label.getAttribute(attribute) !== value) label.setAttribute(attribute, value);
+        }
+      });
+      return;
+    }
+
     options.querySelectorAll('.option_title').forEach(title => {
       const titleText = title.textContent
         .replace(/\s+/g, '')
@@ -136,6 +152,7 @@
       }
 
       function show(label) {
+        if (!desktop.matches) return;
         const name = label ? getName(label) : '';
         if (output.textContent !== name) {
           output.textContent = name;

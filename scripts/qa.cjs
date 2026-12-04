@@ -171,15 +171,15 @@ async function main() {
       w.eval(`(function(location) { ${read('src/pages/product-colors.js')} })(window.testLocation);`);
       d.dispatchEvent(new w.Event('DOMContentLoaded'));
       const output = d.querySelector('.gngr-color-option-name');
-      assert.equal(output.textContent, 'black');
+      assert.equal(output?.textContent, desktop ? 'black' : undefined);
       const priced = d.getElementById('priced-color');
       assert.equal(priced.dataset.gngrColorLink, '/shop_view?idx=592');
       assert.equal(priced.getAttribute('data-title'), 'clay (260,000원)');
       priced.dispatchEvent(new w.Event('mouseenter'));
-      assert.equal(output.textContent, 'clay');
+      assert.equal(output?.textContent, desktop ? 'clay' : undefined);
       priced.querySelector('input').click();
       assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=592' : undefined);
-      assert.equal(output.textContent, 'clay');
+      assert.equal(output?.textContent, desktop ? 'clay' : undefined);
       assert.equal(d.querySelector('#current-color input').checked, desktop);
       assert.equal(nativeChanges, desktop ? 0 : 1);
       assert.equal(priced.getAttribute('aria-disabled'), desktop ? 'false' : null);
@@ -188,17 +188,51 @@ async function main() {
       international.dispatchEvent(enter);
       assert.equal(enter.defaultPrevented, desktop);
       assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=593' : undefined);
-      assert.equal(output.textContent, desktop ? 'soy milk' : 'clay');
+      assert.equal(output?.textContent, desktop ? 'soy milk' : undefined);
       assert.equal(d.getElementById('named-color').dataset.gngrColorLink, '/shop_view?idx=594');
       priced.outerHTML = '<label id="priced-color" class="radio_color_option" data-opttype="color" data-title="clay"><input type="radio" name="color"></label>';
       await pause(60);
       d.querySelector('#priced-color input').click();
       assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=592' : undefined);
-      assert.equal(output.textContent, 'clay');
+      assert.equal(output?.textContent, desktop ? 'clay' : undefined);
       assert.equal(nativeChanges, desktop ? 0 : 2);
       dom.window.close();
     }
     passed('priced and unpriced colors navigate on desktop and retain native selection on mobile after rerenders');
+  }
+
+  {
+    for (const desktop of [true, false]) {
+      const { w, d, dom, media } = fixture(`<div id="prod_detail"><div id="prod_options">
+        <div class="row"><div><div class="option_title text-15">선택옵션</div></div>
+        <div><div class="form-select-wrap color"><a class="dropdown-toggle">COLOR (선택)</a></div></div></div>
+        <div id="lens-native"><div class="option_title hidden-sm hidden-xs">렌즈 추가</div>
+        <div class="form-select-wrap"><a class="dropdown-toggle">렌즈 추가 (선택)</a></div></div>
+        </div></div>`, desktop);
+      w.eval(read('src/pages/product-layout.js'));
+      w.eval(read('src/pages/product-colors.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const color = d.querySelector('.form-select-wrap.color .dropdown-toggle');
+      const lens = d.querySelector('#lens-native .dropdown-toggle');
+      assert.equal(color.textContent, 'COLOR (선택)');
+      assert.equal(lens.textContent, desktop ? '옵션을 선택해주세요.' : '렌즈 추가 (선택)');
+      if (desktop) {
+        assert(d.querySelector('.gngr-lens-notice'));
+        media.matches = false;
+        media.dispatchEvent(new w.Event('change'));
+        await pause(80);
+      }
+      assert.equal(lens.textContent, '렌즈 추가 (선택)');
+      assert(!d.querySelector('.gngr-lens-notice, .gngr-color-link-notice, .gngr-optional-select-group'));
+      assert(d.querySelector('#lens-native .option_title').classList.contains('hidden-xs'));
+      lens.textContent = '선택한 렌즈';
+      media.matches = true;
+      media.dispatchEvent(new w.Event('change'));
+      await pause(80);
+      assert.equal(lens.textContent, '선택한 렌즈');
+      dom.window.close();
+    }
+    passed('mobile option dialogs keep native titles and placeholders and restore them after desktop transitions');
   }
 
   {

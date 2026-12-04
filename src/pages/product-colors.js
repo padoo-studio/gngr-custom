@@ -12,6 +12,7 @@
     .normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   let additionalRequestStarted = false;
   const additionalIdsByName = new Map();
+  const optionalPlaceholders = new WeakMap();
 
   /* 품절 추가상품은 아임웹 HTML에서 상품번호가 빠지므로 원본 목록에서 보완. */
   function restoreSoldOutLinks(root) {
@@ -115,6 +116,12 @@
       if (text.replace(/\s*\(선택\)$/, '').trim() !== name) return;
 
       group.classList.add('gngr-optional-select-group');
+      if (!optionalPlaceholders.has(toggle)) {
+        optionalPlaceholders.set(toggle, {
+          text: toggle.textContent,
+          ariaLabel: toggle.getAttribute('aria-label')
+        });
+      }
       setAttribute(toggle, 'aria-label', title.textContent.trim());
       toggle.textContent = '옵션을 선택해주세요.';
     });
@@ -151,9 +158,25 @@
 
   function setup(root) {
     restoreSoldOutLinks(root);
-    setupOptionalSelects(root);
-    setupLensNotice(root);
-    setupColorNotice(root);
+    if (desktop.matches) {
+      setupOptionalSelects(root);
+      setupLensNotice(root);
+      setupColorNotice(root);
+    } else {
+      /* 모바일은 아임웹 원래 옵션명·미선택 문구·제목 구조 유지 */
+      root.querySelectorAll('#prod_options .gngr-optional-select-group').forEach(group => {
+        const toggle = group.querySelector('.form-select-wrap > .dropdown-toggle');
+        const original = toggle && optionalPlaceholders.get(toggle);
+        if (original && toggle.textContent.trim() === '옵션을 선택해주세요.') {
+          toggle.textContent = original.text;
+          if (original.ariaLabel === null) toggle.removeAttribute('aria-label');
+          else setAttribute(toggle, 'aria-label', original.ariaLabel);
+        }
+        group.classList.remove('gngr-optional-select-group');
+      });
+      root.querySelectorAll('#prod_options .gngr-lens-notice, #prod_options .gngr-color-link-notice')
+        .forEach(notice => notice.remove());
+    }
     const { labels, products, index } = collect(root);
     const lists = new Set();
     for (const { link, idx, title } of products) {
