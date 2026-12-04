@@ -178,24 +178,27 @@ async function main() {
       priced.dispatchEvent(new w.Event('mouseenter'));
       assert.equal(output.textContent, 'clay');
       priced.querySelector('input').click();
-      assert.equal(navigations.at(-1), '/shop_view?idx=592');
+      assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=592' : undefined);
       assert.equal(output.textContent, 'clay');
-      assert.equal(d.querySelector('#current-color input').checked, true);
-      assert.equal(nativeChanges, 0);
+      assert.equal(d.querySelector('#current-color input').checked, desktop);
+      assert.equal(nativeChanges, desktop ? 0 : 1);
+      assert.equal(priced.getAttribute('aria-disabled'), desktop ? 'false' : null);
       const international = d.getElementById('international-color');
-      international.dispatchEvent(new w.KeyboardEvent('keydown', {key:'Enter',bubbles:true,cancelable:true}));
-      assert.equal(navigations.at(-1), '/shop_view?idx=593');
-      assert.equal(output.textContent, 'soy milk');
+      const enter = new w.KeyboardEvent('keydown', {key:'Enter',bubbles:true,cancelable:true});
+      international.dispatchEvent(enter);
+      assert.equal(enter.defaultPrevented, desktop);
+      assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=593' : undefined);
+      assert.equal(output.textContent, desktop ? 'soy milk' : 'clay');
       assert.equal(d.getElementById('named-color').dataset.gngrColorLink, '/shop_view?idx=594');
       priced.outerHTML = '<label id="priced-color" class="radio_color_option" data-opttype="color" data-title="clay"><input type="radio" name="color"></label>';
       await pause(60);
       d.querySelector('#priced-color input').click();
-      assert.equal(navigations.at(-1), '/shop_view?idx=592');
+      assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=592' : undefined);
       assert.equal(output.textContent, 'clay');
-      assert.equal(nativeChanges, 0);
+      assert.equal(nativeChanges, desktop ? 0 : 2);
       dom.window.close();
     }
-    passed('priced and unpriced color options navigate without selecting prices across desktop, mobile and rerenders');
+    passed('priced and unpriced colors navigate on desktop and retain native selection on mobile after rerenders');
   }
 
   {

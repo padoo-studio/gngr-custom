@@ -7,6 +7,7 @@
 
   const labelSelector = '#prod_detail #prod_options label.radio_color_option[data-opttype="color"]';
   const productSelector = 'a[data-additional-prod-idx]';
+  const desktop = window.matchMedia('(min-width: 992px)');
   const normalize = value => (value || '')
     .normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   let additionalRequestStarted = false;
@@ -174,7 +175,8 @@
       if (name) setAttribute(label, 'data-gngr-color-name', name);
       const url = destination(label, index);
       setAttribute(label, 'data-gngr-color-link', url || 'none');
-      setAttribute(label, 'aria-disabled', String(!url));
+      if (desktop.matches) setAttribute(label, 'aria-disabled', String(!url));
+      else label.removeAttribute('aria-disabled');
     }
   }
 
@@ -195,6 +197,7 @@
   }
 
   window.addEventListener('click', event => {
+    if (!desktop.matches) return;
     const label = getLabel(event.target);
     if (label) {
       activate(event, label);
@@ -211,6 +214,7 @@
   }, true);
 
   window.addEventListener('keydown', event => {
+    if (!desktop.matches) return;
     const label = getLabel(event.target);
     if (!label) return;
     if (['Enter', ' ', 'Spacebar'].includes(event.key)) {
@@ -226,10 +230,12 @@
     if (!root) return;
     setup(root);
     let frame = 0;
-    new MutationObserver(() => {
+    function schedule() {
       if (frame) return;
       frame = requestAnimationFrame(() => { frame = 0; setup(root); });
-    }).observe(root, { childList: true, subtree: true });
+    }
+    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+    desktop.addEventListener('change', schedule);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start, { once: true });

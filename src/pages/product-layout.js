@@ -147,7 +147,9 @@
           '.radio_color_option input[type="radio"]:checked'
         )?.closest('label');
 
-        show(defaultLabels.get(group) || selected);
+        show(desktop.matches
+          ? defaultLabels.get(group) || selected
+          : selected || defaultLabels.get(group));
       }
 
       labels.forEach(label => {
