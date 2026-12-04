@@ -105,6 +105,8 @@ config/kr.json의 targets에 실제 ID·영역 이름을 적고 src에서 `{{관
 
 ## 상품 상세 리뉴얼 활성화
 
+모바일 추천상품의 좌우 여백은 `src/pages/product-recommendation.css`에서 보정합니다. 추천상품 섹션이 `#prod_goods_form` 안으로 이동하면 부모의 기본 좌우 15px와 위젯의 20px가 중복되므로, 해당 위치에서만 추천상품 섹션을 좌우 15px 확장해 제목·상품 이미지의 실제 바깥 여백을 20px로 맞춥니다. PC와 상품 폼 밖의 섹션에는 적용하지 않습니다. 글로벌 복제 시 기존 `config/kr.json`의 `productRecommendation`을 해당 사이트의 추천상품 섹션 번호로 변경합니다.
+
 `original/product-disabled.html`의 HTML 주석 안 CSS·JS를 `src/pages/product-layout.css`와 `src/pages/product-layout.js`로 분리하여 상품 상세 배포에 포함합니다. PC 이미지·썸네일 배치, 좌우 화살표, 컬러명 표시와 버튼 스타일을 활성화했습니다. 컬러 옵션의 `data-title`은 상품 이동 코드와 함께 사용할 수 있도록 유지합니다. 원본 파일은 복구용 보관본이며 실행 대상은 src 파일입니다. 추천상품 숨김 설정은 해제되어 있습니다.
 
 ## 컬러 옵션과 추가 상품 연결

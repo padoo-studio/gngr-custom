@@ -18,6 +18,17 @@
   padding-right: 0 !important;
 }
 
+@media (max-width: 991px) {
+  /* 모바일 상품 폼 안으로 이동한 경우에만 부모의 기본 좌우 15px 보정 */
+  /* 제목·기획전 위젯의 20px는 유지 — 실제 화면 기준 좌우 20px */
+  /* 글로벌 복제: config의 productRecommendation 섹션 번호만 변경 */
+  body.shop_view #prod_goods_form #{{productRecommendation}} {
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: -15px !important;
+  }
+}
+
 /* ================================================
    3. 위치 이동 중 포토 구매평 표시 제어
    JS가 준비된 경우에만 잠시 숨김. 로딩 실패 시 기본 표시.
