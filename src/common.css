@@ -153,6 +153,11 @@ body.shop_mypage #mypage-summary .img-view > .tabled {
   gap: 0 !important;
 }
 
+/* 적립금 내역의 적립(초록색) 금액 — PC·모바일 공통 */
+body.shop_mypage #shop_mypage_pointlist .point-change.text-success {
+  color: #b8322d !important;
+}
+
 /* 모바일 여백 */
 @media (max-width: 991px) {
   body.shop_mypage #mypage-summary {
