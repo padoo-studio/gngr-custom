@@ -254,8 +254,22 @@ a[data-additional-prod-idx]:not(:hover)::after {
   display: none !important;
 }
 
+/* 상세 옵션 그룹 아래 여백 — PC 기본값 */
+#prod_detail #prod_options .margin-bottom-xxxl {
+  margin-bottom: 30px !important;
+}
+
 /* 모바일 컬러 옵션은 기본 선택 기능 유지, 추가상품만 숨김 */
 @media (max-width: 991px) {
+  #prod_detail #prod_options .margin-bottom-xxxl {
+    margin-bottom: 0 !important;
+  }
+
+  /* 모바일 구매창의 선택옵션 제목 아래 간격 */
+  #prod_detail #prod_options .option_title.text-15 {
+    margin-bottom: 20px !important;
+  }
+
   /* PC용 컬러명 출력·추가 안내는 모바일 기본 옵션에 삽입하지 않음 */
   body.shop_view #prod_detail #prod_options :is(.gngr-color-option-name, .gngr-lens-notice, .gngr-color-link-notice) {
     display: none !important;
@@ -265,8 +279,4 @@ a[data-additional-prod-idx]:not(:hover)::after {
   body.shop_view #prod_additional_options {
     display: none !important;
   }
-}
-/* 상세 옵션 그룹 아래 여백 */
-#prod_detail #prod_options .margin-bottom-xxxl {
-  margin-bottom: 30px !important;
 }
