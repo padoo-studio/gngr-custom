@@ -259,7 +259,7 @@ a[data-additional-prod-idx]:not(:hover)::after {
   margin-bottom: 30px !important;
 }
 
-/* 모바일 컬러 옵션은 기본 선택 기능 유지, 추가상품만 숨김 */
+/* 모바일 컬러 옵션·추가상품 숨김, 렌즈 추가 제목·안내는 PC와 동일 표시 */
 @media (max-width: 991px) {
   #prod_detail #prod_options .margin-bottom-xxxl {
     margin-bottom: 0 !important;
@@ -270,8 +270,12 @@ a[data-additional-prod-idx]:not(:hover)::after {
     margin-bottom: 20px !important;
   }
 
-  /* PC용 컬러명 출력·추가 안내는 모바일 기본 옵션에 삽입하지 않음 */
-  body.shop_view #prod_detail #prod_options :is(.gngr-color-option-name, .gngr-lens-notice, .gngr-color-link-notice) {
+  /* 모바일 드롭다운과 본문 컬러 박스 모두 숨김 */
+  body.shop_view #prod_options .row > div:has(> .form-select-wrap.color),
+  body.shop_view #prod_options .row:has(> div > .form-select-wrap.color)
+    > div:has(> .option_title.text-15),
+  body.shop_view #prod_options .row > div:has(> .txt_l > label.radio_color_option[data-opttype='color']),
+  body.shop_view #prod_detail #prod_options :is(.gngr-color-option-name, .gngr-color-link-notice) {
     display: none !important;
   }
 

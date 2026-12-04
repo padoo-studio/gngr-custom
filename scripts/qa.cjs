@@ -215,15 +215,17 @@ async function main() {
       const color = d.querySelector('.form-select-wrap.color .dropdown-toggle');
       const lens = d.querySelector('#lens-native .dropdown-toggle');
       assert.equal(color.textContent, 'COLOR (선택)');
-      assert.equal(lens.textContent, desktop ? '옵션을 선택해주세요.' : '렌즈 추가 (선택)');
+      assert.equal(lens.textContent, '옵션을 선택해주세요.');
       if (desktop) {
         assert(d.querySelector('.gngr-lens-notice'));
         media.matches = false;
         media.dispatchEvent(new w.Event('change'));
         await pause(80);
       }
-      assert.equal(lens.textContent, '렌즈 추가 (선택)');
-      assert(!d.querySelector('.gngr-lens-notice, .gngr-color-link-notice, .gngr-optional-select-group'));
+      assert.equal(lens.textContent, '옵션을 선택해주세요.');
+      assert.equal(d.querySelectorAll('.gngr-lens-notice').length, 1);
+      assert.equal(d.querySelector('.gngr-lens-notice').textContent, '* 렌즈 가공시 교환/환불이 어렵습니다.');
+      assert(d.querySelector('#lens-native').classList.contains('gngr-optional-select-group'));
       assert(d.querySelector('#lens-native .option_title').classList.contains('hidden-xs'));
       lens.textContent = '선택한 렌즈';
       media.matches = true;
@@ -232,7 +234,7 @@ async function main() {
       assert.equal(lens.textContent, '선택한 렌즈');
       dom.window.close();
     }
-    passed('mobile option dialogs keep native titles and placeholders and restore them after desktop transitions');
+    passed('mobile lens options retain the desktop title, notice and placeholder without changing selected values');
   }
 
   {
