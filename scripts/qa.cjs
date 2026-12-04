@@ -238,6 +238,46 @@ async function main() {
   }
 
   {
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form"><h1>MODEL black</h1></div>
+      <div id="prod_options"><div><div class="option_title">COLOR</div><div class="txt_l">
+      <label id="stock-current" class="radio_color_option" data-opttype="color" data-title="black"><input type="radio" name="stock-color" checked></label>
+      <label id="stock-color" class="radio_color_option" data-opttype="color" data-title="soy milk (260,000원)"><input type="radio" name="stock-color"></label>
+      </div></div></div><div class="prod_additional_list">
+      <div id="stock-product" class="list-item disabled"><a data-additional-prod-idx="593"><img alt="MODEL soy milk"></a></div>
+      </div></div>`);
+    const navigations = [];
+    w.testLocation = {href:'https://www.gngr.kr/shop_view?idx=579',assign:url=>navigations.push(url)};
+    w.eval(read('src/pages/product-layout.js'));
+    w.eval(`(function(location) { ${read('src/pages/product-colors.js')} })(window.testLocation);`);
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    const label = d.getElementById('stock-color');
+    const output = d.querySelector('.gngr-color-option-name');
+    assert.equal(label.dataset.gngrSoldOut, 'true');
+    assert.equal(output.dataset.gngrSoldOut, 'false');
+    label.dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(output.textContent, 'soy milk');
+    assert.equal(output.dataset.gngrSoldOut, 'true');
+    label.dispatchEvent(new w.Event('mouseleave'));
+    assert.equal(output.textContent, 'black');
+    assert.equal(output.dataset.gngrSoldOut, 'false');
+    label.querySelector('input').click();
+    assert.equal(navigations.at(-1), '/shop_view?idx=593');
+    assert.equal(output.dataset.gngrSoldOut, 'true');
+    assert.equal(label.querySelector('input').checked, false);
+    d.getElementById('stock-product').outerHTML = '<div class="list-item"><a data-additional-prod-idx="593"><img alt="MODEL soy milk"></a></div>';
+    await pause(80);
+    label.dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(output.dataset.gngrSoldOut, 'false');
+    d.querySelector('.prod_additional_list').insertAdjacentHTML('beforeend', '<div class="list-item disabled"><a data-additional-prod-idx="594"><img alt="OTHER soy milk"></a></div>');
+    await pause(80);
+    label.dispatchEvent(new w.Event('mouseenter'));
+    assert.equal(label.dataset.gngrColorLink, 'none');
+    assert.equal(output.dataset.gngrSoldOut, 'false');
+    dom.window.close();
+    passed('sold-out color marker follows hover, click and rerenders while preserving links and native stock state');
+  }
+
+  {
     const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
       <label id="soldout-color" class="radio_color_option" data-opttype="color" data-title="black"></label>
       <label id="missing-color" class="radio_color_option" data-opttype="color" data-title="blue"></label>
@@ -258,11 +298,13 @@ async function main() {
     await pause(60);
     assert.equal(d.getElementById('soldout-color').dataset.gngrColorLink, '/shop_view?idx=579');
     assert.equal(d.getElementById('soldout-color').getAttribute('aria-disabled'), 'false');
+    assert.equal(d.getElementById('soldout-color').dataset.gngrSoldOut, 'true');
     assert.equal(d.getElementById('missing-color').dataset.gngrColorLink, 'none');
     assert(d.getElementById('soldout-item').classList.contains('disabled'));
     d.getElementById('soldout-item').innerHTML = '<a href="javascript:;"><img alt="SAMPLE TOFU black"></a>';
     await pause(60);
     assert.equal(d.querySelector('#soldout-item a').dataset.additionalProdIdx, '579');
+    assert.equal(d.getElementById('soldout-color').dataset.gngrSoldOut, 'true');
     assert.equal(requests, 1);
     dom.window.close();
     passed('sold-out add-ons recover dynamic product IDs, survive rerender, keep unavailable colors blocked and stock state unchanged');

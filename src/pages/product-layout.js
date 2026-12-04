@@ -157,6 +157,10 @@
         if (output.textContent !== name) {
           output.textContent = name;
         }
+        const soldOut = label?.getAttribute('data-gngr-sold-out') === 'true';
+        if (output.getAttribute('data-gngr-sold-out') !== String(soldOut)) {
+          output.setAttribute('data-gngr-sold-out', String(soldOut));
+        }
       }
 
       function showSelected() {

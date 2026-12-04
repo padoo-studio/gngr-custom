@@ -131,6 +131,17 @@ a[data-additional-prod-idx]:not(:hover)::after {
   line-height: 1.5;
   color: inherit;
 }
+
+/* 연결된 추가상품이 품절일 때 컬러명 옆에 표시 — 컬러명·상품 연결 기준은 유지 */
+#prod_detail #prod_options .gngr-color-option-name[data-gngr-sold-out='true']::after {
+  content: 'Out Of Stock';
+  display: inline-block;
+  margin-left: 8px;
+  font-size: inherit;
+  font-weight: 400;
+  text-transform: none;
+}
+
 /* 연결 상품이 없는 컬러도 호버는 유지 */
 #prod_detail #prod_options .radio_color_option[data-gngr-color-link="none"] {
   cursor: default !important;

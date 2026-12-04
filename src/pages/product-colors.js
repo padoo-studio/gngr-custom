@@ -78,7 +78,8 @@
     const products = [...root.querySelectorAll(productSelector)].map(link => ({
       link,
       idx: link.getAttribute('data-additional-prod-idx'),
-      title: (link.querySelector('img')?.alt || link.getAttribute('data-gngr-product-name') || '').trim()
+      title: (link.querySelector('img')?.alt || link.getAttribute('data-gngr-product-name') || '').trim(),
+      soldOut: Boolean(link.closest('.prod_additional_list .list-item.disabled'))
     })).filter(product => /^[1-9]\d*$/.test(product.idx || ''));
     const index = new Map();
     for (const product of products) {
@@ -178,6 +179,12 @@
       if (name) setAttribute(label, 'data-gngr-color-name', name);
       const url = destination(label, index);
       setAttribute(label, 'data-gngr-color-link', url || 'none');
+      const soldOut = Boolean(url && products.some(product =>
+        product.soldOut && '/shop_view?idx=' + product.idx === url
+      ));
+      setAttribute(label, 'data-gngr-sold-out', String(soldOut));
+      const output = label.closest('.gngr-color-option-group')?.querySelector('.gngr-color-option-name');
+      if (output?.textContent === name) setAttribute(output, 'data-gngr-sold-out', String(soldOut));
       if (desktop.matches) setAttribute(label, 'aria-disabled', String(!url));
       else label.removeAttribute('aria-disabled');
     }
@@ -195,7 +202,11 @@
     if (output && output.textContent !== name) output.textContent = name;
     /* 클릭 직전 최신 DOM을 확인하여 재생성 직후의 잘못된 연결 방지 */
     const root = label.closest('#prod_detail');
-    const url = destination(label, collect(root).index);
+    const { products, index } = collect(root);
+    const url = destination(label, index);
+    if (output) setAttribute(output, 'data-gngr-sold-out', String(Boolean(url && products.some(product =>
+      product.soldOut && '/shop_view?idx=' + product.idx === url
+    ))));
     if (url) location.assign(url);
   }
 
