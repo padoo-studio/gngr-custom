@@ -158,6 +158,13 @@ body.shop_mypage #shop_mypage_pointlist .point-change.text-success {
   color: #b8322d !important;
 }
 
+/* 상단 적립금 박스 — PC·모바일 공통 */
+.shop-content.mypage #mypage-summary .mypage-summary__asset {
+  background: white !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 0 !important;
+}
+
 /* 모바일 여백 */
 @media (max-width: 991px) {
   body.shop_mypage #mypage-summary {
