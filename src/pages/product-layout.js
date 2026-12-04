@@ -131,7 +131,7 @@
           attrs?.['data-original-title'] ||
           ''
         )
-          .replace(/\s*\([^)]*원[^)]*\)\s*$/, '')
+          .replace(/\s*\((?=[^()]*\d)(?=[^()]*(?:원|₩|\$|€|£|¥|KRW|USD|EUR|GBP|JPY|CNY))[^()]*\)\s*$/i, '')
           .trim();
       }
 

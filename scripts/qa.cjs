@@ -151,6 +151,54 @@ async function main() {
   }
 
   {
+    for (const desktop of [true, false]) {
+      const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form"><h1>MODEL black</h1></div>
+        <div id="prod_options"><div><div class="option_title">COLOR</div><div class="txt_l">
+        <label id="current-color" class="radio_color_option" data-opttype="color" data-title="black (260,000원)"><input type="radio" name="color" checked></label>
+        <label id="priced-color" class="radio_color_option" data-opttype="color" data-title="clay (260,000원)"><input type="radio" name="color"></label>
+        <label id="international-color" class="radio_color_option" data-opttype="color" data-title="soy milk (+$12.50)"><input type="radio" name="color"></label>
+        <label id="named-color" class="radio_color_option" data-opttype="color" data-title="blue (01)"><input type="radio" name="color"></label>
+        </div></div></div><div class="prod_additional_list">
+        <a data-additional-prod-idx="592"><img alt="MODEL clay"></a>
+        <a data-additional-prod-idx="593"><img alt="MODEL soy milk"></a>
+        <a data-additional-prod-idx="594"><img alt="MODEL blue (01)"></a>
+        </div></div>`, desktop);
+      const navigations = [];
+      w.testLocation = { href: 'https://www.gngr.kr/shop_view?idx=579', assign: url => navigations.push(url) };
+      let nativeChanges = 0;
+      d.querySelector('#prod_options').addEventListener('change', () => nativeChanges++);
+      w.eval(read('src/pages/product-layout.js'));
+      w.eval(`(function(location) { ${read('src/pages/product-colors.js')} })(window.testLocation);`);
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const output = d.querySelector('.gngr-color-option-name');
+      assert.equal(output.textContent, 'black');
+      const priced = d.getElementById('priced-color');
+      assert.equal(priced.dataset.gngrColorLink, '/shop_view?idx=592');
+      assert.equal(priced.getAttribute('data-title'), 'clay (260,000원)');
+      priced.dispatchEvent(new w.Event('mouseenter'));
+      assert.equal(output.textContent, 'clay');
+      priced.querySelector('input').click();
+      assert.equal(navigations.at(-1), '/shop_view?idx=592');
+      assert.equal(output.textContent, 'clay');
+      assert.equal(d.querySelector('#current-color input').checked, true);
+      assert.equal(nativeChanges, 0);
+      const international = d.getElementById('international-color');
+      international.dispatchEvent(new w.KeyboardEvent('keydown', {key:'Enter',bubbles:true,cancelable:true}));
+      assert.equal(navigations.at(-1), '/shop_view?idx=593');
+      assert.equal(output.textContent, 'soy milk');
+      assert.equal(d.getElementById('named-color').dataset.gngrColorLink, '/shop_view?idx=594');
+      priced.outerHTML = '<label id="priced-color" class="radio_color_option" data-opttype="color" data-title="clay"><input type="radio" name="color"></label>';
+      await pause(60);
+      d.querySelector('#priced-color input').click();
+      assert.equal(navigations.at(-1), '/shop_view?idx=592');
+      assert.equal(output.textContent, 'clay');
+      assert.equal(nativeChanges, 0);
+      dom.window.close();
+    }
+    passed('priced and unpriced color options navigate without selecting prices across desktop, mobile and rerenders');
+  }
+
+  {
     const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">
       <label id="soldout-color" class="radio_color_option" data-opttype="color" data-title="black"></label>
       <label id="missing-color" class="radio_color_option" data-opttype="color" data-title="blue"></label>
