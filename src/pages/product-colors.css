@@ -256,6 +256,11 @@ a[data-additional-prod-idx]:not(:hover)::after {
 
 /* 모바일 컬러 옵션은 기본 선택 기능 유지, 추가상품만 숨김 */
 @media (max-width: 991px) {
+  /* PC에서 숨긴 COLOR 제목을 모바일에서 다시 표시 */
+  body.shop_view #prod_detail #prod_options .gngr-color-option-group > .option_title {
+    display: block !important;
+  }
+
   body.shop_view #prod_additional,
   body.shop_view #prod_additional_options {
     display: none !important;
