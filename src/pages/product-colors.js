@@ -5,6 +5,7 @@
   if (window.__gngrColorNavigationV2) return;
   window.__gngrColorNavigationV2 = true;
 
+  const optionSettings = window.__gngrProductOptions;
   const labelSelector = '#prod_detail #prod_options label.radio_color_option[data-opttype="color"]';
   const productSelector = 'a[data-additional-prod-idx]';
   const desktop = window.matchMedia('(min-width: 992px)');
@@ -110,14 +111,12 @@
       const title = group?.querySelector(':scope > .option_title');
       if (!toggle || !title) return;
 
-      const text = normalize(toggle.textContent);
       const name = normalize(title.textContent);
-      if (!/\(선택\)$/.test(text)) return;
-      if (text.replace(/\s*\(선택\)$/, '').trim() !== name) return;
+      if (optionSettings.optionalBaseName(toggle.textContent) !== name) return;
 
       group.classList.add('gngr-optional-select-group');
       setAttribute(toggle, 'aria-label', title.textContent.trim());
-      toggle.textContent = '옵션을 선택해주세요.';
+      toggle.textContent = optionSettings.text.optionalPlaceholder;
     });
   }
 
@@ -127,13 +126,12 @@
       const group = wrap.parentElement;
       const title = group?.querySelector(':scope > .option_title');
       if (!title) return;
-      const name = normalize(title.textContent);
-      if (!/(?:렌즈|lens).*추가|추가.*(?:렌즈|lens)/.test(name)) return;
+      if (!optionSettings.isLensTitle(title.textContent)) return;
       if (group.querySelector(':scope > .gngr-lens-notice')) return;
 
       const notice = document.createElement('p');
       notice.className = 'gngr-lens-notice';
-      notice.textContent = '* 렌즈 가공시 교환/환불이 어렵습니다.';
+      notice.textContent = optionSettings.text.lensNotice;
       title.after(notice);
     });
   }
@@ -145,7 +143,7 @@
       if (boxes.nextElementSibling?.classList.contains('gngr-color-link-notice')) return;
       const notice = document.createElement('p');
       notice.className = 'gngr-color-link-notice';
-      notice.textContent = '* 컬러 선택시 해당 컬러의 상품페이지로 이동됩니다.';
+      notice.textContent = optionSettings.text.colorNotice;
       boxes.after(notice);
     });
   }
@@ -162,7 +160,7 @@
     const lists = new Set();
     for (const { link, idx, title } of products) {
       setAttribute(link, 'data-gngr-product-name', title);
-      setAttribute(link, 'aria-label', title + ' 상품 보기');
+      setAttribute(link, 'aria-label', title + ' ' + optionSettings.text.viewProduct);
       setAttribute(link, 'href', '/shop_view?idx=' + idx);
       if (link.hasAttribute('onclick')) link.removeAttribute('onclick');
       const list = link.closest('.prod_additional_list');
@@ -170,8 +168,8 @@
     }
     for (const list of lists) {
       const heading = list.parentElement?.previousElementSibling;
-      if (heading?.classList.contains('option_title') && heading.textContent.trim() !== 'OTHER COLOR') {
-        heading.textContent = 'OTHER COLOR';
+      if (heading?.classList.contains('option_title') && heading.textContent.trim() !== optionSettings.text.otherColors) {
+        heading.textContent = optionSettings.text.otherColors;
       }
     }
     for (const label of labels) {

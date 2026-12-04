@@ -2,6 +2,7 @@
   if (window.__gngrProductDetailFull) return;
   window.__gngrProductDetailFull = true;
 
+  const optionSettings = window.__gngrProductOptions;
   const desktop = matchMedia('(min-width: 992px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const savedAttributes = new WeakMap();
@@ -59,8 +60,8 @@
     }
 
     [
-      ['prev', -1, '이전 상품 이미지', 'M14 2 2 14l12 12'],
-      ['next', 1, '다음 상품 이미지', 'M2 2l12 12L2 26']
+      ['prev', -1, optionSettings.text.previousImage, 'M14 2 2 14l12 12'],
+      ['next', 1, optionSettings.text.nextImage, 'M2 2l12 12L2 26']
     ].forEach(([name, direction, label, path]) => {
       let button = holder.querySelector(
         '.gngr-detail-arrow--' + name
@@ -113,12 +114,7 @@
     }
 
     options.querySelectorAll('.option_title').forEach(title => {
-      const titleText = title.textContent
-        .replace(/\s+/g, '')
-        .toUpperCase();
-
-      /* 필수·선택 여부와 관계없이 COLOR 제목에 적용 */
-      if (!['COLOR', 'COLOR*'].includes(titleText)) return;
+      if (!optionSettings.isColorTitle(title.textContent)) return;
 
       const group = title.parentElement;
       const labels = Array.from(
@@ -136,6 +132,9 @@
         output.className = 'gngr-color-option-name';
         output.setAttribute('aria-live', 'polite');
         title.after(output);
+      }
+      if (output.getAttribute('data-gngr-sold-out-text') !== optionSettings.text.soldOut) {
+        output.setAttribute('data-gngr-sold-out-text', optionSettings.text.soldOut);
       }
 
       function getName(label) {

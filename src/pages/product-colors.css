@@ -134,7 +134,7 @@ a[data-additional-prod-idx]:not(:hover)::after {
 
 /* 연결된 추가상품이 품절일 때 컬러명 옆에 표시 — 컬러명·상품 연결 기준은 유지 */
 #prod_detail #prod_options .gngr-color-option-name[data-gngr-sold-out='true']::after {
-  content: 'Out Of Stock';
+  content: attr(data-gngr-sold-out-text);
   display: inline-block;
   margin-left: 8px;
   color: #646464;

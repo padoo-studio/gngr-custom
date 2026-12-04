@@ -15,7 +15,7 @@ function passed(name) {
   console.log('PASS', name);
 }
 
-function fixture(html, desktop = true) {
+function fixture(html, desktop = true, optionSettings = JSON.parse(read('config/kr.json')).product.options) {
   const dom = new JSDOM(html, {
     runScripts: 'outside-only',
     pretendToBeVisual: true,
@@ -35,6 +35,9 @@ function fixture(html, desktop = true) {
     width: 100,
     height: 100,
   });
+  dom.window.eval(read('src/pages/product-options.js').replace(
+    '{{json.product.options}}', JSON.stringify(optionSettings),
+  ));
   return { dom, w: dom.window, d: dom.window.document, media };
 }
 async function main() {
@@ -48,6 +51,67 @@ async function main() {
   assert(generated('product', 'css').includes('--gngr-image-scale'));
   assert(generated('product', 'js').includes('__gngrProductDetailFull'));
   passed('product layout CSS and JavaScript are included in deployment');
+
+  {
+    const english = {
+      colorTitles: ['Colour'],
+      optionalSuffixes: ['(Optional)'],
+      lensTitleKeywords: [['add', 'lens']],
+      text: {
+        optionalPlaceholder: "Please choose an option — don't skip",
+        lensNotice: '* Customized lenses cannot be returned.',
+        colorNotice: '* Choose a colour to view its product page.',
+        otherColors: 'Other colours',
+        viewProduct: 'View product',
+        soldOut: 'Sold out',
+        previousImage: 'Previous image',
+        nextImage: 'Next image',
+      },
+    };
+    for (const desktop of [true, false]) {
+      const { w, d, dom } = fixture(`<div id="prod_detail">
+        <div id="prod_image_list"><div class="holder"><div class="prod-owl-list"></div></div>
+          <div class="shop_goods_img"><ul><li><a>Image 1</a></li><li><a>Image 2</a></li></ul></div></div>
+        <div id="prod_options"><div><div class="option_title">COLOUR</div><div class="txt_l">
+          <label class="radio_color_option" data-opttype="color" data-title="black"><input type="radio"></label>
+        </div></div><div id="lens"><div class="option_title">Add Lens</div>
+          <div class="form-select-wrap"><a class="dropdown-toggle">Add Lens (Optional)</a></div></div>
+        <div><div class="option_title">Gift wrap</div><div class="form-select-wrap">
+          <a id="required" class="dropdown-toggle">Gift wrap (Required)</a></div></div></div>
+        <div><div class="option_title" id="additional-heading">Related products</div><div>
+          <div class="prod_additional_list"><div class="list-item disabled">
+            <a data-additional-prod-idx="579"><img alt="MODEL black"></a>
+          </div></div></div></div></div>`, desktop, english);
+      w.eval(read('src/pages/product-layout.js'));
+      w.eval(read('src/pages/product-colors.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const toggle = d.querySelector('#lens .dropdown-toggle');
+      assert.equal(toggle.textContent, english.text.optionalPlaceholder);
+      assert.equal(d.querySelector('.gngr-lens-notice').textContent, english.text.lensNotice);
+      assert.equal(d.querySelector('#required').textContent, 'Gift wrap (Required)');
+      assert.equal(d.querySelector('#additional-heading').textContent, english.text.otherColors);
+      assert.equal(d.querySelector('[data-additional-prod-idx]').getAttribute('aria-label'), 'MODEL black View product');
+      assert.equal(d.querySelector('.gngr-detail-arrow--prev').getAttribute('aria-label'), 'Previous image');
+      if (desktop) {
+        d.querySelector('.radio_color_option').dispatchEvent(new w.Event('mouseenter'));
+        assert.equal(d.querySelector('.gngr-color-option-name').getAttribute('data-gngr-sold-out-text'), 'Sold out');
+        assert.equal(d.querySelector('.gngr-color-option-name').dataset.gngrSoldOut, 'true');
+        assert.equal(d.querySelector('.gngr-color-link-notice').textContent, english.text.colorNotice);
+      } else {
+        assert(!d.querySelector('.gngr-color-option-group'));
+        assert(!d.querySelector('.gngr-color-link-notice'));
+      }
+      toggle.textContent = 'Selected tinted lens';
+      await pause(60);
+      assert.equal(toggle.textContent, 'Selected tinted lens');
+      toggle.textContent = 'Add Lens (Optional)';
+      await pause(60);
+      assert.equal(toggle.textContent, english.text.optionalPlaceholder);
+      assert.equal(d.querySelectorAll('.gngr-lens-notice').length, 1);
+      dom.window.close();
+    }
+    passed('localized colour and lens settings work on PC/mobile, preserve selected/required options and localize labels');
+  }
 
   {
     const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options">

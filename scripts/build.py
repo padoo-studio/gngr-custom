@@ -17,7 +17,7 @@ MODULES = {
     'account': ['account'],
     'curation': ['pages/curation'],
     'about': ['pages/about'],
-    'product': ['pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
+    'product': ['pages/product-options', 'pages/product-layout', 'pages/product-hidden', 'pages/product-recommendation',
                 'pages/product-colors', 'pages/product-benefits'],
     'product-accordion': ['pages/product-accordion', 'pages/product-position'],
 }
@@ -26,6 +26,12 @@ MODULES = {
 def render(text, config):
     def replace(match):
         key = match[1]
+        if key.startswith('json.'):
+            value = config
+            for part in key[5:].split('.'):
+                value = value[part]
+            # Full JSON literals also remain safe when the generated JS is pasted into <script>.
+            return json.dumps(value, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
         if key.startswith('text.'):
             # Tokens appear inside JS quoted strings. Preserve escaping.
             return json.dumps(config['text'][key[5:]], ensure_ascii=False)[1:-1]

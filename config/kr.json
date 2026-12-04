@@ -55,6 +55,21 @@
     "submenuLabel": "하위 메뉴"
   },
   "product": {
-    "hideRecommendation": false
+    "hideRecommendation": false,
+    "options": {
+      "colorTitles": ["COLOR"],
+      "optionalSuffixes": ["(선택)"],
+      "lensTitleKeywords": [["렌즈", "추가"], ["lens", "추가"]],
+      "text": {
+        "optionalPlaceholder": "옵션을 선택해주세요.",
+        "lensNotice": "* 렌즈 가공시 교환/환불이 어렵습니다.",
+        "colorNotice": "* 컬러 선택시 해당 컬러의 상품페이지로 이동됩니다.",
+        "otherColors": "OTHER COLOR",
+        "viewProduct": "상품 보기",
+        "soldOut": "Out Of Stock",
+        "previousImage": "이전 상품 이미지",
+        "nextImage": "다음 상품 이미지"
+      }
+    }
   }
 }

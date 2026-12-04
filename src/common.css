@@ -1648,7 +1648,7 @@ body:has(.widget.board .board_view)
    20. 게시글 상세 PC 레이아웃
 ================================================ */
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   /* 게시글 너비와 좌우 여백 */
   .doz_sys [data-widget-type='board'] .board_view {
     width: calc(100% - 600px) !important;
@@ -1752,9 +1752,9 @@ body:has(.widget.board .board_view)
 }
 
 /* ================================================
-   23. 모바일
+   23. 모바일·태블릿
 ================================================ */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   /* 섹션 기본 패딩과 상세 내부 패딩이 겹치지 않게 함 */
   .doz_sys#doz_body main:has(.widget.board .board_view),
   .doz_sys#doz_body .inside:has(.widget.board .board_view),
@@ -1870,6 +1870,17 @@ body:has(.widget.board .board_view)
     :is(.shoppable-related-name, .shoppable-related-price-wrap,
         .shoppable-related-price, .shoppable-related-price-org) {
     font-size: 12px !important;
+  }
+}
+
+/* ================================================
+   태블릿 가로·작은 PC — 600px 차감으로 본문이 좁아지는 구간 보완
+================================================ */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .doz_sys [data-widget-type='board'] .board_view {
+    width: 100% !important;
+    max-width: 760px !important;
+    padding-inline: 20px !important;
   }
 }
 
