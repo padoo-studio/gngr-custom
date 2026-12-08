@@ -1,5 +1,5 @@
 /* ================================================
-   모바일 슬라이드 메뉴 전용 — 언어·섹션 번호 지정 없음
+   모바일 슬라이드 메뉴·PC 언어 팝업 — 언어·섹션 번호 지정 없음
 ================================================ */
 @media (max-width: 991px) {
   /* 첫 번째 메뉴 패딩 */
@@ -41,10 +41,58 @@
     border-top: 1px solid #222 !important;
   }
 
-  /* 언어 링크 모서리·글자 색상 */
+  /* 언어 링크 모서리·글자 크기·색상 */
   .doz_sys#doz_body .mobile_slide_menu_container
   .im-globe.dropup.open > .dropdown-menu > li > a {
     color: #212121 !important;
+    font-size: 13px !important;
     border-radius: 0 !important;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .im-globe.dropup.open > .dropdown-menu > li > a > span {
+    font-size: inherit !important;
+  }
+}
+
+/* PC 언어 선택 팝업 — 헤더 안의 글로벌 메뉴에만 적용 */
+@media (min-width: 992px) {
+  #doz_header .navbar-main .global-dropdown,
+  #doz_header .global-dropdown.inline_global_dropdown {
+    position: relative;
+  }
+
+  #doz_header .navbar-main .global-dropdown .dropdown-menu,
+  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu {
+    right: 0 !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    transform: none !important;
+    background: #fff !important;
+    font-size: 13px !important;
+    border-radius: 0 !important;
+  }
+
+  #doz_header .navbar-main .global-dropdown .dropdown-menu > li,
+  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li {
+    margin-left: 0 !important;
+  }
+
+  #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a,
+  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a {
+    display: block;
+    padding: 8px 13px !important;
+    color: #222 !important;
+    font-size: 14px !important;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a > span,
+  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a > span {
+    font-size: inherit !important;
   }
 }
