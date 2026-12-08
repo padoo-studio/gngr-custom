@@ -14,6 +14,14 @@
     padding-left: 20px !important;
   }
 
+  /* 1·2·3차 이하 메뉴 글자 크기는 1차 기준 16px로 통일 */
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile li > a,
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile li > a > .plain_name {
+    font-size: 16px !important;
+  }
+
   /* 모든 메뉴 단계의 +/− 크기 통일 — 선 길이 12px, 두께 1px */
   .doz_sys#doz_body .mobile_slide_menu_container .viewport-nav.mobile {
     --gngr-menu-toggle-size: 12px;
