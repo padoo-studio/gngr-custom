@@ -62,6 +62,20 @@
     position: relative;
   }
 
+  /* 인라인 헤더에서는 지구본 대신 오른쪽 아이콘 그룹 끝을 기준으로 배치 */
+  #doz_header .inline-col-group-right:has(.global-dropdown.inline_global_dropdown) {
+    position: relative;
+  }
+
+  #doz_header .inline-col-group-right .inline-col:has(.global-dropdown.inline_global_dropdown),
+  #doz_header .inline-col-group-right .global-dropdown.inline_global_dropdown {
+    position: static !important;
+  }
+
+  #doz_header .inline-col-group-right .global-dropdown.inline_global_dropdown > .dropdown-menu {
+    top: 100% !important;
+  }
+
   #doz_header .navbar-main .global-dropdown .dropdown-menu,
   #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu {
     right: 0 !important;
@@ -94,5 +108,12 @@
   #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a > span,
   #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a > span {
     font-size: inherit !important;
+    color: inherit !important;
+  }
+
+  /* 배경은 유지하고 언어 글자색만 변경 */
+  #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a:is(:hover, :focus-visible),
+  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a:is(:hover, :focus-visible) {
+    color: #ddd !important;
   }
 }
