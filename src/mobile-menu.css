@@ -112,8 +112,13 @@
   }
 
   /* 배경은 유지하고 언어 글자색만 변경 */
-  #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a:is(:hover, :focus-visible),
-  #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a:is(:hover, :focus-visible) {
-    color: #ddd !important;
+  .doz_sys#doz_body #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a:is(:hover, :focus, :focus-visible),
+  .doz_sys#doz_body #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a:is(:hover, :focus, :focus-visible) {
+    color: #777874 !important;
+  }
+
+  .doz_sys#doz_body #doz_header .navbar-main .global-dropdown .dropdown-menu > li > a:is(:hover, :focus, :focus-visible) > span,
+  .doz_sys#doz_body #doz_header .global-dropdown.inline_global_dropdown .dropdown-menu > li > a:is(:hover, :focus, :focus-visible) > span {
+    color: inherit !important;
   }
 }
