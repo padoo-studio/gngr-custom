@@ -14,6 +14,75 @@
     padding-left: 20px !important;
   }
 
+  /* 모든 메뉴 단계의 +/− 크기 통일 — 선 길이 12px, 두께 1px */
+  .doz_sys#doz_body .mobile_slide_menu_container .viewport-nav.mobile {
+    --gngr-menu-toggle-size: 12px;
+    --gngr-menu-toggle-stroke: 1px;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child {
+    position: relative;
+  }
+
+  /* 기존 토글 요소·이벤트는 유지하고 터치 영역 안의 모양만 교체 */
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child > .toggle-btn {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: 52px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 0 !important;
+    transform: none !important;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child > .toggle-btn::before,
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child > .toggle-btn::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: currentColor !important;
+    box-shadow: none !important;
+    transform: translate(-50%, -50%) !important;
+    transition: none !important;
+    pointer-events: none;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child > .toggle-btn::before {
+    width: var(--gngr-menu-toggle-size) !important;
+    height: var(--gngr-menu-toggle-stroke) !important;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child > .toggle-btn::after {
+    width: var(--gngr-menu-toggle-stroke) !important;
+    height: var(--gngr-menu-toggle-size) !important;
+  }
+
+  .doz_sys#doz_body .mobile_slide_menu_container
+  .viewport-nav.mobile a.has_child.open > .toggle-btn::after {
+    height: 0 !important;
+  }
+
   /* 모바일 언어 선택 팝업 */
   .doz_sys#doz_body .mobile_slide_menu_container
   .im-globe.dropup.open > .dropdown-menu {
