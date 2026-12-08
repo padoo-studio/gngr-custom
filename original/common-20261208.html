@@ -1,0 +1,2868 @@
+
+<style>
+/* ================================================
+   공통 코드 
+   2026-12-04
+
+   2. 메인 좌측 50% 비주얼
+      #s202611041309cbc1a976f
+   3. 메인 우측 50% 비주얼
+      #s20261104999c1180de01b
+   갤러리 제목 옆 화살표: .gngr-gallery-arrow 클래스 사용
+   이름 뒤 호칭: .gngr-profile-name::after의 '님'을 언어에 맞춰 변경
+================================================ */
+
+/* ================================================
+   1. 링크·문단·간격 기본 스타일
+================================================ */
+/*테이블 폰트 a*/
+table.gngr-repair-table.tableHorizontal td a,
+p a,
+ol a,
+ul a {
+  transition:
+    font-variation-settings 0.25s ease,
+    color 0.25s ease;
+}
+
+table.gngr-repair-table.tableHorizontal td a:hover,
+p a:hover,
+ol a:hover {
+  font-weight: 600 !important;
+  color: #b8322d !important;
+  font-variation-settings: 'wght' 600;
+}
+
+.gngr-repair-table-wrap ul,
+ol,
+ul {
+  padding-left: 13px;
+}
+
+.hi_01 {
+  height: 8vh;
+}
+.hi_02 {
+  height: 20vh;
+}
+.hi-15 {
+  height: 30px;
+}
+.hi-60 {
+  height: 30px;
+}
+.vw_01 {
+  height: 10vw;
+}
+
+u {
+  text-decoration-line: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 4px !important;
+}
+
+.prod_icon {
+  background: none !important;
+  border: none !important;
+  color: #222 !important;
+  font-weight: 500 !important;
+  font-family: 'Pretendard', sans-serif !important;
+  text-transform: capitalize !important;
+
+}
+
+.prod_icon.new {
+  font-size: 0 !important;
+}
+
+.prod_icon.new::after {
+  content: "New";
+}
+
+
+.prod_icon.new::after {
+  font-size: 11px;
+  text-transform: none !important;
+}
+
+/* ================================================
+   2. 반복 하단
+================================================ */
+
+div#s202611041e8c7e1b709b9 .button_wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+/* 푸터 정보 문구 — 클래스 기준 공통 */
+.doz_sys .footer-info-txt {
+  color: #777874 !important;
+  font-size: 12px !important;
+}
+
+.doz_sys .footer-info-txt :is(a, span) {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+@media (max-width: 991px) {
+  /* 공통 푸터 버튼 간격 — 섹션 ID는 footerPrimary 설정에서 관리 */
+  div#s202611041e8c7e1b709b9 .button_wrap {
+    gap: 3px;
+  }
+
+  .doz_sys .footer-info-txt {
+    color: #999a96 !important;
+    font-size: 11px !important;
+    padding-top: 8px;
+  }
+}
+
+.gallery .owl-controls .owl-prev:before,
+.gallery2 .owl-controls .owl-prev:before,
+.shop-content .type-slide .owl-prev:before {
+  left: 40px !important;
+}
+.gallery .owl-controls .owl-next:before,
+.gallery2 .owl-controls .owl-next:before,
+.shop-content .type-slide .owl-next:before {
+  right: 40px !important;
+}
+
+/* ================================================
+   마이페이지 — 상단 회원정보
+================================================ */
+body.shop_mypage #mypage-summary {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 30px 0 !important;
+  margin-bottom: 32px !important;
+}
+
+/* 프로필 이미지와 이미지 자리 제거 */
+body.shop_mypage #mypage-summary .tumbs {
+  display: none !important;
+}
+
+/* 이미지 옆 간격 제거 */
+body.shop_mypage #mypage-summary .img-view > .tabled {
+  gap: 0 !important;
+}
+
+/* 적립금 내역의 적립(초록색) 금액 — PC·모바일 공통 */
+body.shop_mypage #shop_mypage_pointlist .point-change.text-success {
+  color: #b8322d !important;
+}
+
+/* 상단 적립금 박스 — PC·모바일 공통 */
+.shop-content.mypage #mypage-summary .mypage-summary__asset {
+  background: white !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 0 !important;
+}
+
+/* 모바일 여백 */
+@media (max-width: 991px) {
+  body.shop_mypage #mypage-summary {
+    padding: 0 0 16px 20px !important;
+    margin-bottom: 24px !important;
+  }
+
+  body.shop_mypage #cart_menu,
+  body.shop_mypage #cart_menu .cart-menu-slide,
+  body.shop_mypage #cart_menu a {
+    background-color: #fafaf8 !important;
+  }
+
+  /* 적립금 내역의 금액 칸만 적용 — 주문·문의 등 다른 표는 제외 */
+  body.shop_mypage .mypage .shop-table.shop-point-table > tbody > tr > td.point-change {
+    padding: 11px 0 0 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+  }
+}
+
+
+/* ================================================
+   3. 어바웃
+================================================ */
+.about-txt {
+  line-height: 1.4;
+  font-size: 27px;
+  max-width: 85vw;
+}
+
+p.about-sub-txt20 {
+  font-size: 15px;
+}
+
+@media (max-width: 991px) {
+  .about-txt {
+    line-height: 1.5;
+    font-size: 20px;
+    max-width: 75vw;
+  }
+
+  p.about-sub-txt20 {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  p.about-sub-txt {
+    padding-bottom: 0;
+  }
+}
+
+.about-sub-txt-L {
+  line-height: 1.6;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.about-sub-txt {
+  line-height: 1.6;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 0;
+}
+.about-14 {
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.about-14 u {
+  line-height: 2.5;
+}
+/* ================================================
+   4. underr 밑줄
+================================================ */
+
+span.underr {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 5px !important;
+}
+
+/* ================================================
+   5. 좌측 상단 경로
+================================================ */
+
+.nav.sub-menu.sub_menu_hide.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  a._fade_link {
+  padding-bottom: 0px !important;
+}
+
+/*shop 카테고리*/
+.doz_sys [data-widget-type='sub_menu'] .h-menu-type1 a > .plain_name::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  background: #b8322d;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* 상품 상세페이지의 별도 경로 화살표 */
+.doz_sys .sub_depth .icon-arrow-right {
+  position: relative;
+  top: -2px;
+  display: inline-block;
+  font-size: 12px !important;
+  /*font-weight: 600 !important;*/
+  line-height: 1 !important;
+}
+
+.doz_sys .sub_depth .icon-arrow-right::before {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* ================================================
+   6. 갤러리
+================================================ */
+/*아래 여백*/
+._item.item_gallary {
+  padding-bottom: 0px !important;
+  padding-top: 0px !important;
+}
+
+/* 이미지 아래 텍스트 */
+.doz_sys [data-widget-type='gallery2'] .grid_02.img_border .item_gallary .text_wrap {
+  position: relative !important;
+  display: flow-root !important;
+  height: auto !important;
+  min-height: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 제목 왼쪽 */
+.doz_sys [data-widget-type='gallery2'] .grid_02.img_border .item_gallary .text_wrap .title {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  text-align: left !important;
+}
+
+/* 설명 오른쪽 */
+.doz_sys
+  [data-widget-type='gallery2']
+  .grid_02.img_border
+  .item_gallary
+  .text_wrap
+  .title
+  > .body {
+  display: block !important;
+  float: right !important;
+  max-width: 50%;
+  min-width: 0;
+  margin: 0 0 0 12px !important;
+  padding-top: 0 !important;
+  text-align: right !important;
+}
+
+/* 호버형 텍스트 항상 표시 */
+.doz_sys [data-widget-type='gallery2'] .hover_show_overlay .item_gallary .text_wrap {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 갤러리 텍스트 행간 */
+.doz_sys [data-widget-type='gallery2'] .item_gallary .text_wrap .title {
+  line-height: 1.4 !important;
+}
+
+.doz_sys [data-widget-type='gallery2'] .item_gallary .text_wrap .body {
+  padding-top: 10px !important;
+  line-height: 1.6 !important;
+  word-break: keep-all;
+}
+
+.doz_sys [data-widget-type='gallery2'] .text_wrap .more__link {
+  display: inline-block;
+  font-size: 12px !important;
+  text-decoration: underline;
+  line-height: 1.4 !important;
+  margin-top: 20px;
+  vertical-align: bottom;
+}
+
+/* 링크가 있는 갤러리 이미지 확대 */
+.doz_sys
+  [data-widget-type='gallery2']
+  a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']) {
+  overflow: hidden;
+}
+
+.doz_sys
+  [data-widget-type='gallery2']
+  a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
+  > .img_wrap {
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.7s ease;
+}
+
+/* 제목에 gngr-gallery-arrow 클래스를 넣은 항목에만 화살표 */
+.doz_sys [data-widget-type='gallery2'] .text_wrap .gngr-gallery-arrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  vertical-align: bottom;
+}
+
+.doz_sys
+  [data-widget-type='gallery2']
+  a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
+  .text_wrap
+  .gngr-gallery-arrow::after {
+  content: '' !important;
+  position: relative !important;
+  inset: auto !important;
+  display: inline-block !important;
+
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+
+  background: currentColor !important;
+  vertical-align: middle;
+  pointer-events: none;
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M5 5h14v14' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E")
+    center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M5 5h14v14' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E")
+    center / contain no-repeat !important;
+
+  opacity: 0 !important;
+  visibility: visible !important;
+  transform: translate(-4px, 0) !important;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* 갤러리 마우스 호버 */
+@media (hover: hover) and (pointer: fine) {
+  .doz_sys
+    [data-widget-type='gallery2']
+    a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']):hover
+    > .img_wrap {
+    transform: scale(1.04);
+  }
+
+  .doz_sys
+    [data-widget-type='gallery2']
+    a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']):hover
+    .text_wrap
+    .gngr-gallery-arrow::after {
+    opacity: 1 !important;
+    transform: translate(0, 0) !important;
+  }
+}
+
+/* 갤러리 키보드 포커스 */
+.doz_sys
+  [data-widget-type='gallery2']
+  a.item_container[href]:not([href=''], [href='#'], [href^='javascript:']):focus-visible
+  .text_wrap
+  .gngr-gallery-arrow::after {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
+}
+
+/* ================================================
+   7. 상품 위젯 · 기획전
+================================================ */
+
+/* 썸네일 4:5 */
+.doz_sys
+  :is(
+    [data-widget-type='shopping'] .shop-item-thumb,
+    [data-widget-type='shop_showcase'] .item-thumbs
+  ) {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 4 / 5 !important;
+  overflow: hidden !important;
+  background: #f7f7f7 !important;
+  box-sizing: border-box !important;
+}
+
+/* 기획전 내부 링크 */
+.doz_sys [data-widget-type='shop_showcase'] .item-thumbs > a {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 기본·호버 이미지 공통 */
+.doz_sys
+  :is(
+    [data-widget-type='shopping'] .shop-item-thumb > img,
+    [data-widget-type='shop_showcase'] .item-thumbs > a > img
+  ) {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 5 !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  scale: 0.95 !important;
+}
+
+/* PC에서만 상품명·가격·컬러칩 배열 변경 */
+@media (min-width: 992px) {
+/*상품 정렬*/
+  #doz_body .shop-content .shop-grid {
+    position: relative !important;
+  }
+
+  #doz_body .shop-content .shop-tools {
+    position: absolute !important;
+    top: -39px !important; /* 버튼 높이 조절 */
+    right: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 10;
+  }
+
+  #doz_body .shop-content .shop-tools .down-btn {
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+
+
+  /* 상품 정보 배열 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    > a {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* 상품명 왼쪽 / 가격 오른쪽 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay {
+    order: 0;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px 12px;
+  }
+
+  /* 상품명 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay
+    > h2 {
+    display: block !important;
+    min-width: 0;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px 8px;
+    text-align: right !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    p {
+    margin: 0 !important;
+    white-space: nowrap;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    p:empty {
+    display: none !important;
+  }
+
+  /* 할인 전 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    .sale_price {
+    order: 0;
+    color: #cbcbcb !important;
+    font-size: 13px !important;
+    opacity: 1 !important;
+    text-decoration: line-through !important;
+  }
+
+  /* 할인 가격 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .special-sale-wrap {
+    order: 1;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .item-pay-detail
+    .pay {
+    font-size: 13px !important;
+  }
+
+  /* 컬러칩은 상품명·가격 아래 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    > a
+    > .low-stock-nudge-product-list-color-anchor {
+    order: 1;
+    margin-top: 8px !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail
+    .color_tools {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+}
+
+/* 할인율·타임세일 안내 숨김 */
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  :is(.item-detail .sale_percentage, .doz-timesale-wrap) {
+  display: none !important;
+}
+
+/* ================================================
+   8. 비주얼 섹션
+================================================ */
+
+/* PC에서만 두 비주얼을 좌우 50%로 배치 */
+@media (min-width: 992px) {
+  /* 좌우 50% */
+  #s202611041309cbc1a976f,
+  #s20261104999c1180de01b {
+    display: block !important;
+    float: left !important;
+    clear: none !important;
+
+    width: 50% !important;
+    min-width: 0 !important;
+    max-width: 50% !important;
+
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 비주얼 높이 */
+  :is(#visual_s202611041309cbc1a976f, #visual_s20261104999c1180de01b),
+  :is(#visual_s202611041309cbc1a976f, #visual_s20261104999c1180de01b)
+    :is(.owl-stage-outer, .owl-stage, .owl-item, .item, .op, .header-content) {
+    height: 92.5vh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* 링크가 있는 비주얼 이미지 확대 */
+.visual_section
+  [id^='visual_']
+  .item:has(a[href]:not([href=''], [href='#'], [href^='javascript:'])) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.visual_section
+  [id^='visual_']
+  .item:has(a[href]:not([href=''], [href='#'], [href^='javascript:']))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 0.7s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .visual_section
+    [id^='visual_']
+    .item:has(a[href]:not([href=''], [href='#'], [href^='javascript:'])):hover::before {
+    transform: scale(1.04);
+  }
+}
+
+/* ================================================
+   9. 메인 비주얼 텍스트
+================================================ */
+
+.gngr-main-visual__text {
+  padding: 30px 15px 45px;
+  text-align: left;
+}
+
+.gngr-main-visual__text .gngr-main-visual__label {
+  margin: 0 0 13px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+
+.gngr-main-visual__text .gngr-main-visual__title {
+  margin: 0 0 10px !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.4px !important;
+  word-break: keep-all;
+}
+
+.gngr-main-visual__text .gngr-main-visual__description {
+  margin: 0 0 20px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.3px !important;
+}
+
+.gngr-main-visual__text .gngr-main-visual__link {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+/* 비주얼 설정의 텍스트 색상 상속 */
+.doz_sys .gngr-main-visual__text,
+.doz_sys
+  .gngr-main-visual__text
+  :is(
+    .gngr-main-visual__label,
+    .gngr-main-visual__title,
+    .gngr-main-visual__description,
+    a.gngr-main-visual__link,
+    a.gngr-main-visual__link:visited,
+    a.gngr-main-visual__link:active
+  ) {
+  color: inherit !important;
+}
+
+/* ================================================
+   10. 모션 감소 설정
+================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .doz_sys [data-widget-type='gallery2'] a.item_container[href] > .img_wrap,
+  .doz_sys [data-widget-type='gallery2'] a.item_container .text_wrap .gngr-gallery-arrow::after,
+  .visual_section [id^='visual_'] .item::before,
+  .doz_sys [data-widget-type='shopping'] .shop-item-thumb::after,
+  .doz_sys [data-widget-type='shop_showcase'] .item-thumbs::after {
+    transition: none !important;
+  }
+
+  .doz_sys [data-widget-type='gallery2'] a.item_container:hover > .img_wrap {
+    transform: none !important;
+  }
+}
+
+/* ================================================
+   11. 공통 글줄·헤더 아이콘·기본 영역 표시
+================================================ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span {
+  word-break: keep-all;
+}
+.nav li a.active {
+  font-weight: 600 !important;
+  color: #222 !important;
+}
+.nav li a.hover {
+  color: #222 !important;
+}
+.wwhite p,
+.wwhite h2 {
+  color: #fff !important;
+}
+/* 상단 우측 검색 아이콘 */
+.doz_sys .inline-col-group-right [data-widget-type='inline_search_btn'] .search_btn a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+}
+.doz_sys .inline-col-group-right [data-widget-type='inline_search_btn'] .search_btn a > i {
+  line-height: 1 !important;
+  position: relative !important;
+  top: 2px !important;
+}
+/* 글로벌 아이콘 */
+.doz_sys .inline-col-group-right [data-widget-type='inline_global_btn'] .icon_wrap > i {
+  position: relative !important;
+  top: 2px !important;
+}
+/* 우측 하단 카카오 A/S 문의 아이콘 */
+#kakao-talk-channel-chat-button {
+  width: 60px !important;
+  height: auto !important;
+}
+#kakao-talk-channel-chat-button > img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+footer#doz_footer_wrap,
+div#doz_ad,
+div#recent-product-root {
+  display: none !important;
+}
+[role='alert'] {
+  clip-path: inset(0 0 0 0);
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+body.doz_sys {
+  padding-bottom: 0 !important;
+}
+/* 하단 세로줄 */
+@media (min-width: 992px) {
+  #s202611041e8c7e1b709b9 .doz_row {
+    display: flex;
+    align-items: stretch;
+  }
+  #s202611041e8c7e1b709b9 .doz_row > .col-dz {
+    position: relative;
+  }
+  #s202611041e8c7e1b709b9 .doz_row > .col-dz ~ .col-dz::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    bottom: 0;
+    left: -15px;
+    width: 1px;
+    background: #f0f0f0;
+    pointer-events: none;
+  }
+}
+
+/* ================================================
+   12. 가이드 — 수리 안내 표
+================================================ */
+table.gngr-repair-table.tableHorizontal td {
+  font-size: 14px;
+}
+.gngr-repair-table-wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  scrollbar-color: #222 transparent;
+  scrollbar-width: thin;
+}
+.gngr-repair-table {
+  width: 100% !important;
+  min-width: 620px !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-size: 13px;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+.gngr-repair-table.tableHorizontal {
+  border-top: 1px solid #222 !important;
+}
+.gngr-repair-table.tableHorizontal th,
+.gngr-repair-table.tableHorizontal td {
+  border-top: 0 !important;
+  border-right: 0 !important;
+  border-left: 0 !important;
+  vertical-align: top !important;
+}
+.gngr-repair-table.tableHorizontal thead th {
+  padding: 13px 10px 13px 0 !important;
+  border-bottom: 1px solid #222 !important;
+  background: none !important;
+  color: inherit !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+}
+.gngr-repair-table.tableHorizontal tbody td {
+  padding: 13px 10px 13px 0 !important;
+  border-bottom: 1px solid #222 !important;
+  background: transparent !important;
+}
+.gngr-table-scrollbar {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .gngr-repair-table th:nth-child(1),
+  .gngr-repair-table td:nth-child(1) {
+    width: 34% !important;
+  }
+  .gngr-repair-table th:nth-child(2) {
+    width: 26%;
+  }
+  .gngr-repair-table th:nth-child(3),
+  .gngr-repair-table th:nth-child(4) {
+    width: 20%;
+  }
+}
+
+@media (max-width: 991px) {
+  .gngr-repair-table-wrap {
+    /* 표의 최소 너비가 바깥 flex/table-cell 레이아웃까지 넓히지 않게 함 */
+    contain: inline-size;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doz_sys .gngr-repair-table {
+    --gngr-repair-first-column: 160px;
+    width: 100% !important;
+    min-width: 0 !important;
+    /* 첫 열만 지정하고 나머지 열은 남은 폭을 균등 배분 */
+    table-layout: fixed;
+    /* 각 경계에 한 번만 선을 그려 스크롤 영역 가장자리의 반 픽셀 잘림 방지 */
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #222 !important;
+  }
+
+  /* 2열 표는 화면 폭 100%, 3열 이상은 읽기 쉬운 너비로 내부 스크롤 */
+  .doz_sys .gngr-repair-table:has(tr > :nth-child(3)) {
+    min-width: 520px !important;
+  }
+
+  .doz_sys .gngr-repair-table :is(thead, tbody, tfoot, tr) {
+    border: 0 !important;
+  }
+
+  .doz_sys .gngr-repair-table :is(th, td) {
+    width: auto !important;
+    padding: 12px 8px 12px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #222 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    box-sizing: border-box;
+  }
+
+  /* 연락처·비용 표의 첫 열 시작선을 같은 고정 너비로 맞춤 */
+  .doz_sys .gngr-repair-table :is(th, td):first-child {
+    width: var(--gngr-repair-first-column) !important;
+  }
+
+  .doz_sys .gngr-repair-table :is(th, td):last-child {
+    padding-right: 0 !important;
+  }
+
+  /* iOS 자동 숨김 스크롤바 대신 항상 보이는 위치 표시 — 표 자체는 기본 터치 스크롤 */
+  .gngr-repair-table-wrap.gngr-table-scroll-ready { scrollbar-width: none; }
+  .gngr-repair-table-wrap.gngr-table-scroll-ready::-webkit-scrollbar { height: 0; }
+  .gngr-table-scrollbar {
+    display: block;
+    position: relative;
+    height: 3px;
+    margin-top: 0;
+    background: #e6e6e0;
+    pointer-events: none;
+  }
+  .gngr-table-scrollbar[hidden] { display: none !important; }
+  .gngr-table-scrollbar__thumb {
+    display: block;
+    height: 100%;
+    width: var(--gngr-scrollbar-width, 100%);
+    transform: translateX(var(--gngr-scrollbar-left, 0px));
+    background: #222;
+  }
+}
+
+/* ================================================
+   13. 페이지 메뉴 위젯 — 경로 화살표 크기
+================================================ */
+/* 페이지 메뉴 위젯 경로 > 화살표 크기 */
+.doz_sys [data-widget-type='sub_menu'] .h-menu-type5 li::before {
+  font-size: 9px !important;
+  position: relative;
+  top: -0.5px !important;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* 경로 구분 화살표: 회전 테두리의 치우침 없이 양쪽 8px로 통일 */
+.doz_sys#doz_body [data-widget-type='sub_menu']
+  .nav.sub-menu.h-menu-type5.menu-horizontal ul ul li.active::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 0.7778em !important;
+  height: 1em !important;
+  margin: 0 8px !important;
+  padding: 0 !important;
+  left: 0 !important;
+  top: -0.5px !important;
+  font-size: 9px !important;
+  vertical-align: baseline;
+  border: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  background: currentColor !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1 6.5 6 1.5 11' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1 6.5 6 1.5 11' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.doz_sys#doz_body [data-widget-type='sub_menu']
+  .nav.sub-menu.h-menu-type5.menu-horizontal ul ul li.active > a {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ================================================
+   14. 경로형 페이지 메뉴 — 활성 항목 밑줄 숨김
+================================================ */
+.nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  :is(a.active, a.active-real, li.active > a, li.active-real > a) {
+  border-bottom-color: transparent !important;
+  text-decoration: none !important;
+}
+
+.nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  :is(a.active, a.active-real, li.active > a, li.active-real > a)
+  .plain_name::after {
+  display: none !important;
+  transform: scaleX(0) !important;
+}
+
+/* 경로형 메뉴의 모바일 표시·여백 */
+@media (max-width: 991px) {
+  /* 경로·상품 카테고리 메뉴는 공개 모바일 화면에서도 표시 */
+  .doz_sys#doz_body [data-widget-type='sub_menu']
+    .nav.sub-menu.menu-horizontal.row-cnt-3.row-cnt-mobile-3:is(.h-menu-type1, .h-menu-type5) {
+    display: block !important;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']:has(
+    .nav.sub-menu.h-menu-type5.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  ) > .widget {
+    padding-left: 20px !important;
+    padding-top: 10px !important;
+    padding-bottom: 3px !important;
+    box-sizing: border-box;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']
+    .nav.sub-menu.h-menu-type5.menu-horizontal ul ul li.active::before {
+    font-size: 7px !important;
+  }
+
+}
+
+/* ================================================
+   15. 모바일 — 갤러리 간격·상품 여백·비주얼 텍스트
+================================================ */
+@media (max-width: 991px) {
+  /* 기본 모바일 헤더·스크롤 후 고정 헤더는 보더 색만 투명하게 함 */
+  /* 최상단 겹치기 헤더의 보더 설정과 헤더 내용의 불투명도는 유지 */
+  body:is(:not(.new_header_overlay_mobile), .new_fixed_header_active)
+    #doz_header .new_org_header #inline_header_mobile > .inline-section-wrap {
+    border-bottom-color: transparent !important;
+  }
+
+  /* 모바일 공통 여백 높이 */
+  .hi_02 {
+    height: 20px;
+  }
+
+  .hi-15 {
+    height: 20px;
+  }
+
+  .vw_01 {
+    height: 100px;
+  }
+
+  .mo-vw_01 {
+    height: 100px;
+  }
+
+  /* 문구에 선택적으로 넣는 모바일 줄바꿈 */
+  .gg-mo-br {
+    display: block;
+  }
+
+  /* 모바일에서 앞 문구와 같은 줄로 연결 */
+  .gg-mo-inline {
+    display: inline !important;
+  }
+
+  /* 클래스가 붙은 문구 바로 앞의 br도 모바일에서만 숨김 */
+  br.gg-mo-inline,
+  br:has(+ .gg-mo-inline) {
+    display: none !important;
+  }
+
+  br + .gg-mo-inline::before {
+    content: ' ';
+  }
+
+  /* 사이드 섹션 본문: 모바일 좌우 20px — 사이드 메뉴 내부에는 중복 적용하지 않음 */
+  .doz_sys#doz_body .section_wrap:is(.side_left, .side_right) > main > .inside {
+    padding-inline: 20px !important;
+    box-sizing: border-box;
+  }
+
+  /* 상품 카테고리 메뉴: 왼쪽 20px */
+  /* 메뉴·여백 위젯만 있는 영역에서 바깥 패딩과 20px가 중복되지 않게 함 */
+  #doz_body :is(main, main > .inside):has(
+    [data-widget-type='sub_menu']
+      .nav.sub-menu.menu-horizontal.row-cnt-3.row-cnt-mobile-3:is(.h-menu-type1, .h-menu-type5)
+  ):not(:has([data-widget-type]:not([data-widget-type='sub_menu'], [data-widget-type='padding']))) {
+    padding-left: 0 !important;
+  }
+
+  .doz_sys#doz_body [data-widget-type='sub_menu']:has(
+    .nav.sub-menu.h-menu-type1.menu-horizontal.row-cnt-3.row-cnt-mobile-3
+  ) > .widget {
+    padding-left: 20px !important;
+    box-sizing: border-box;
+  }
+
+  /* 상품 정렬 도구: 위 20px · 아래 5px 간격으로 왼쪽 정렬 */
+  #doz_body .shop-content .shop-tools {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 20px 0 5px !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  #doz_body .shop-content .shop-tools::before,
+  #doz_body .shop-content .shop-tools::after {
+    display: none !important;
+  }
+
+  #doz_body .shop-content .shop-tools .down-btn {
+    float: none !important;
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
+    left: 0 !important;
+    margin: 0 auto 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  #doz_body .shop-content .shop-tools .down-btn select {
+    height: 30px !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* 모바일 상품 정보: 상품명 → 가격 → 컬러 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a > .item-pay {
+    order: 0;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > a > :is(.low-stock-nudge-product-list-color-anchor, .color_tools) {
+    order: 1;
+    margin-top: 8px !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail .color_tools {
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #doz_body .shop-item .item-detail .item-pay h2 {
+    margin-bottom: 0 !important;
+  }
+
+  /* 상품 목록·기획전: 모바일 하단 간격 30px로 통일 */
+  #doz_body
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .thumb-row .shop-item {
+    margin-bottom: 30px !important;
+  }
+
+  /* 배지가 없을 때 비어 있는 인라인 영역의 행 높이·마진 제거 */
+  #doz_body
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .item-detail > .item-icon:not(:has(*)) {
+    display: none !important;
+  }
+
+  /* 모바일 헤더: 메뉴·로고·회원·장바구니의 세로 중앙선 통일 */
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn']) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    :is(.inline-col-group, .inline-col, .login_btn .btn-wrap, .login_btn_item, .icon_class) {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    .inline-col-group-right {
+    justify-content: flex-end;
+  }
+
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    .inline-col-group-center {
+    justify-content: center;
+  }
+
+  /* 이미지·아이콘 아래에 생기는 글자 기준선 여백 제거 */
+  #doz_header .inline-section:has([data-widget-type='inline_menu_btn'])
+    :is([data-widget-type='inline_logo'] .img_box > a,
+        [data-widget-type='inline_logo'] img,
+        .login_btn .icon_class > i) {
+    display: block !important;
+  }
+
+  /* 반복 푸터: 고객센터 / 안내·서비스 2열 / 소셜 */
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::before,
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::after {
+    display: none !important;
+  }
+
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) > .col-dz {
+    float: none !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+  }
+
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+    > .col-dz:is(:first-child, :nth-child(4)) {
+    grid-column: 1 / -1;
+  }
+
+  /* 서비스 제목·목록: 가운데 열 시작점에 맞춰 왼쪽 거터 제거 */
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+    > .col-dz:nth-child(3),
+  #s202611041e8c7e1b709b9 > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+    > .col-dz:nth-child(3) :is(.doz_row, .col-dz, .widget) {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* 모바일 슬라이드 화살표: 좌우 끝에서 20px */
+  .gallery .owl-controls .owl-prev::before,
+  .gallery2 .owl-controls .owl-prev::before,
+  .shop-content .type-slide .owl-prev::before {
+    left: 20px !important;
+  }
+
+  .gallery .owl-controls .owl-next::before,
+  .gallery2 .owl-controls .owl-next::before,
+  .shop-content .type-slide .owl-next::before {
+    right: 20px !important;
+  }
+
+  /* 그리드 갤러리: 항목 사이 가로·세로 20px, 바깥 여백은 유지 */
+  #doz_body [data-widget-type='gallery2'] .gallery2.type_grid {
+    margin: -10px !important;
+  }
+
+  #doz_body [data-widget-type='gallery2']
+    .gallery2.type_grid .gallery_row > .item_gallary {
+    padding: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 확장 영역의 상품·기획전 위젯: 좌우 20px */
+  /* 일반 영역은 .inside에 이미 20px가 있어 중복 추가하지 않음 */
+  #doz_body .extend_section:has(
+    [data-widget-type='shopping'], [data-widget-type='shop_showcase']
+  ) > main,
+  #doz_body .extend_section:has(
+    [data-widget-type='shopping'], [data-widget-type='shop_showcase']
+  ) > main > .inside {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #doz_body .extend_section
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase']) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 모바일에서는 클래스가 있는 제목의 화살표를 항상 표시 */
+  .doz_sys [data-widget-type='gallery2']
+    a.item_container[href]:not([href=''], [href='#'], [href^='javascript:'])
+    .text_wrap .gngr-gallery-arrow::after {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(0, 0) !important;
+  }
+
+  /* 비주얼 바깥 여백과 텍스트 안쪽 여백이 겹치지 않도록 정리 */
+  #doz_body .visual_section .header-content:has(.gngr-main-visual__text) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 100% 채우기: 헤더 여백을 제외한 .op 내부 높이에 텍스트를 맞춤 */
+  /* 100vh를 다시 쓰면 헤더 높이만큼 아래로 넘쳐 링크가 잘림 */
+  .doz_sys#doz_body .visual_section.full_screen_show
+    .op > .header-content:has(.gngr-main-visual__text) {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+  }
+
+.gngr-main-visual__text {
+  padding: 30px 20px;
+  text-align: left;
+}
+  /* 갤러리 제목 패딩: 모바일 갤러리 전체를 이 값 한 곳에서 조절 */
+  .doz_sys [data-widget-type='gallery2'] {
+    --gngr-gallery-caption-padding: 20px 20px 30px;
+  }
+
+  .doz_sys [data-widget-type='gallery2'] .item_gallary .text_wrap > .title {
+    padding: var(--gngr-gallery-caption-padding) !important;
+  }
+
+  /* 화살표 제목 아래의 글자 기준선 여백 제거 — 설명 행간은 유지 */
+  .doz_sys [data-widget-type='gallery2'] .item_gallary
+    .text_wrap > .title:has(.gngr-gallery-arrow) {
+    line-height: 1 !important;
+  }
+
+    .doz_sys .extend_section main > .doz_row .widget.calendar, .doz_sys main > .doz_row .widget.calendar, .doz_sys .extend_section main > .doz_row .widget.gallery.list-style-card .ma-item, .doz_sys main > .doz_row .widget.board .list-style.card, .doz_sys .extend_section .doz_row .widget.form-widget, .doz_sys .extend_section main > .doz_row .widget.form-widget, .doz_sys main > .doz_row .widget.form-widget, .doz_sys .extend_section .doz_row .widget.widget_text_wrap, .doz_sys .extend_section main > .doz_row .widget.widget_text_wrap, .doz_sys main > .doz_row .widget.widget_text_wrap, .doz_sys .extend_section .doz_row .widget.board, .doz_sys .extend_section main > .doz_row .widget.board, .doz_sys main > .doz_row .widget.board, .doz_sys main > .doz_row .widget .menu-vertical, .doz_sys .extend_section .doz_row .widget .menu-vertical, .doz_sys main > .doz_row .widget.menu-vertical, .doz_sys .extend_section .doz_row .widget.button, .doz_sys .extend_section main > .doz_row .widget.button, .doz_sys main > .doz_row .widget.button, .doz_sys .extend_section .doz_row [data-widget-type="attendance_event"], .doz_sys .extend_section main > .doz_row [data-widget-type="attendance_event"], .doz_sys main > .doz_row [data-widget-type="attendance_event"] {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* ================================================
+   게시판 상세 — 헤더 배경색
+================================================ */
+body:has(.widget.board .board_view)
+#doz_header .new_org_header._new_org_header {
+  background-color: #fafaf8 !important;
+}
+
+.comment_section .table_bottom.action-area {
+    padding-top: 40px;
+}
+ 
+
+/* ================================================
+   16. 게시판 최신글·아코디언 기본 스타일
+================================================ */
+.acd_body {
+  padding: 30px !important;
+  color: #6c6c6c;
+}
+
+/* 게시판 최신글 보더 */
+.list-style .list-header,
+.list-style .list,
+.list-style .list.line > .table-cell {
+  border-color: #222222 !important;
+}
+/* 최신글 행 */
+.list-style .list {
+  position: relative !important;
+  padding-right: 32px !important;
+}
+
+/* 오른쪽 화살표 */
+.list-style .list::after {
+  content: '↗';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1;
+  color: #222222;
+
+  pointer-events: none;
+}
+
+.viewport-nav > li.dropdown > .notranslate a.active span{
+  padding: 0px;
+}
+
+/* ================================================
+   17. 게시판 상위 메뉴
+================================================ */
+
+.nav.sub-menu .plain_name::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 메뉴 밑줄 기준 */
+
+.nav.sub-menu .plain_name {
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 2px !important;
+  border-bottom: 0 !important;
+}
+
+/* 부드러운 밑줄 */
+
+.nav.sub-menu .plain_name::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+
+  display: block !important;
+  width: 100% !important;
+  height: 1px !important;
+  background: currentColor !important;
+
+  transform: scaleX(0) !important;
+  transform-origin: right center !important;
+  transition: transform 0.3s ease !important;
+}
+
+/* 호버 시 밑줄 */
+
+.nav.sub-menu a:hover .plain_name::after {
+  transform: scaleX(1) !important;
+  transform-origin: left center !important;
+}
+
+/* 활성화된 메뉴 밑줄 */
+
+.nav.sub-menu a.active .plain_name::after,
+.nav.sub-menu a.active-real .plain_name::after,
+.nav.sub-menu li.active > a .plain_name::after,
+.nav.sub-menu li.active-real > a .plain_name::after {
+  transform: scaleX(1) !important;
+  transform-origin: left center !important;
+}
+
+/*밑줄 없음*/
+.nav.sub-menu.h-menu-type5 a._fade_link {
+  border-bottom-color: transparent !important;
+  text-decoration: none !important;
+}
+
+.nav.sub-menu.h-menu-type5 .plain_name::after {
+  transform: scaleX(0) !important;
+  transform-origin: right center !important;
+}
+
+@media (hover: hover) {
+  .nav.sub-menu.h-menu-type5 a._fade_link:hover .plain_name::after {
+    transform: scaleX(1) !important;
+    transform-origin: left center !important;
+  }
+}
+
+/* ================================================
+   18. 게시판 공통
+================================================ */
+.widget.board._list_wrap .li_footer._list_bottom.clearfix.text-center{
+  display:none!important;
+}
+
+.board_view .board_txt_area {
+    padding: 22px 0 0;
+}
+
+.board_txt_area p,
+.board_contents p,
+.editor_box .fr-view p {
+  line-height: 1.7em;
+}
+
+.widget.board .grid_ignore {
+  padding: 60px 0 0;
+  text-align: center;
+}
+
+.widget.board .board_txt_area.fr-view {
+  padding-top: 0 !important;
+}
+
+.widget.board .board_view {
+  position: relative !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 130px !important;
+}
+
+.board_name,
+.board_tit {
+  display: none !important;
+}
+
+/* ================================================
+   게시판 아코디언 — +/- 아이콘 크기·중앙 정렬
+================================================ */
+
+.widget.board .acd_icon:is(.bt-plus, .bt-minus) {
+  position: absolute !important;
+  top: 50% !important;
+  right: 0 !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+
+  width: 13px !important;
+  height: 13px !important;
+  font-size: 13px !important;
+  line-height: 13px !important;
+  text-align: center !important;
+}
+
+.widget.board .acd_icon:is(.bt-plus, .bt-minus)::before {
+  display: block;
+  font-size: 13px !important;
+  line-height: 13px !important;
+  text-align: center !important;
+}
+
+/*여백제거*/
+/* 게시글 본문 첫 시작 여백 제거 */
+.widget.board .board_txt_area > .margin-top-xxl {
+  margin-top: 0 !important;
+}
+
+/* 본문 첫 문단 위 여백 제거 */
+.widget.board .board_txt_area > .margin-top-xxl > p:first-child {
+  margin-top: 0 !important;
+}
+
+/* 첫 이미지 위쪽 여백 제거 */
+.widget.board .board_txt_area > .margin-top-xxl > p:first-child img:first-child {
+  margin-top: 0 !important;
+}
+
+/* ================================================
+   19. 게시판 목록 썸네일 4:5
+================================================ */
+
+.widget.board .card-thumbnail-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  overflow: hidden !important;
+  background-repeat: no-repeat !important;
+  background-position: 50% 50% !important;
+  background-size: cover !important;
+}
+
+/* 이전 가상 이미지 방식 제거 */
+.widget.board .card-thumbnail-wrap::before {
+  content: none !important;
+}
+
+/* 확대용 이미지 레이어 */
+.widget.board .board-zoom-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: cover;
+  transform: scale(1);
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.widget.board .post_link_wrap:hover .board-zoom-image {
+  transform: scale(1.06);
+}
+
+/* 기존 이미지 클릭 영역 */
+.widget.board .card-thumbnail-wrap .card-head {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ================================================
+   20. 게시글 상세 PC 레이아웃
+================================================ */
+
+@media (min-width: 992px) {
+  /* 게시글 너비와 좌우 여백 */
+  .doz_sys [data-widget-type='board'] .board_view {
+    width: calc(100% - 600px) !important;
+    max-width: 45vw !important;
+    margin-inline: auto !important;
+    box-sizing: border-box;
+    margin-top: 0px;
+  }
+
+  /* 제목·카테고리 중앙 정렬 */
+  .doz_sys [data-widget-type='board'] .board_view .board-title,
+  .doz_sys [data-widget-type='board'] .board_view .board_name {
+    text-align: center !important;
+  }
+
+  .doz_sys [data-widget-type='board'] .board_view .view_tit {
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding-inline: 0 !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    box-sizing: border-box;
+  }
+
+  /* 본문 이미지 */
+  .doz_sys [data-widget-type='board'] .board_view .board_txt_area img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .post_view .board_summary {
+    border-bottom: 0px solid rgba(128, 128, 128, 0.2);
+  }
+
+  /* ================================================
+   21. JOURNAL, 카테고리, 제목
+================================================ */
+  .board_view .header .view_tit {
+    font-size: 23px;
+  }
+  .board_view .header {
+    margin-bottom: 0px;
+  }
+
+  /* 게시판 이름 JOURNAL */
+
+  .widget.board .board-title .board-name-top a {
+    color: #222 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .widget.board .board-title .board-name-top a:hover {
+    color: #777 !important;
+  }
+
+  /* 카테고리와 제목 */
+  .widget.board .board_summary .left {
+    float: none;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 8px;
+    transform: none;
+    left: auto;
+    position: static;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .widget.board .board-title .view_tit > a {
+    display: block !important;
+    margin: 0 !important;
+    line-height: 2 !important;
+  }
+
+  .widget.board .board-title .view_tit .category {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid currentColor !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+  }
+
+  .extend_section .grid_ignore + .board_summary {
+    padding: 0px 0 5px;
+  }
+  /* ================================================
+   22. 본문 이미지
+================================================ */
+
+  .widget.board .board_txt_area img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ================================================
+   23. 모바일·태블릿
+================================================ */
+@media (max-width: 991px) {
+  /* 섹션 기본 패딩과 상세 내부 패딩이 겹치지 않게 함 */
+  .doz_sys#doz_body main:has(.widget.board .board_view),
+  .doz_sys#doz_body .inside:has(.widget.board .board_view),
+  .doz_sys#doz_body .widget.board:has(.board_view) {
+    padding-inline: 0 !important;
+  }
+
+  /* 상세 화면의 그리드 거터 제거 — 게시판 목록에는 적용하지 않음 */
+  .doz_sys#doz_body .widget.board:has(.board_view) > .doz_row {
+    margin-inline: 0 !important;
+  }
+
+  .doz_sys#doz_body .widget.board > .doz_row > .col-dz:has(> .board_view) {
+    width: 100% !important;
+    padding-inline: 0 !important;
+  }
+
+  /* 게시글 전체 여백: 위 20px / 좌우 20px / 아래 1px */
+  .doz_sys#doz_body .widget.board .board_view {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px 20px 1px !important;
+    border-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 상세 바로 다음의 선만 투명하게 함 — 공통 하단 섹션·높이·패딩은 유지 */
+  .doz_sys#doz_body .section_wrap:has(.widget.board .board_view)
+    + .section_wrap:has([data-widget-type='hr']):not(:has(
+      [data-widget-type]:not([data-widget-type='hr'], [data-widget-type='padding'])
+    )) [data-widget-type='hr'] hr {
+    border-top-color: transparent !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view > :is(.board-title, .grid_ignore) {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 15px !important;
+    padding: 0 !important;
+  }
+
+  /* 제목 아래 구분선 제거 */
+  .doz_sys#doz_body .widget.board .board_view
+    :is(.board-title, .grid_ignore, .grid_ignore_wrap, .header, .view_tit, .board_summary) {
+    border-bottom: 0 !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .view_tit {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.5em !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 카테고리를 첫 줄, 제목을 다음 줄에 표시 */
+  .doz_sys#doz_body .widget.board .board_view .view_tit > a:has(.category) {
+    display: block !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .view_tit .category {
+    display: inline-block !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .grid_ignore_wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 기본형·전체 폭 게시판의 본문/댓글 내부 패딩 중복 방지 */
+  .doz_sys#doz_body .widget.board .board_view > .inside,
+  .doz_sys#doz_body .widget.board .board_view .board_txt_area,
+  .doz_sys#doz_body .widget.board .board_view #comment_area,
+  .doz_sys#doz_body .widget.board .board_view .comment_section {
+    width: 100% !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view .board_txt_area > .margin-top-xxl img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* 공유하기 버튼 여백 — 아래 보더와 댓글 영역의 여백은 유지 */
+  .doz_sys#doz_body .widget.board .board_view
+    .btn-gruop-wrap .mobile_right button:last-child {
+    padding: 0 0 20px !important;
+  }
+
+  /* 연관상품: 제목 13px / 상품명·가격 12px */
+  .doz_sys#doz_body .widget.board .board_view .shoppable-related-title {
+    font-size: 13px !important;
+  }
+
+  .doz_sys#doz_body .widget.board .board_view
+    :is(.shoppable-related-name, .shoppable-related-price-wrap,
+        .shoppable-related-price, .shoppable-related-price-org) {
+    font-size: 12px !important;
+  }
+}
+
+/* ================================================
+   태블릿 가로·작은 PC — 600px 차감으로 본문이 좁아지는 구간 보완
+================================================ */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .doz_sys [data-widget-type='board'] .board_view {
+    width: 100% !important;
+    max-width: 760px !important;
+    padding-inline: 20px !important;
+  }
+}
+
+/* ================================================
+   24. 아코디언 — 열림·닫힘 속도
+================================================ */
+.widget.board .acd_collapse.collapsing {
+  transition: height 0.2s ease !important;
+}
+
+@media (max-width: 991px) {
+  .doz_sys#doz_body .widget.board .acd_collapse .board_contents {
+    font-size: 14px !important;
+  }
+
+  /* 게시판 상세의 더보기 버튼만 적용 — 헤더·모바일 메뉴 드롭다운 제외 */
+  .doz_sys#doz_body .widget.board:has(.board_view) .dropdown button {
+    margin-right: 20px !important;
+  }
+}
+
+/* 프로필 이름 뒤 호칭 — PC·모바일 공통, 회원등급·이메일과 분리 */
+.btn.profile .member-info > .gngr-profile-name::after {
+  content: '님';
+}
+
+/* ================================================
+   25. 모바일 — 배경·지도 위젯 공통 여백
+   섹션·위젯 ID 없이 적용 — 글로벌 복제 시 번호 변경 불필요
+================================================ */
+@media (max-width: 991px) {
+  body.shop_payment_complete .section_wrap,
+  .shop_payment .tip-off,
+  .map-list {
+    background-color: #ffffff00 !important;
+  }
+
+  .toolbar_top.map-inner,
+  .toolbar_bottom.map-inner {
+    padding: 7px 0 !important;
+  }
+
+  .doz_sys#doz_body [data-widget-type='map_list'] {
+    width: auto !important;
+    min-width: 0;
+    margin-inline: 20px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* ================================================
+   26. 검색 페이지 — 추가 검색 위젯·기존 검색창 정리
+   body.search 안에서만 적용 / 섹션·위젯 번호 지정 없음
+   기본 검색어·카테고리 이동 스크립트는 검색 페이지에서 별도 관리
+================================================ */
+
+/* 26-1. 가로 100%·바깥 테두리 제거 */
+body#doz_body.search [data-widget-type='search_btn'] .widget.search_btn,
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07,
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 :is(.holder, form, input[name='keyword']) {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07,
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 :is(.holder, form) {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .holder {
+  position: relative;
+}
+
+/* 26-2. 기본·호버·클릭 상태 모두 하단 보더만 표시 */
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 input[name='keyword'],
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 input[name='keyword']:is(:hover, :focus, :focus-visible, :active) {
+  display: block !important;
+  height: 64px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #222 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  color: #222 !important;
+  font-size: 18px !important;
+}
+
+/* 26-3. 인기 검색어 크기·입력 중 창 안의 롤링 문구만 숨김 */
+/* 40px 롤링 창의 높이·내부 애니메이션은 유지하고 전체 창만 세로 중앙 정렬 */
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .rolling-wrap {
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .rolling-item {
+  font-size: 18px !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 .rolling-item :is(.popular-num, .popular-name) {
+  font-size: inherit !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn']
+  .search_btn_type07 .holder:focus-within > .rolling-wrap {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 26-4. 검색 아이콘 크기·색상·세로 중앙 정렬 — 좌우 위치는 위젯 설정 유지 */
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .icon-type07 {
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .icon-type07 svg {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+body#doz_body.search [data-widget-type='search_btn'] .search_btn_type07 .icon-type07 svg path {
+  stroke: #222 !important;
+}
+
+/* 26-5. 기존 검색창만 숨김 — 결과·필터·탭·검색 기능은 유지 */
+body#doz_body.search #s_form .sw2-search {
+  display: none !important;
+}
+
+/* 26-6. 추가 검색창과 쇼핑·게시판 탭 사이 간격 — 이 값만 변경 */
+body#doz_body.search .search_widget_v2 .sw2-form {
+  margin-top: 0 !important;
+  padding-top: 70px !important;
+}
+</style>
+
+<script>
+/* ================================================
+   1. 게시판 썸네일·상세 진입 동작
+================================================ */
+(() => {
+  if (window.__gngrBoardCustom) {
+    return;
+  }
+
+  window.__gngrBoardCustom = true;
+
+  const isBoardView = new URLSearchParams(window.location.search).get('bmode') === 'view';
+
+  /* ================================================
+   2. 목록 썸네일 확대
+================================================ */
+
+  function setupBoardImages() {
+    const thumbnails = document.querySelectorAll('.widget.board .card-thumbnail-wrap');
+
+    thumbnails.forEach((thumbnail) => {
+      if (thumbnail.querySelector(':scope > .board-zoom-image')) {
+        return;
+      }
+
+      const savedImage =
+        thumbnail.style.getPropertyValue('--board-image') ||
+        getComputedStyle(thumbnail).getPropertyValue('--board-image');
+
+      const currentImage =
+        thumbnail.style.backgroundImage || getComputedStyle(thumbnail).backgroundImage;
+
+      const backgroundImage = savedImage.trim() || currentImage;
+
+      if (!backgroundImage || backgroundImage === 'none') {
+        return;
+      }
+
+      thumbnail.style.setProperty('background-image', backgroundImage, 'important');
+
+      const imageLayer = document.createElement('div');
+
+      imageLayer.className = 'board-zoom-image';
+
+      imageLayer.style.backgroundImage = backgroundImage;
+
+      thumbnail.prepend(imageLayer);
+    });
+  }
+
+  /* ================================================
+   3. 게시글 진입 시 자동 스크롤 방지
+================================================ */
+
+  function resetBoardScroll() {
+    if (!isBoardView) {
+      return;
+    }
+
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'auto',
+    });
+  }
+
+  if (isBoardView && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  /* ================================================
+   4. 시작
+================================================ */
+
+  function setup() {
+    setupBoardImages();
+  }
+
+  function start() {
+    setup();
+
+    /* 아코디언 본문·헤더·푸터 변경에는 썸네일을 다시 탐색하지 않음 */
+    const imageBoards = [...document.querySelectorAll('.widget.board')].filter(
+      (board) => !board.querySelector('.acd_collapse'),
+    );
+    let frame = 0;
+    const imageObserver = new MutationObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setup();
+      });
+    });
+    imageBoards.forEach((board) => imageObserver.observe(board, {
+      childList: true,
+      subtree: true,
+    }));
+
+    if (isBoardView) {
+      resetBoardScroll();
+
+      requestAnimationFrame(() => {
+        resetBoardScroll();
+
+        requestAnimationFrame(resetBoardScroll);
+      });
+
+      window.addEventListener('load', resetBoardScroll, { once: true });
+
+      window.addEventListener('pageshow', resetBoardScroll);
+
+      setTimeout(resetBoardScroll, 100);
+      setTimeout(resetBoardScroll, 300);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+
+/* ================================================
+   5. 게시판 아코디언 — 하나만 열기
+================================================ */
+(() => {
+  function initialize() {
+    if (window.__gngrSingleAccordion || !window.jQuery || !window.jQuery.fn.collapse)
+      return Boolean(window.__gngrSingleAccordion);
+    window.__gngrSingleAccordion = true;
+    const $ = window.jQuery;
+    const accordionSelector = '.widget.board .acd_collapse';
+    function closeOthers(current) {
+      $(accordionSelector + '.in')
+        .not(current)
+        .collapse('hide');
+    }
+    $(document).on('show.bs.collapse', accordionSelector, function () {
+      closeOthers(this);
+    });
+    $(document).on('shown.bs.collapse', accordionSelector, function () {
+      closeOthers(this);
+    });
+    return true;
+  }
+  if (initialize()) return;
+  let count = 0;
+  const timer = setInterval(() => {
+    count += 1;
+    if (initialize() || count >= 40) clearInterval(timer);
+  }, 250);
+})();
+
+/* ================================================
+   6. 가이드 표 — 모바일 스크롤 위치 항상 표시
+================================================ */
+(() => {
+  if (window.__gngrRepairTableScroll) return;
+  window.__gngrRepairTableScroll = true;
+
+  function start() {
+    document.querySelectorAll('.gngr-repair-table-wrap').forEach((wrap) => {
+      const table = wrap.querySelector('.gngr-repair-table');
+      if (!table) return;
+
+      const track = document.createElement('div');
+      track.className = 'gngr-table-scrollbar';
+      track.setAttribute('aria-hidden', 'true');
+      track.hidden = true;
+      const thumb = document.createElement('span');
+      thumb.className = 'gngr-table-scrollbar__thumb';
+      track.appendChild(thumb);
+      wrap.after(track);
+      wrap.classList.add('gngr-table-scroll-ready');
+
+      let frame = 0;
+      function update() {
+        frame = 0;
+        const width = wrap.clientWidth;
+        const maxScroll = wrap.scrollWidth - width;
+        track.hidden = width <= 0 || maxScroll <= 1;
+        if (track.hidden) return;
+        const thumbWidth = Math.min(width, Math.max(24, width * width / wrap.scrollWidth));
+        const progress = Math.min(1, Math.max(0, wrap.scrollLeft / maxScroll));
+        track.style.setProperty('--gngr-scrollbar-width', `${thumbWidth}px`);
+        track.style.setProperty('--gngr-scrollbar-left', `${progress * (width - thumbWidth)}px`);
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      wrap.addEventListener('scroll', schedule, { passive: true });
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(wrap);
+        observer.observe(table);
+      } else {
+        window.addEventListener('resize', schedule, { passive: true });
+      }
+      document.fonts?.ready.then(schedule);
+      update();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+
+/* ================================================
+   7. 프로필 — 이름 뒤 호칭 표시 (PC·모바일 공통)
+   마이페이지의 기존 호칭과 회원등급·이메일은 변경하지 않음
+================================================ */
+(() => {
+  function start() {
+    document.querySelectorAll('.btn.profile .member-info').forEach((info) => {
+      if (info.querySelector(':scope > .gngr-profile-name')) return;
+      const nameNode = [...info.childNodes].find(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+      );
+      if (!nameNode) return;
+      const name = nameNode.textContent.trim();
+      if (name.endsWith('님')) return;
+      const span = document.createElement('span');
+      span.className = 'gngr-profile-name';
+      span.textContent = name;
+      nameNode.replaceWith(span, document.createTextNode(' '));
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+
+<style>
+/* ================================================
+   1. 로그인·회원가입 기본 설정 2026-12-04
+================================================ */
+/* ================================================
+   2. 공통 설정
+================================================ */
+
+body.login,
+body.site_join_type_choice,
+body.site_join_pattern_choice {
+  --gngr-account-width: 420px;
+  --gngr-account-gap: 10px;
+  --gngr-account-mobile-padding: 20px;
+}
+
+/* ================================================
+   3. 로그인 페이지 초기 화면
+================================================ */
+
+body.login.gngr-account-loading:not(.gngr-login-custom):not(.gngr-login-fallback)
+  .widget.login {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+body.login.gngr-login-custom .widget.login,
+body.login.gngr-login-fallback .widget.login {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ================================================
+   4. 로그인 페이지
+================================================ */
+
+body.login.gngr-login-custom .widget.login {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+  margin: 0 auto !important;
+  color: #111 !important;
+}
+
+/* 제목 */
+body.login.gngr-login-custom .gngr-login-title {
+  margin: 0 0 22px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.02em !important;
+  text-align: left !important;
+}
+
+/* 숨김 요소 */
+body.login.gngr-login-custom .widget.login .divider,
+body.login.gngr-login-custom .widget.login .cheak_article {
+  display: none !important;
+}
+
+/* 로그인 폼 */
+body.login.gngr-login-custom .widget.login form {
+  margin: 0 !important;
+}
+
+body.login.gngr-login-custom .widget.login .input_block {
+  margin: 0 0 var(--gngr-account-gap) !important;
+}
+
+body.login.gngr-login-custom .widget.login .input_form {
+  height: 46px !important;
+  margin: 0 !important;
+  border: 1px solid #d8d8d8 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+
+/* 이메일과 비밀번호 사이 이중선 제거 */
+body.login.gngr-login-custom .widget.login .input_form + .input_form {
+  border-top: 0 !important;
+}
+
+body.login.gngr-login-custom .widget.login .input_form input {
+  width: 100% !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #111 !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+body.login.gngr-login-custom .widget.login .input_form input::placeholder {
+  color: #aaa !important;
+}
+
+body.login.gngr-login-custom .widget.login form > p {
+  margin: 0 !important;
+}
+
+/* 로그인·회원가입 버튼 공통 */
+body.login.gngr-login-custom .widget.login form .btn-primary,
+body.login.gngr-login-custom .widget.login .gngr-signup-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: none !important;
+
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+/* 로그인 버튼 */
+body.login.gngr-login-custom .widget.login form .btn-primary {
+  border: 1px solid #111 !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+
+/* 회원가입 버튼 */
+body.login.gngr-login-custom .widget.login .gngr-signup-button {
+  border: 1px solid #222 !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+
+body.login.gngr-login-custom .widget.login .gngr-signup-wrap {
+  margin: 0 0 var(--gngr-account-gap) !important;
+}
+
+/* 찾기·비회원 주문조회 */
+body.login.gngr-login-custom .widget.login .gngr-login-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+
+  margin: 12px 0 55px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+body.login.gngr-login-custom .widget.login .gngr-login-links a {
+  display: inline-block !important;
+  float: none !important;
+
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 13px !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+
+  color: #222 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+body.login.gngr-login-custom .widget.login .gngr-login-links a:first-child {
+  padding-left: 0 !important;
+}
+
+body.login.gngr-login-custom .widget.login .gngr-login-links a + a {
+  border-left: 1px solid #ccc !important;
+}
+
+/* SNS 디자인은 아임웹 기본값 유지 */
+body.login.gngr-login-custom .widget.login .sns_login_form {
+  margin: 0 !important;
+}
+
+/* 별도 텍스트 위젯 혜택 문구 */
+body.login .login-txt {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+
+  font-size: 12px;
+  margin-right: auto !important;
+  margin-left: auto !important;
+
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+
+  box-sizing: border-box !important;
+}
+
+/* ================================================
+   5. 가입 방식 선택 페이지
+================================================ */
+
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] .widget.login {
+  width: 100% !important;
+  max-width: var(--gngr-account-width) !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* 전체 버튼 세로 배열 */
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] ._sns_login_wrap,
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] .sns_login_form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--gngr-account-gap) !important;
+  margin: 0 !important;
+}
+
+/* 버튼 문단 기본 여백 제거 */
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] .sns_login_form > p,
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] ._sns_login_wrap > p {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* '또는' 삭제 */
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] .divider {
+  display: none !important;
+}
+
+/* ID/PW 회원가입 */
+body.site_join_type_choice [data-widget-type='site_join_type_choice'] a.holder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  margin: 0 !important;
+
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #111 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+/* ================================================
+   6. 신규회원 / 사업자 회원 선택 페이지
+================================================ */
+
+/* 전체 영역 */
+body.site_join_pattern_choice [data-widget-type='site_join_pattern_choice'] .widget.login {
+  width: 100% !important;
+  max-width: var(--gngr-account-width, 420px) !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* 실제 버튼 그룹 */
+body.site_join_pattern_choice
+  [data-widget-type='site_join_pattern_choice']
+  .btn-group-vertical {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--gngr-account-gap, 10px) !important;
+
+  width: 100% !important;
+}
+
+/* 신규회원 / 사업자 회원 버튼 */
+body.site_join_pattern_choice
+  [data-widget-type='site_join_pattern_choice']
+  .btn-group-vertical
+  > a.holder {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 20px !important;
+
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #111 !important;
+
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+
+  box-sizing: border-box !important;
+}
+
+/* ================================================
+   7. 모바일
+================================================ */
+
+@media (max-width: 767px) {
+  body.login.gngr-login-custom .widget.login,
+  body.site_join_type_choice [data-widget-type='site_join_type_choice'] .widget.login {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding) !important;
+    padding-left: var(--gngr-account-mobile-padding) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.login.gngr-login-custom .gngr-login-title {
+    margin-bottom: 18px !important;
+  }
+
+  body.login.gngr-login-custom .gngr-login-links a {
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+    font-size: 11px !important;
+  }
+
+  body.login.gngr-login-custom .gngr-login-links a:first-child {
+    padding-left: 0 !important;
+  }
+
+  body.login .login-txt {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding) !important;
+    padding-left: var(--gngr-account-mobile-padding) !important;
+  }
+
+  /* 신규 사업자 모바일 */
+
+  body.site_join_pattern_choice [data-widget-type='site_join_pattern_choice'] .widget.login {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding, 20px) !important;
+    padding-left: var(--gngr-account-mobile-padding, 20px) !important;
+  }
+}
+</style>
+
+<script>
+/* ================================================
+   1. 로그인·회원가입 페이지 동작
+================================================ */
+(() => {
+  if (window.__gngrAccountPages) return;
+  window.__gngrAccountPages = true;
+
+  /*
+   * SNS 버튼의 실제 세로 규격을
+   * 다른 버튼에 복사
+   */
+  function syncButtonSize(source, targets) {
+    if (!source || !targets.length) return;
+
+    const properties = [
+      'height',
+      'min-height',
+      'padding-top',
+      'padding-bottom',
+      'line-height',
+    ];
+
+    function apply() {
+      if (!source.isConnected) return;
+
+      const sourceStyle = getComputedStyle(source);
+
+      targets.forEach((target) => {
+        if (!target) return;
+
+        properties.forEach((property) => {
+          const value = sourceStyle.getPropertyValue(property);
+
+          if (value) {
+            target.style.setProperty(property, value, 'important');
+          }
+        });
+      });
+    }
+
+    apply();
+    requestAnimationFrame(apply);
+
+    window.addEventListener('resize', apply, { passive: true });
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(apply).observe(source);
+    }
+  }
+
+  /*
+   * 늦게 생성되는 아임웹 위젯 대응
+   */
+  function retry(task, onFail) {
+    if (task()) return;
+
+    let count = 0;
+
+    const timer = setInterval(() => {
+      count += 1;
+
+      if (task()) {
+        clearInterval(timer);
+        return;
+      }
+
+      if (count >= 40) {
+        clearInterval(timer);
+        onFail?.();
+      }
+    }, 250);
+  }
+
+  /* ================================================
+   2. 로그인 페이지
+================================================ */
+
+  function setupLoginPage() {
+    const widget = document.querySelector('.widget.login');
+
+    if (!widget) return false;
+
+    if (widget.dataset.gngrCustom === '1') {
+      document.body.classList.remove('gngr-login-fallback');
+
+      document.body.classList.add('gngr-login-custom');
+
+      return true;
+    }
+
+    const form = widget.querySelector('form');
+
+    const loginButton = form?.querySelector('.btn-primary');
+
+    const sns = widget.querySelector('.sns_login_form');
+
+    const snsButton = sns?.querySelector('.btn, a, button');
+
+    const oldLinks = widget.querySelector('.over_h');
+
+    const signup = oldLinks?.querySelector('a.float_l');
+
+    const finder = oldLinks?.querySelector('a.float_r');
+
+    const guest = widget.querySelector('a.non_btn');
+
+    if (
+      !form ||
+      !loginButton ||
+      !sns ||
+      !snsButton ||
+      !oldLinks ||
+      !signup ||
+      !finder ||
+      !guest
+    ) {
+      return false;
+    }
+
+    /* 제목 */
+    const title = document.createElement('h1');
+
+    title.className = 'gngr-login-title';
+
+    title.textContent = '로그인';
+    widget.prepend(title);
+
+    /* 찾기·비회원 주문조회 */
+    const links = document.createElement('div');
+
+    links.className = 'gngr-login-links';
+
+    finder.className = 'gngr-find-link';
+
+    finder.textContent = '아이디 · 비밀번호 찾기';
+
+    guest.className = 'gngr-guest-link';
+
+    guest.textContent = '비회원 주문조회';
+
+    links.append(finder, guest);
+    form.after(links);
+
+    /* SNS는 내부를 건드리지 않고 이동 */
+    links.after(sns);
+
+    /* 회원가입 */
+    const signupWrap = document.createElement('div');
+
+    signupWrap.className = 'gngr-signup-wrap';
+
+    signup.className = 'gngr-signup-button';
+
+    signup.textContent = '회원가입';
+
+    signupWrap.appendChild(signup);
+    sns.after(signupWrap);
+
+    oldLinks.remove();
+
+    /* 비회원 링크가 있던 빈 문단 제거 */
+    const emptyParagraph = widget.querySelector('p.txt_c.mb20');
+
+    if (emptyParagraph && !emptyParagraph.textContent.trim()) {
+      emptyParagraph.remove();
+    }
+
+    syncButtonSize(snsButton, [loginButton, signup]);
+
+    widget.dataset.gngrCustom = '1';
+
+    document.body.classList.remove('gngr-login-fallback');
+
+    document.body.classList.add('gngr-login-custom');
+
+    return true;
+  }
+
+  /* ================================================
+   3. 가입 방식 선택 페이지
+================================================ */
+
+  function setupJoinChoicePage() {
+    const root = document.querySelector('[data-widget-type="site_join_type_choice"]');
+
+    if (!root) return false;
+
+    if (root.dataset.gngrCustom === '1') {
+      return true;
+    }
+
+    const snsButton = root.querySelector('.sns_login_form .btn');
+
+    const localButton = root.querySelector('a.holder');
+
+    if (!snsButton || !localButton) {
+      return false;
+    }
+
+    syncButtonSize(snsButton, [localButton]);
+
+    root.dataset.gngrCustom = '1';
+    return true;
+  }
+
+  function start() {
+    /* 로그인 */
+    if (document.body.classList.contains('login'))
+      document.body.classList.add('gngr-account-loading');
+    if (/^\/login\/?$/.test(location.pathname)) {
+      const fallbackTimer = setTimeout(() => {
+        if (!document.body.classList.contains('gngr-login-custom')) {
+          document.body.classList.add('gngr-login-fallback');
+        }
+      }, 5000);
+
+      retry(
+        () => {
+          const result = setupLoginPage();
+
+          if (result) {
+            clearTimeout(fallbackTimer);
+          }
+
+          return result;
+        },
+        () => {
+          document.body.classList.add('gngr-login-fallback');
+        },
+      );
+    }
+
+    /* 가입 방식 선택 */
+    if (document.body.classList.contains('site_join_type_choice')) {
+      retry(setupJoinChoicePage);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>

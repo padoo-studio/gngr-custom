@@ -13,6 +13,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
     'common': ['common'],
+    'common-full': ['common', 'account'],
     'menu': ['menu'],
     'mobile-menu': ['mobile-menu'],
     'account': ['account'],
@@ -96,6 +97,7 @@ def build(site, out):
 def make_index(out, config, manifest, site):
     base = 'https://padoo-studio.github.io/gngr-custom/' + ('' if site == 'kr' else site + '/')
     labels = {'common': '공통 코드 · 게시판',
+              'common-full': '공통 통합본 · 로그인·회원가입 포함',
               'menu': '메뉴', 'mobile-menu': '모바일 메뉴', 'account': '로그인·회원가입',
               'about': '어바웃 페이지',
               'product': '상품 상세 페이지',
@@ -118,6 +120,10 @@ def make_index(out, config, manifest, site):
             location = ('사이트 공통 Header Code에 아래 두 줄을 넣습니다. 기존 모바일 메뉴 패딩·언어 팝업 CSS와 '
                         '현재 페이지 경로 펼침 스크립트만 이 연결로 교체합니다. 공통·PC 메뉴·로그인 코드는 유지하세요. '
                         '한국어·영어·일본어 사이트에 같은 주소를 사용할 수 있습니다.')
+        if key == 'common-full':
+            location = ('2026-12-08 첨부 공통 코드의 CSS·스크립트와 로그인·회원가입을 함께 연결합니다. '
+                        '기존 공통+로그인 인라인 코드 전체 또는 common.css/js·account.css/js 연결을 아래 두 줄로 교체하세요. '
+                        '메뉴·모바일 메뉴·어바웃·상품 상세·별도 게시판 코드는 유지합니다.')
         sections.append(f'<section id="{key}"><h2>{html.escape(label)}</h2>'
                         f'<p>{location}</p>'
                         f'<pre><code>{html.escape(snippet)}</code></pre>'

@@ -37,7 +37,7 @@
         const files = manifest[module];
         if (!files) throw new Error(`알 수 없는 모듈: ${module}`);
         // 공통 스타일 뒤에 모듈별 스타일이 오도록 우선순위 고정.
-        const order = ['common', 'menu', 'mobile-menu', 'account', 'curation', 'about', 'product', 'product-accordion'];
+        const order = ['common', 'common-full', 'menu', 'mobile-menu', 'account', 'curation', 'about', 'product', 'product-accordion'];
         const slot = document.createElement('meta');
         slot.dataset.gngrSlot = module;
         const after = [...document.head.querySelectorAll('meta[data-gngr-slot]')].find(
