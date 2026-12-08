@@ -1,10 +1,10 @@
 /* ================================================
-   한국어 | 섹션·위젯 ID · 선택 클래스 목록
+   한국어·일본어 | 섹션·위젯 ID · 선택 클래스 목록
 ================================================
    footerPrimary: 공통 푸터 — 버튼 정렬·세로 구분선·모바일 버튼 간격 3px
    #{{footerPrimary}}
    [글로벌 복제] config/kr.json → targets.footerPrimary.id를
-   복제 사이트의 공통 푸터 섹션 번호로 변경
+   복제 사이트의 공통 푸터 섹션 번호로 변경 (JP는 footerPrimaryJp)
    메인페이지 : 
    제목 옆 호버 화살표 : 제목에 .gngr-gallery-arrow 클래스
    좌 50% 비주얼 1
@@ -12,6 +12,14 @@
    우 50% 비주얼 2
    #{{visualRight}}
 ================================================ */
+
+/* jp */
+/*
+   좌측 50% 비주얼: #{{visualLeftJp}}
+   우측 50% 비주얼: #{{visualRightJp}}
+   공통 하단: #{{footerPrimaryJp}}
+   글로벌 복제 시 위 3개 ID를 config/kr.json의 JP 관리 키에서 변경
+*/
 
 /* ================================================
    1. 링크·문단·간격 기본 스타일
@@ -90,7 +98,7 @@ u {
    2. 반복 하단
 ================================================ */
 
-div#{{footerPrimary}} .button_wrap {
+div:is(#{{footerPrimary}}, #{{footerPrimaryJp}}) .button_wrap {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
@@ -109,7 +117,7 @@ div#{{footerPrimary}} .button_wrap {
 
 @media (max-width: 991px) {
   /* 공통 푸터 버튼 간격 — 섹션 ID는 footerPrimary 설정에서 관리 */
-  div#{{footerPrimary}} .button_wrap {
+  div:is(#{{footerPrimary}}, #{{footerPrimaryJp}}) .button_wrap {
     gap: 3px;
   }
 
@@ -659,7 +667,10 @@ span.underr {
 @media (min-width: 992px) {
   /* 좌우 50% */
   #{{visualLeft}},
-  #{{visualRight}} {
+  #{{visualRight}},
+  /* jp */
+  #{{visualLeftJp}},
+  #{{visualRightJp}} {
     display: block !important;
     float: left !important;
     clear: none !important;
@@ -673,8 +684,10 @@ span.underr {
   }
 
   /* 비주얼 높이 */
-  :is(#visual_{{visualLeft}}, #visual_{{visualRight}}),
-  :is(#visual_{{visualLeft}}, #visual_{{visualRight}})
+  :is(#visual_{{visualLeft}}, #visual_{{visualRight}},
+      #visual_{{visualLeftJp}}, #visual_{{visualRightJp}}),
+  :is(#visual_{{visualLeft}}, #visual_{{visualRight}},
+      #visual_{{visualLeftJp}}, #visual_{{visualRightJp}})
     :is(.owl-stage-outer, .owl-stage, .owl-item, .item, .op, .header-content) {
     height: 92.5vh !important;
     min-height: 0 !important;
@@ -854,14 +867,14 @@ body.doz_sys {
 }
 /* 하단 세로줄 */
 @media (min-width: 992px) {
-  #{{footerPrimary}} .doz_row {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) .doz_row {
     display: flex;
     align-items: stretch;
   }
-  #{{footerPrimary}} .doz_row > .col-dz {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) .doz_row > .col-dz {
     position: relative;
   }
-  #{{footerPrimary}} .doz_row > .col-dz ~ .col-dz::before {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) .doz_row > .col-dz ~ .col-dz::before {
     content: '';
     position: absolute;
     top: -20px;
@@ -1270,33 +1283,33 @@ table.gngr-repair-table.tableHorizontal td {
   }
 
   /* 반복 푸터: 고객센터 / 안내·서비스 2열 / 소셜 */
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
 
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::before,
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::after {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::before,
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4))::after {
     display: none !important;
   }
 
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) > .col-dz {
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4)) > .col-dz {
     float: none !important;
     width: 100% !important;
     min-width: 0;
     max-width: none !important;
   }
 
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
     > .col-dz:is(:first-child, :nth-child(4)) {
     grid-column: 1 / -1;
   }
 
   /* 서비스 제목·목록: 가운데 열 시작점에 맞춰 왼쪽 거터 제거 */
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
     > .col-dz:nth-child(3),
-  #{{footerPrimary}} > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
+  :is(#{{footerPrimary}}, #{{footerPrimaryJp}}) > main > .inside > .doz_row:has(> .col-dz:nth-child(4))
     > .col-dz:nth-child(3) :is(.doz_row, .col-dz, .widget) {
     margin-left: 0 !important;
     padding-left: 0 !important;

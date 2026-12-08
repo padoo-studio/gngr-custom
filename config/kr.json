@@ -45,6 +45,21 @@
       "id": "s20261104999c1180de01b",
       "name": "메인 — 우측 50% 비주얼",
       "module": "common"
+    },
+    "footerPrimaryJp": {
+      "id": "s20261208caa8d8d8d07f2",
+      "name": "JP 공통 푸터 — 버튼·세로 구분선·모바일 버튼 간격",
+      "module": "common"
+    },
+    "visualLeftJp": {
+      "id": "s20261208e7c4e51e0edd8",
+      "name": "JP 메인 — 좌측 50% 비주얼",
+      "module": "common"
+    },
+    "visualRightJp": {
+      "id": "s20261208d022868bf5e2f",
+      "name": "JP 메인 — 우측 50% 비주얼",
+      "module": "common"
     }
   },
   "text": {
