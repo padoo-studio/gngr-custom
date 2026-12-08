@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
     'common': ['common'],
     'menu': ['menu'],
+    'mobile-menu': ['mobile-menu'],
     'account': ['account'],
     'curation': ['pages/curation'],
     'about': ['pages/about'],
@@ -95,7 +96,7 @@ def build(site, out):
 def make_index(out, config, manifest, site):
     base = 'https://padoo-studio.github.io/gngr-custom/' + ('' if site == 'kr' else site + '/')
     labels = {'common': '공통 코드 · 게시판',
-              'menu': '메뉴', 'account': '로그인·회원가입',
+              'menu': '메뉴', 'mobile-menu': '모바일 메뉴', 'account': '로그인·회원가입',
               'about': '어바웃 페이지',
               'product': '상품 상세 페이지',
               'product-accordion': '상품 설명 아코디언 (단독 연결)'}
@@ -113,6 +114,10 @@ def make_index(out, config, manifest, site):
         location = ('사이트 공통 Header Code에 아래 두 줄을 넣습니다. 기존 공통 인라인 CSS·JS를 '
                     '이 연결로 교체합니다. 로그인·회원가입 연결은 기존 상태를 유지합니다.'
                     if key == 'common' else '해당 코드 위젯의 기존 CSS·JS를 제거한 후 아래 코드로 교체하세요.')
+        if key == 'mobile-menu':
+            location = ('사이트 공통 Header Code에 아래 두 줄을 넣습니다. 기존 모바일 메뉴 패딩·언어 팝업 CSS와 '
+                        '현재 페이지 경로 펼침 스크립트만 이 연결로 교체합니다. 공통·PC 메뉴·로그인 코드는 유지하세요. '
+                        '한국어·영어·일본어 사이트에 같은 주소를 사용할 수 있습니다.')
         sections.append(f'<section id="{key}"><h2>{html.escape(label)}</h2>'
                         f'<p>{location}</p>'
                         f'<pre><code>{html.escape(snippet)}</code></pre>'
