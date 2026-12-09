@@ -479,32 +479,11 @@ span.underr {
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
-  :is(.shop-item-thumb, .item-thumbs) img {
-  filter: grayscale(.35) !important;
-}
-
-/* 원래 제품 색상은 남기고 검은색 제품도 구분되도록 옅은 회색 레이어 표시 */
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.prod_icon.sold_out)
-  :is(.shop-item-thumb, .item-thumbs)::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: block;
-  background: rgba(247, 247, 247, .45);
-  pointer-events: none;
-}
-
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs) .item-overlay {
   display: none !important;
 }
 
-/* 문구 박스는 좌측·하단 16px로 동일하게 배치 — 클릭은 그대로 통과 */
+/* 품절 문구는 항상 표시 / 좌측·하단 16px / 클릭은 그대로 통과 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
@@ -526,25 +505,8 @@ span.underr {
   font-weight: 400;
   line-height: 1.2;
   text-align: left;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .doz_sys
-    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .shop-item:has(.prod_icon.sold_out)
-    :is(.shop-item-thumb, .item-thumbs):hover::after {
-    opacity: 1;
-  }
-}
-
-.doz_sys
-  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.prod_icon.sold_out)
-  :is(.shop-item-thumb:focus-visible, .item-thumbs:has(> a:focus-visible))::after {
   opacity: 1;
+  pointer-events: none;
 }
 
 /* 썸네일 4:5 */
