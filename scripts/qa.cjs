@@ -865,6 +865,13 @@ async function main() {
     await pause(60);
     assert.equal(d.querySelector('#showcase a[href="/shop/?idx=3"] > .ns-icon .prod_icon').textContent, 'New');
     assert.equal(d.querySelectorAll('#stock-card .item-detail .prod_icon.sold_out').length, 1);
+    thumb.insertAdjacentHTML('beforeend', '<div class="item-overlay"><div class="item-pay"><div class="ns-icon" id="native-thumbnail-badges"><span class="prod_icon sold_out">Sold out</span></div></div></div>');
+    const nativeBadges = d.querySelector('#native-thumbnail-badges');
+    cardLink.querySelectorAll(':scope > .ns-icon').forEach(node => node.remove());
+    await pause(80);
+    assert.equal(nativeBadges.parentElement, cardLink);
+    assert.equal(d.querySelectorAll('#stock-card .item-detail .prod_icon.sold_out').length, 1);
+    assert.equal(thumb.getAttribute('href'), '/shop/?idx=1');
     dom.window.close();
     passed('widget badges preserve links, events and hidden stock state across rerenders; native sold_out class supports translations and restocks');
   }

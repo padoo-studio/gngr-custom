@@ -251,6 +251,12 @@
     link.querySelectorAll('.item-pay .ns-icon').forEach((badges) => {
       if (badges.querySelector('.prod_icon')) link.append(badges);
     });
+    // 아임웹이 상세 쪽 배지를 다시 그리며 제거한 경우 썸네일의 원본 배지를 사용.
+    if (link.querySelector('.ns-icon .prod_icon')) return;
+    const thumbnailBadges = link.closest('.shop-item')?.querySelector(
+      '.shop-item-thumb .item-overlay .ns-icon, .item-thumbs .item-overlay .ns-icon'
+    );
+    if (thumbnailBadges?.querySelector('.prod_icon')) link.append(thumbnailBadges);
   }
 
   function start() {
@@ -269,7 +275,10 @@
         node.querySelectorAll(linkSelector).forEach((item) => pending.add(item));
       }
       new MutationObserver((records) => {
-        records.forEach((record) => record.addedNodes.forEach(collect));
+        records.forEach((record) => {
+          record.addedNodes.forEach(collect);
+          if (record.removedNodes.length) collect(record.target);
+        });
         if (frame || !pending.size) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
