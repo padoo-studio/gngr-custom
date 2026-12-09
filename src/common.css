@@ -504,7 +504,7 @@ span.underr {
   display: none !important;
 }
 
-/* 원래 링크 위에 시각적 문구만 추가 — 클릭은 그대로 통과 */
+/* 썸네일 좌측 하단에 시각적 문구만 추가 — 클릭은 그대로 통과 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
@@ -514,14 +514,14 @@ span.underr {
   inset: 0;
   z-index: 5;
   display: grid;
-  place-items: center;
-  padding: 16px;
+  place-items: end start;
+  padding: 20px;
   color: #222;
   font-family: inherit;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
-  text-align: center;
+  text-align: left;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s ease;
