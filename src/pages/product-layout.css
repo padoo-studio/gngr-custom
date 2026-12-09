@@ -344,8 +344,10 @@
     transition-duration: 0s !important;
   }
 }
-/* 상품 Q&A 아래 구분선만 제거. 푸터 구분선은 유지. */
-body.shop_view #hr_w2017102059e9cd3f31223 hr {
+/* 상품 상세와 같은 inside에서 상세 뒤에 놓인 가로선만 제거.
+   언어별 위젯 번호를 사용하지 않으며 별도 푸터·여백 위젯은 유지. */
+body.shop_view .inside > .doz_row:has([data-widget-type='shop_view'])
+  ~ .doz_row [data-widget-type='hr'] hr {
   border: 0 !important;
 }
 
