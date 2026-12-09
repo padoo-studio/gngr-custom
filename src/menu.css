@@ -48,15 +48,6 @@
     animation: gngr-menu-appear 0.2s ease both;
   }
 
-  /* 언어 팝업은 메가메뉴보다 위에 표시 — 헤더의 부모 레이어도 함께 올림 */
-  #doz_header_wrap:has(#doz_header.gngr-mega-open) {
-    z-index: 10001 !important;
-  }
-
-  #doz_header.gngr-mega-open .global-dropdown > .dropdown-menu {
-    z-index: 10002 !important;
-  }
-
   .gngr-mega-panel,
   .gngr-mega-panel * {
     box-sizing: border-box;
