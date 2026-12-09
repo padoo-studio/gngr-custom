@@ -824,12 +824,13 @@ async function main() {
           <div class="ns-icon" id="stock-badges"><span class="prod_icon sold_out">品切れ</span>
             <span class="prod_icon timesale" style="display:none">Time sale</span></div>
         </div></a></div></div></div>
-      <div data-widget-type="shop_showcase" id="showcase"><div class="shop-item"><div class="item-detail">
+      <div data-widget-type="shop_showcase" id="showcase"><div class="shop-item"><div class="item-thumbs"><a href="/shop/?idx=2"><img src="third.jpg"></a></div><div class="item-detail">
         <a href="/shop/?idx=2"><div class="item-pay"><h2>Other</h2><div class="ns-icon"><span class="prod_icon new">New</span></div></div></a>
       </div></div></div>
       <div id="prod_goods_form"><div class="item-pay"><div class="ns-icon" id="detail-badges"><span class="prod_icon">Detail</span></div></div></div>`);
     const badgeGroup = d.querySelector('#stock-badges');
     const cardLink = d.querySelector('#stock-card .item-detail > a');
+    const colors = cardLink.querySelector('.color_tools');
     const thumb = d.querySelector('#stock-card .shop-item-thumb');
     let clicks = 0;
     thumb.addEventListener('click', event => { event.preventDefault(); clicks++; });
@@ -839,41 +840,44 @@ async function main() {
     w.eval(read('src/common.js'));
     w.eval(read('src/common.js'));
     d.dispatchEvent(new w.Event('DOMContentLoaded'));
-    assert.equal(cardLink.lastElementChild, badgeGroup);
-    assert.equal(cardLink.querySelector('.item-pay .ns-icon'), null);
-    assert.equal(d.querySelector('#showcase .ns-icon').parentElement.tagName, 'A');
+    assert.equal(badgeGroup.parentElement, thumb);
+    assert.equal(d.querySelectorAll('#stock-card .gngr-product-badges').length, 1);
+    assert.equal(cardLink.querySelector('.ns-icon'), null);
+    assert.equal(colors.parentElement, cardLink);
+    assert.equal(cardLink.querySelector('h2').textContent, 'Product');
+    assert.equal(d.querySelector('#showcase .gngr-product-badges').parentElement.className, 'item-thumbs');
     assert.equal(d.querySelector('#detail-badges').parentElement, outsideParent);
     assert.equal(badgeGroup.querySelector('.timesale').style.display, 'none');
+    assert.equal(badgeGroup.querySelector('.sold_out').textContent, '品切れ');
     badgeGroup.click();
     thumb.click();
     assert.equal(badgeClicks, 1);
-    assert.equal(clicks, 1);
+    assert.equal(clicks, 2);
     assert.equal(thumb.getAttribute('href'), '/shop/?idx=1');
     assert.equal(thumb.querySelectorAll('img').length, 2);
-    assert(d.querySelector('#stock-card').matches('.shop-item:has(.item-detail .prod_icon.sold_out)'));
-    badgeGroup.querySelector('.sold_out').className = 'prod_icon sale';
-    assert(!d.querySelector('#stock-card').matches('.shop-item:has(.item-detail .prod_icon.sold_out)'));
     const refreshed = d.createElement('div');
     refreshed.className = 'ns-icon';
-    refreshed.innerHTML = '<span class="prod_icon sold_out">Out Of Stock</span>';
+    refreshed.innerHTML = '<span class="prod_icon sale">セール</span>';
     cardLink.querySelector('.item-pay').append(refreshed);
     await pause(60);
-    assert.equal(refreshed.parentElement, cardLink);
-    assert(d.querySelector('#stock-card').matches('.shop-item:has(.item-detail .prod_icon.sold_out)'));
-    d.querySelector('#showcase').insertAdjacentHTML('beforeend', `<div class="shop-item"><div class="item-detail"><a href="/shop/?idx=3">
+    assert.equal(refreshed.parentElement, thumb);
+    assert.equal(badgeGroup.isConnected, false);
+    assert.equal(d.querySelectorAll('#stock-card .gngr-product-badges').length, 1);
+    assert.equal(refreshed.textContent, 'セール');
+    d.querySelector('#showcase').insertAdjacentHTML('beforeend', `<div class="shop-item"><div class="item-thumbs"><a href="/shop/?idx=3"><img></a></div><div class="item-detail"><a href="/shop/?idx=3">
       <div class="item-pay"><div class="ns-icon"><span class="prod_icon new">New</span></div></div></a></div></div>`);
     await pause(60);
-    assert.equal(d.querySelector('#showcase a[href="/shop/?idx=3"] > .ns-icon .prod_icon').textContent, 'New');
-    assert.equal(d.querySelectorAll('#stock-card .item-detail .prod_icon.sold_out').length, 1);
+    assert.equal(d.querySelector('#showcase .shop-item:last-child .item-thumbs > .gngr-product-badges .prod_icon').textContent, 'New');
     thumb.insertAdjacentHTML('beforeend', '<div class="item-overlay"><div class="item-pay"><div class="ns-icon" id="native-thumbnail-badges"><span class="prod_icon sold_out">Sold out</span></div></div></div>');
     const nativeBadges = d.querySelector('#native-thumbnail-badges');
-    cardLink.querySelectorAll(':scope > .ns-icon').forEach(node => node.remove());
+    refreshed.remove();
     await pause(80);
-    assert.equal(nativeBadges.parentElement, cardLink);
-    assert.equal(d.querySelectorAll('#stock-card .item-detail .prod_icon.sold_out').length, 1);
+    assert.equal(nativeBadges.parentElement, thumb);
+    assert.equal(d.querySelectorAll('#stock-card .gngr-product-badges').length, 1);
     assert.equal(thumb.getAttribute('href'), '/shop/?idx=1');
+    assert(!generated('common', 'css').includes("content: 'Out of Stock'"));
     dom.window.close();
-    passed('widget badges preserve links, events and hidden stock state across rerenders; native sold_out class supports translations and restocks');
+    passed('native widget badges move to thumbnails, preserve links/events/translations/hidden state, replace refreshed badges without duplication and support newly loaded cards');
   }
   console.log(`${checks} checks passed.`);
 }

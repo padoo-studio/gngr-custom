@@ -239,40 +239,44 @@
 })();
 
 /* ================================================
-   8. 상품 위젯 — 배지를 컬러칩 아래로 이동
-   기존 노드를 옮겨 상품 링크·이벤트·아임웹 품절 표시를 유지
+   8. 상품 위젯 — 기존 배지를 썸네일 안으로 이동
+   원래 노드·문구·숨김 상태·상품 링크를 유지하며 배지 복제·문구 생성 없음
 ================================================ */
 (() => {
   if (window.__gngrWidgetBadgeOrder) return;
   window.__gngrWidgetBadgeOrder = true;
-  const linkSelector = '.item-detail > a';
+  const cardSelector = '.shop-item';
 
-  function moveBadges(link) {
-    link.querySelectorAll('.item-pay .ns-icon').forEach((badges) => {
-      if (badges.querySelector('.prod_icon')) link.append(badges);
-    });
-    // 아임웹이 상세 쪽 배지를 다시 그리며 제거한 경우 썸네일의 원본 배지를 사용.
-    if (link.querySelector('.ns-icon .prod_icon')) return;
-    const thumbnailBadges = link.closest('.shop-item')?.querySelector(
-      '.shop-item-thumb .item-overlay .ns-icon, .item-thumbs .item-overlay .ns-icon'
-    );
-    if (thumbnailBadges?.querySelector('.prod_icon')) link.append(thumbnailBadges);
+  function moveBadges(card) {
+    const thumbnail = card.querySelector('.shop-item-thumb, .item-thumbs');
+    if (!thumbnail) return;
+    const current = thumbnail.querySelector(':scope > .gngr-product-badges');
+    const detailBadges = [...card.querySelectorAll('.item-detail .ns-icon')]
+      .find((group) => group.querySelector('.prod_icon'));
+    const badges = detailBadges || current ||
+      [...thumbnail.querySelectorAll('.item-overlay .ns-icon')]
+        .find((group) => group.querySelector('.prod_icon'));
+    if (!badges) return;
+    if (current && current !== badges) current.remove();
+    badges.classList.add('gngr-product-badges');
+    if (badges.parentElement !== thumbnail) thumbnail.append(badges);
   }
 
   function start() {
     document.querySelectorAll(
       '[data-widget-type="shopping"], [data-widget-type="shop_showcase"]'
     ).forEach((widget) => {
-      widget.querySelectorAll(linkSelector).forEach(moveBadges);
+      widget.querySelectorAll(cardSelector).forEach(moveBadges);
       const pending = new Set();
       let frame = 0;
       function collect(node) {
         if (node.nodeType !== Node.ELEMENT_NODE) return;
-        // 배지를 직접 링크 아래로 옮긴 변경은 다시 처리하지 않음.
-        if (node.matches('.ns-icon') && node.parentElement?.matches(linkSelector)) return;
-        const link = node.closest(linkSelector);
-        if (link && widget.contains(link)) pending.add(link);
-        node.querySelectorAll(linkSelector).forEach((item) => pending.add(item));
+        // 이동이 끝난 배지의 추가 이벤트는 재처리하지 않음.
+        if (node.matches('.gngr-product-badges') &&
+            node.parentElement?.matches('.shop-item-thumb, .item-thumbs')) return;
+        const card = node.closest(cardSelector);
+        if (card && widget.contains(card)) pending.add(card);
+        node.querySelectorAll(cardSelector).forEach((item) => pending.add(item));
       }
       new MutationObserver((records) => {
         records.forEach((record) => {
@@ -282,8 +286,8 @@
         if (frame || !pending.size) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
-          pending.forEach((link) => {
-            if (widget.contains(link)) moveBadges(link);
+          pending.forEach((card) => {
+            if (widget.contains(card)) moveBadges(card);
           });
           pending.clear();
         });

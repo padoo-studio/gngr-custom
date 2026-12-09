@@ -465,48 +465,75 @@ span.underr {
    7. 상품 위젯 · 기획전
 ================================================ */
 
-/* 상품 배지는 컬러칩 다음 줄 — 상품명·가격 배열은 유지 */
+/* 기존 상품 배지 자체를 썸네일 좌측·상단 13px에 표시 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .item-detail > a > .ns-icon:has(.prod_icon) {
-  order: 2;
-  margin: 8px 0 0 !important;
+  :is(.shop-item-thumb, .item-thumbs) > .gngr-product-badges {
+  position: absolute !important;
+  inset: auto !important;
+  left: 13px !important;
+  top: 13px !important;
+  z-index: 5;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 26px);
+  margin: 0 !important;
   padding: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
   text-align: left !important;
+  pointer-events: none;
 }
 
-/* 품절 여부는 번역 문구가 아닌 아임웹의 sold_out 클래스로 확인 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.prod_icon.sold_out)
-  :is(.shop-item-thumb, .item-thumbs) .item-overlay {
+  .gngr-product-badges::before,
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .gngr-product-badges::after {
+  content: none !important;
   display: none !important;
 }
 
-/* 품절 문구는 항상 표시 / 좌측·상단 13px / 클릭은 그대로 통과 */
+/* 문구는 아임웹의 원래 배지 내용을 사용 — 별도의 품절 문구 생성 없음 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.prod_icon.sold_out)
-  :is(.shop-item-thumb, .item-thumbs)::after {
-  content: 'Out of Stock';
-  position: absolute;
-  inset: auto;
-  left: 13px;
-  top: 13px;
-  z-index: 5;
-  display: inline-block;
-  max-width: calc(100% - 32px);
-  padding: 4px 9px;
-  background: rgba(255, 255, 255, .75);
-  box-sizing: border-box;
-  color: #777874;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.2;
-  text-align: left;
-  opacity: 1;
+  .gngr-product-badges > .prod_icon {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, .75) !important;
+  color: #777874 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
   pointer-events: none;
+}
+
+/* 기존 New 표시 방식은 유지하고 썸네일 배지 크기만 통일 */
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .gngr-product-badges > .prod_icon.new {
+  font-size: 0 !important;
+}
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .gngr-product-badges > .prod_icon.new::after {
+  font-size: 12px !important;
+}
+
+/* 이동이 완료된 상품의 원래 위치·호버 템플릿에서 중복 배지만 숨김 */
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .shop-item:has(.gngr-product-badges) :is(.item-detail, .item-overlay) .ns-icon {
+  display: none !important;
 }
 
 /* 썸네일 4:5 */
