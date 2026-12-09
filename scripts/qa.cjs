@@ -425,6 +425,47 @@ async function main() {
 
   {
     for (const desktop of [true, false]) {
+      for (const price of ['26,000円', '¥26,000', '￥26,000']) {
+        const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form"><h1>SAMPLE TOFU soy milk</h1></div>
+          <div id="prod_options"><div><div class="option_title">COLOR</div><div class="txt_l">
+            <label id="jp-black" class="radio_color_option" data-opttype="color" data-title="black (${price})"><input type="radio" name="jp-color"></label>
+            <label id="jp-clay" class="radio_color_option" data-opttype="color" data-title="clay (${price})"><input type="radio" name="jp-color"></label>
+            <label id="jp-current" class="radio_color_option" data-opttype="color" data-title="soy milk (${price})"><input type="radio" name="jp-color" checked></label>
+          </div></div></div><div class="prod_additional_list">
+            <div class="list-item"><a data-additional-prod-idx="579"><img alt="SAMPLE TOFU black"></a></div>
+            <div class="list-item disabled"><a data-additional-prod-idx="592"><img alt="SAMPLE TOFU clay"></a></div>
+          </div></div>`, desktop);
+        const navigations = [];
+        w.testLocation = { href: 'https://jp.gngr.kr/eyewear-all/?idx=593', assign: url => navigations.push(url) };
+        w.eval(read('src/pages/product-layout.js'));
+        w.eval(`(function(location) { ${read('src/pages/product-colors.js')} })(window.testLocation);`);
+        d.dispatchEvent(new w.Event('DOMContentLoaded'));
+        const black = d.getElementById('jp-black');
+        const clay = d.getElementById('jp-clay');
+        const output = d.querySelector('.gngr-color-option-name');
+        assert.equal(output?.textContent, desktop ? 'soy milk' : undefined);
+        assert.equal(black.dataset.gngrColorLink, '/shop_view?idx=579');
+        assert.equal(clay.dataset.gngrColorLink, '/shop_view?idx=592');
+        assert.equal(clay.dataset.gngrSoldOut, 'true');
+        assert.equal(d.getElementById('jp-current').dataset.gngrColorLink, 'none');
+        assert.equal(black.getAttribute('data-title'), `black (${price})`);
+        black.dispatchEvent(new w.Event('mouseenter'));
+        assert.equal(output?.textContent, desktop ? 'black' : undefined);
+        black.querySelector('input').click();
+        assert.equal(navigations.at(-1), desktop ? '/shop_view?idx=579' : undefined);
+        assert.equal(black.querySelector('input').checked, !desktop);
+        black.remove();
+        d.querySelector('.txt_l').insertAdjacentHTML('afterbegin', `<label id="jp-black-refreshed" class="radio_color_option" data-opttype="color" data-title="black (${price})"><input type="radio" name="jp-color"></label>`);
+        await pause(60);
+        assert.equal(d.getElementById('jp-black-refreshed').dataset.gngrColorLink, '/shop_view?idx=579');
+        dom.window.close();
+      }
+    }
+    passed('Japanese yen prices are excluded from color names and matching on the live-domain route; PC navigation, stock state, rerenders and native mobile selection are preserved');
+  }
+
+  {
+    for (const desktop of [true, false]) {
       const { w, d, dom, media } = fixture(`<div id="prod_detail"><div id="prod_options">
         <div class="row"><div><div class="option_title text-15">선택옵션</div></div>
         <div><div class="form-select-wrap color"><a class="dropdown-toggle">COLOR (선택)</a></div></div></div>

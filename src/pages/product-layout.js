@@ -146,7 +146,7 @@
           attrs?.['data-original-title'] ||
           ''
         )
-          .replace(/\s*\((?=[^()]*\d)(?=[^()]*(?:원|₩|\$|€|£|¥|KRW|USD|EUR|GBP|JPY|CNY))[^()]*\)\s*$/i, '')
+          .replace(/\s*\((?=[^()]*\d)(?=[^()]*(?:원|円|₩|\$|€|£|¥|￥|KRW|USD|EUR|GBP|JPY|CNY))[^()]*\)\s*$/i, '')
           .trim();
       }
 

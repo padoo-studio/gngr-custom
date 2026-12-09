@@ -65,9 +65,9 @@
 
   function colorName(label) {
     const value = label.getAttribute('data-title') || label.getAttribute('data-gngr-color-name') || '';
-    /* 아임웹이 덧붙인 (260,000원) 등의 가격만 제외하고 원본 옵션 속성은 유지 */
+    /* 아임웹이 덧붙인 원화·엔화 등의 가격만 제외하고 원본 옵션 속성은 유지 */
     return value.replace(
-      /\s*\((?=[^()]*\d)(?=[^()]*(?:원|₩|\$|€|£|¥|KRW|USD|EUR|GBP|JPY|CNY))[^()]*\)\s*$/i,
+      /\s*\((?=[^()]*\d)(?=[^()]*(?:원|円|₩|\$|€|£|¥|￥|KRW|USD|EUR|GBP|JPY|CNY))[^()]*\)\s*$/i,
       ''
     ).trim();
   }
