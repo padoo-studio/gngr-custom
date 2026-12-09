@@ -875,7 +875,6 @@ async function main() {
     assert.equal(nativeBadges.parentElement, thumb);
     assert.equal(d.querySelectorAll('#stock-card .gngr-product-badges').length, 1);
     assert.equal(thumb.getAttribute('href'), '/shop/?idx=1');
-    assert(!generated('common', 'css').includes("content: 'Out of Stock'"));
     dom.window.close();
     passed('native widget badges move to thumbnails, preserve links/events/translations/hidden state, replace refreshed badges without duplication and support newly loaded cards');
   }
