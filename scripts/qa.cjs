@@ -53,6 +53,47 @@ async function main() {
   passed('product layout CSS and JavaScript are included in deployment');
 
   {
+    for (const desktop of [true, false]) {
+      const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form">
+        <div class="item_detail"><div class="_item_detail_wrap">
+          <div class="prod-detail-section" id="country"><div class="prod-detail-section__title">Country /Region</div>
+            <div class="_deliv_country_selector"><a class="dropdown-toggle" aria-expanded="true">United States</a>
+              <div class="dropdown-menu"><a id="choose-country" onclick="SITE_SHOP_DETAIL.loadItemInfo({change_country:'US'})">United States</a></div>
+            </div></div><div id="delivery">Delivery info</div></div></div>
+        <div id="goods_wrap"><div id="prod_options">Lens options</div>
+          <div id="prod_selected_options"><div class="order_quantity_area">Quantity <input value="2"></div></div>
+        </div></div></div>` , desktop);
+      const country = d.querySelector('#country');
+      const input = d.querySelector('#prod_selected_options input');
+      const choice = d.querySelector('#choose-country');
+      const onclick = choice.getAttribute('onclick');
+      let clicks = 0;
+      choice.addEventListener('click', () => clicks++);
+      w.eval(read('src/pages/product-layout.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      assert.equal(d.querySelector('#prod_selected_options').previousElementSibling, country);
+      assert.equal(country.previousElementSibling.id, 'prod_options');
+      assert.equal(d.querySelector('#delivery').parentElement.className, '_item_detail_wrap');
+      assert.equal(choice.getAttribute('onclick'), onclick);
+      assert.equal(country.querySelector('.dropdown-toggle').textContent, 'United States');
+      choice.click();
+      assert.equal(clicks, 1);
+      assert.equal(input.value, '2');
+      d.querySelector('#prod_selected_options').innerHTML = '<div class="order_quantity_area">Quantity <input value="3"></div>';
+      await pause(60);
+      assert.equal(d.querySelector('#prod_selected_options').previousElementSibling, country);
+      d.querySelector('._item_detail_wrap').insertAdjacentHTML('afterbegin', `<div class="prod-detail-section" id="new-country"><div class="_deliv_country_selector"><a class="dropdown-toggle">Japan</a></div></div>`);
+      await pause(60);
+      assert.equal(country.isConnected, false);
+      assert.equal(d.querySelectorAll('.gngr-country-selection').length, 1);
+      assert.equal(d.querySelector('#prod_selected_options').previousElementSibling.id, 'new-country');
+      assert.equal(d.querySelector('#prod_selected_options input').value, '3');
+      dom.window.close();
+    }
+    passed('country selector moves above quantity on PC/mobile, preserves selection and handlers, survives quantity updates and replaces refreshed country controls');
+  }
+
+  {
     const english = {
       colorTitles: ['Colour'],
       optionalSuffixes: ['(Optional)'],

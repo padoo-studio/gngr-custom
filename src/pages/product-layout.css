@@ -3,6 +3,11 @@
     padding: 5px 0 0;
 }
 
+/* 해외 배송 국가 선택 — 옵션 다음·Quantity 위, 국가 선택 기능은 그대로 유지 */
+#prod_detail .gngr-country-selection {
+  margin-bottom: 20px !important;
+}
+
 
 /*네이버 구매하기 버튼*/
   @media (min-width: 992px) {

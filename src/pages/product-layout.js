@@ -242,12 +242,35 @@
     });
   }
 
+  /* 해외 배송 국가 선택은 옵션 다음·수량 영역 바로 위에 배치 */
+  function setupCountrySelector(root) {
+    const quantity = root.querySelector('#prod_selected_options');
+    if (!quantity?.parentElement) return;
+
+    const sections = [...root.querySelectorAll('._deliv_country_selector')]
+      .map(selector => selector.closest('.prod-detail-section'))
+      .filter(Boolean);
+    // 국가 변경 시 아임웹이 새로 만든 영역을 우선하고 이전 이동본만 정리.
+    const country = sections.find(section => !section.classList.contains('gngr-country-selection'))
+      || sections[0];
+    if (!country) return;
+
+    root.querySelectorAll('.gngr-country-selection').forEach(previous => {
+      if (previous !== country) previous.remove();
+    });
+    country.classList.add('gngr-country-selection');
+    if (country.nextElementSibling !== quantity || country.parentElement !== quantity.parentElement) {
+      quantity.before(country);
+    }
+  }
+
   function setup() {
     const root = document.querySelector('#prod_detail');
     if (!root) return;
 
     setupGallery(root);
     setupColors(root);
+    setupCountrySelector(root);
   }
 
   function schedule() {
