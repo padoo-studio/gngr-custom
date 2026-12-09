@@ -237,3 +237,54 @@
     start();
   }
 })();
+
+/* ================================================
+   8. 상품 위젯 — 배지를 컬러칩 아래로 이동
+   기존 노드를 옮겨 상품 링크·이벤트·아임웹 품절 표시를 유지
+================================================ */
+(() => {
+  if (window.__gngrWidgetBadgeOrder) return;
+  window.__gngrWidgetBadgeOrder = true;
+  const linkSelector = '.item-detail > a';
+
+  function moveBadges(link) {
+    link.querySelectorAll('.item-pay .ns-icon').forEach((badges) => {
+      if (badges.querySelector('.prod_icon')) link.append(badges);
+    });
+  }
+
+  function start() {
+    document.querySelectorAll(
+      '[data-widget-type="shopping"], [data-widget-type="shop_showcase"]'
+    ).forEach((widget) => {
+      widget.querySelectorAll(linkSelector).forEach(moveBadges);
+      const pending = new Set();
+      let frame = 0;
+      function collect(node) {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        // 배지를 직접 링크 아래로 옮긴 변경은 다시 처리하지 않음.
+        if (node.matches('.ns-icon') && node.parentElement?.matches(linkSelector)) return;
+        const link = node.closest(linkSelector);
+        if (link && widget.contains(link)) pending.add(link);
+        node.querySelectorAll(linkSelector).forEach((item) => pending.add(item));
+      }
+      new MutationObserver((records) => {
+        records.forEach((record) => record.addedNodes.forEach(collect));
+        if (frame || !pending.size) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          pending.forEach((link) => {
+            if (widget.contains(link)) moveBadges(link);
+          });
+          pending.clear();
+        });
+      }).observe(widget, { childList: true, subtree: true });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
