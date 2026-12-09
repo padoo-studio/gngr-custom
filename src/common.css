@@ -478,7 +478,7 @@ span.underr {
 /* 품절 여부는 번역 문구가 아닌 아임웹의 sold_out 클래스로 확인 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.item-detail .prod_icon.sold_out)
+  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs) img {
   filter: grayscale(1) !important;
 }
@@ -486,7 +486,7 @@ span.underr {
 /* 검은색 제품도 품절 상태가 구분되도록 항상 옅은 회색 레이어 표시 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.item-detail .prod_icon.sold_out)
+  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs)::before {
   content: '';
   position: absolute;
@@ -499,7 +499,7 @@ span.underr {
 
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.item-detail .prod_icon.sold_out)
+  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs) .item-overlay {
   display: none !important;
 }
@@ -507,7 +507,7 @@ span.underr {
 /* 원래 링크 위에 시각적 문구만 추가 — 클릭은 그대로 통과 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.item-detail .prod_icon.sold_out)
+  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs)::after {
   content: 'Out of Stock';
   position: absolute;
@@ -530,7 +530,7 @@ span.underr {
 @media (hover: hover) and (pointer: fine) {
   .doz_sys
     :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .shop-item:has(.item-detail .prod_icon.sold_out)
+    .shop-item:has(.prod_icon.sold_out)
     :is(.shop-item-thumb, .item-thumbs):hover::after {
     opacity: 1;
   }
@@ -538,7 +538,7 @@ span.underr {
 
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-  .shop-item:has(.item-detail .prod_icon.sold_out)
+  .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb:focus-visible, .item-thumbs:has(> a:focus-visible))::after {
   opacity: 1;
 }
