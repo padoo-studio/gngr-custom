@@ -554,6 +554,19 @@ span.underr {
     .shop-item:has(.gngr-product-badges .prod_icon.sold_out)
     .item-thumbs:hover > a > img {
     filter: blur(4px) !important;
+    opacity: .8 !important;
+  }
+
+  /* 반투명 호버 이미지 뒤로 원본 사진이 겹쳐 보이지 않도록 처리 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .shop-item:has(.gngr-product-badges .prod_icon.sold_out)
+    .shop-item-thumb:has(> .hover_img):hover > .org_img,
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .shop-item:has(.gngr-product-badges .prod_icon.sold_out)
+    .item-thumbs:has(> a > .hover_img):hover > a > .org_img {
+    opacity: 0 !important;
   }
 
   /* 흐려진 이미지 위에만 연한 회색 레이어를 얹음 */
