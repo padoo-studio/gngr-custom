@@ -607,6 +607,25 @@ span.underr {
     left: 7px !important;
     top: 9px !important;
   }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .gngr-product-badges > .prod_icon {
+    font-size: 10px !important;
+  }
+
+  /* New의 기존 원문 숨김은 유지하고 실제 표시 글자만 10px 적용 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .gngr-product-badges > .prod_icon.new {
+    font-size: 0 !important;
+  }
+
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .gngr-product-badges > .prod_icon.new::after {
+    font-size: 10px !important;
+  }
 }
 
 /* 썸네일 4:5 */
