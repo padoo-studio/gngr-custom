@@ -536,6 +536,16 @@ span.underr {
   display: none !important;
 }
 
+/* 배지가 없는 상품의 빈 영역도 제거 — 공백·주석만 있어도 빈 줄을 만들지 않음 */
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .item-detail .ns-icon:not(:has(.prod_icon)),
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .item-detail > .item-icon:not(:has(*)) {
+  display: none !important;
+}
+
 /* 썸네일 4:5 */
 .doz_sys
   :is(
@@ -1327,13 +1337,6 @@ table.gngr-repair-table.tableHorizontal td {
     :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
     .thumb-row .shop-item {
     margin-bottom: 30px !important;
-  }
-
-  /* 배지가 없을 때 비어 있는 인라인 영역의 행 높이·마진 제거 */
-  #doz_body
-    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .item-detail > .item-icon:not(:has(*)) {
-    display: none !important;
   }
 
   /* 모바일 헤더: 메뉴·로고·회원·장바구니의 세로 중앙선 통일 */
