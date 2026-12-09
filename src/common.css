@@ -483,7 +483,7 @@ span.underr {
   display: none !important;
 }
 
-/* 품절 문구는 항상 표시 / 좌측·하단 16px / 클릭은 그대로 통과 */
+/* 품절 문구는 항상 표시 / 좌측·상단 13px / 클릭은 그대로 통과 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
@@ -491,17 +491,17 @@ span.underr {
   content: 'Out of Stock';
   position: absolute;
   inset: auto;
-  left: 16px;
-  bottom: 16px;
+  left: 13px;
+  top: 13px;
   z-index: 5;
   display: inline-block;
   max-width: calc(100% - 32px);
-  padding: 4px 6px;
+  padding: 4px 9px;
   background: rgba(255, 255, 255, .75);
   box-sizing: border-box;
   color: #777874;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.2;
   text-align: left;
