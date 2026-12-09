@@ -1,6 +1,7 @@
 /* ================================================
    상품 옵션 언어 설정 — config/<언어>.json → product.options
    빌드 결과에 포함되므로 사이트 직접 삽입 시에도 별도 요청 없이 동작합니다.
+   렌즈 안내 문구만 사이트의 window.GNGR_PRODUCT_TEXT.lensNotice에서 지정합니다.
 ================================================ */
 (() => {
   if (window.__gngrProductOptions) return;
@@ -15,7 +16,12 @@
     .filter(words => words.length && words.every(Boolean));
 
   window.__gngrProductOptions = {
-    text: settings.text,
+    text: {
+      ...settings.text,
+      lensNotice: typeof window.GNGR_PRODUCT_TEXT?.lensNotice === 'string'
+        ? window.GNGR_PRODUCT_TEXT.lensNotice.trim()
+        : ''
+    },
     isColorTitle: value => colorTitles.has(colorTitle(value)),
     isLensTitle: value => {
       const name = normalize(value);

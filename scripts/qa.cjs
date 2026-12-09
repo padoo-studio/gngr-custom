@@ -15,13 +15,15 @@ function passed(name) {
   console.log('PASS', name);
 }
 
-function fixture(html, desktop = true, optionSettings = JSON.parse(read('config/kr.json')).product.options) {
+function fixture(html, desktop = true, optionSettings = JSON.parse(read('config/kr.json')).product.options,
+  siteText = { lensNotice: optionSettings.text.lensNotice || '* 렌즈 가공시 교환/환불이 어렵습니다.' }) {
   const dom = new JSDOM(html, {
     runScripts: 'outside-only',
     pretendToBeVisual: true,
     url: 'https://www.gngr.kr/test',
   });
   const media = new dom.window.EventTarget();
+  dom.window.GNGR_PRODUCT_TEXT = siteText;
   media.matches = desktop;
   dom.window.matchMedia = () => media;
   dom.window.HTMLElement.prototype.getClientRects = function () {
@@ -51,6 +53,32 @@ async function main() {
   assert(generated('product', 'css').includes('--gngr-image-scale'));
   assert(generated('product', 'js').includes('__gngrProductDetailFull'));
   passed('product layout CSS and JavaScript are included in deployment');
+
+  {
+    assert(!generated('product', 'js').includes('* 렌즈 가공시 교환/환불이 어렵습니다.'));
+    for (const notice of [undefined, '', '* Exchanges and refunds may be limited once the lenses have been processed.',
+      '※ レンズ加工後は、交換・返品をお受けできない場合がございます。', '<b>Lens notice</b> — don\'t replace the form']) {
+      const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_options"><div>
+        <div class="option_title">렌즈 추가</div><div class="form-select-wrap"><a class="dropdown-toggle">Selected lens</a></div>
+      </div></div></div>`, true, undefined, notice === undefined ? {} : { lensNotice: notice });
+      w.eval(read('src/pages/product-colors.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const rendered = d.querySelector('.gngr-lens-notice');
+      if (notice) {
+        assert.equal(rendered.textContent, notice);
+        assert.equal(rendered.children.length, 0);
+        rendered.remove();
+        await pause(60);
+        assert.equal(d.querySelectorAll('.gngr-lens-notice').length, 1);
+        assert.equal(d.querySelector('.gngr-lens-notice').textContent, notice);
+      } else {
+        assert.equal(rendered, null);
+      }
+      assert.equal(d.querySelector('.dropdown-toggle').textContent, 'Selected lens');
+      dom.window.close();
+    }
+    passed('site lens notice supports English/Japanese and plain text, survives rerenders, creates no empty notice when unset and is absent from shared defaults');
+  }
 
   {
     for (const [lang, sns, guest] of [['ko', true, true], ['en', false, true], ['ja', false, false]]) {

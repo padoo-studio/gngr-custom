@@ -122,17 +122,23 @@
 
   /* 렌즈 추가 옵션이 있는 상품에만 제목 아래 안내 표시 */
   function setupLensNotice(root) {
+    const text = optionSettings.text.lensNotice;
     root.querySelectorAll('#prod_options .form-select-wrap').forEach(wrap => {
       const group = wrap.parentElement;
       const title = group?.querySelector(':scope > .option_title');
       if (!title) return;
       if (!optionSettings.isLensTitle(title.textContent)) return;
-      if (group.querySelector(':scope > .gngr-lens-notice')) return;
-
-      const notice = document.createElement('p');
-      notice.className = 'gngr-lens-notice';
-      notice.textContent = optionSettings.text.lensNotice;
-      title.after(notice);
+      let notice = group.querySelector(':scope > .gngr-lens-notice');
+      if (!text) {
+        notice?.remove();
+        return;
+      }
+      if (!notice) {
+        notice = document.createElement('p');
+        notice.className = 'gngr-lens-notice';
+        title.after(notice);
+      }
+      if (notice.textContent !== text) notice.textContent = text;
     });
   }
 

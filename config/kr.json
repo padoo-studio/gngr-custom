@@ -92,7 +92,7 @@
       "lensTitleKeywords": [["렌즈", "추가"], ["lens", "추가"]],
       "text": {
         "optionalPlaceholder": "옵션을 선택해주세요.",
-        "lensNotice": "* 렌즈 가공시 교환/환불이 어렵습니다.",
+        "lensNotice": "",
         "colorNotice": "* 컬러 선택시 해당 컬러의 상품페이지로 이동됩니다.",
         "otherColors": "OTHER COLOR",
         "viewProduct": "상품 보기",
