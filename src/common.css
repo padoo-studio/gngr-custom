@@ -504,23 +504,27 @@ span.underr {
   display: none !important;
 }
 
-/* 썸네일 좌측 하단에 시각적 문구만 추가 — 클릭은 그대로 통과 */
+/* 문구 박스는 좌측·하단 16px로 동일하게 배치 — 클릭은 그대로 통과 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs)::after {
   content: 'Out of Stock';
   position: absolute;
-  inset: 0;
+  inset: auto;
+  left: 16px;
+  bottom: 16px;
   z-index: 5;
-  display: grid;
-  place-items: end start;
-  padding: 20px;
+  display: inline-block;
+  max-width: calc(100% - 32px);
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, .75);
+  box-sizing: border-box;
   color: #222;
   font-family: inherit;
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.2;
   text-align: left;
   opacity: 0;
   pointer-events: none;
