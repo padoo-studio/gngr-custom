@@ -505,13 +505,13 @@ span.underr {
   .gngr-product-badges > .prod_icon {
   position: static !important;
   float: none !important;
-  margin: 0 !important;
-  padding: 4px 9px !important;
+  margin: 2px 0 0 0px !important;
+  padding: 0px 8px !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: rgba(255, 255, 255, .75) !important;
+  background: none !important;
   color: #777874 !important;
-  font-size: 12px !important;
+  font-size: 11px !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
   pointer-events: none;
@@ -526,7 +526,7 @@ span.underr {
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .gngr-product-badges > .prod_icon.new::after {
-  font-size: 12px !important;
+  font-size: 11px !important;
 }
 
 /* 이동이 완료된 상품의 원래 위치·호버 템플릿에서 중복 배지만 숨김 */
