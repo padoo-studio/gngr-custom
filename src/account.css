@@ -118,6 +118,14 @@ body.login.gngr-login-custom .widget.login .gngr-signup-button {
   box-sizing: border-box !important;
 }
 
+/* SNS 로그인이 없는 글로벌 사이트도 버튼 크기를 확보 */
+body.login.gngr-login-custom .widget.login.gngr-login-without-sns form .btn-primary,
+body.login.gngr-login-custom .widget.login.gngr-login-without-sns .gngr-signup-button {
+  min-height: 42px !important;
+  padding: 10px 20px !important;
+  line-height: 20px !important;
+}
+
 /* 로그인 버튼 */
 body.login.gngr-login-custom .widget.login form .btn-primary {
   border: 1px solid #111 !important;

@@ -107,12 +107,9 @@
     if (
       !form ||
       !loginButton ||
-      !sns ||
-      !snsButton ||
       !oldLinks ||
       !signup ||
-      !finder ||
-      !guest
+      !finder
     ) {
       return false;
     }
@@ -122,7 +119,9 @@
 
     title.className = 'gngr-login-title';
 
-    title.textContent = '{{text.loginTitle}}';
+    // 글로벌 사이트는 아임웹의 기존 번역을 유지합니다.
+    const useDefaultText = /^ko(?:-|$)/i.test(document.documentElement.lang || 'ko');
+    title.textContent = useDefaultText ? '{{text.loginTitle}}' : loginButton.textContent.trim();
     widget.prepend(title);
 
     /* 찾기·비회원 주문조회 */
@@ -132,17 +131,19 @@
 
     finder.className = 'gngr-find-link';
 
-    finder.textContent = '{{text.findAccount}}';
+    if (useDefaultText) finder.textContent = '{{text.findAccount}}';
 
-    guest.className = 'gngr-guest-link';
-
-    guest.textContent = '{{text.guestOrders}}';
-
-    links.append(finder, guest);
+    links.appendChild(finder);
+    if (guest) {
+      guest.className = 'gngr-guest-link';
+      if (useDefaultText) guest.textContent = '{{text.guestOrders}}';
+      links.appendChild(guest);
+    }
     form.after(links);
 
     /* SNS는 내부를 건드리지 않고 이동 */
-    links.after(sns);
+    if (sns) links.after(sns);
+    widget.classList.toggle('gngr-login-without-sns', !snsButton);
 
     /* 회원가입 */
     const signupWrap = document.createElement('div');
@@ -151,10 +152,10 @@
 
     signup.className = 'gngr-signup-button';
 
-    signup.textContent = '{{text.signup}}';
+    if (useDefaultText) signup.textContent = '{{text.signup}}';
 
     signupWrap.appendChild(signup);
-    sns.after(signupWrap);
+    (sns || links).after(signupWrap);
 
     oldLinks.remove();
 
@@ -205,9 +206,8 @@
 
   function start() {
     /* 로그인 */
-    if (document.body.classList.contains('login'))
+    if (document.body.classList.contains('login') || /^\/login\/?$/.test(location.pathname)) {
       document.body.classList.add('gngr-account-loading');
-    if (/^\/login\/?$/.test(location.pathname)) {
       const fallbackTimer = setTimeout(() => {
         if (!document.body.classList.contains('gngr-login-custom')) {
           document.body.classList.add('gngr-login-fallback');

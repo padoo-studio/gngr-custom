@@ -53,6 +53,53 @@ async function main() {
   passed('product layout CSS and JavaScript are included in deployment');
 
   {
+    for (const [lang, sns, guest] of [['ko', true, true], ['en', false, true], ['ja', false, false]]) {
+      const labels = lang === 'ko' ? ['로그인', '회원가입', '아이디 · 비밀번호 찾기', '비회원 주문조회']
+        : lang === 'en' ? ['Sign in', 'Sign up', 'Forgot password?', 'Track non-member orders']
+        : ['ログイン', '新規会員登録', 'パスワードをお忘れの方', 'ゲスト注文照会'];
+      const { w, d, dom } = fixture(`<div class="widget login">
+        ${sns ? '<div class="sns_login_form"><a class="btn" href="/oauth" style="height:42px">SNS</a></div>' : ''}
+        <form action="/backpg/login.cm" method="post"><input name="uid"><input name="passwd" type="password">
+          <input type="checkbox" name="auto_login" checked><button class="btn-primary">${labels[0]}</button></form>
+        <div class="over_h"><a class="float_l" href="/site_join_pattern_choice">${labels[1]}</a>
+          <a class="float_r" onclick="SITE_MEMBER.openFindPassword()">${labels[2]}</a></div>
+        ${guest ? '<p class="txt_c mb20"><a class="non_btn" onclick="SITE_MEMBER.openGuestLogin()">'+labels[3]+'</a></p>' : ''}
+      </div>`);
+      d.body.className = 'login';
+      d.documentElement.lang = lang;
+      // No cookies or persistent storage are needed for account styling.
+      for (const key of ['localStorage', 'sessionStorage']) {
+        Object.defineProperty(w, key, { get() { throw Error('Storage unavailable'); } });
+      }
+      const form = d.querySelector('form');
+      const signup = d.querySelector('.float_l');
+      const finder = d.querySelector('.float_r');
+      let clicks = 0;
+      finder.addEventListener('click', event => { event.preventDefault(); clicks++; });
+      w.eval(generated('account', 'js'));
+      w.eval(generated('account', 'js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      assert(d.body.classList.contains('gngr-login-custom'));
+      assert.equal(d.querySelector('.gngr-login-title').textContent, labels[0]);
+      assert.equal(d.querySelector('.gngr-signup-button'), signup);
+      assert.equal(signup.textContent, labels[1]);
+      assert.equal(d.querySelector('.gngr-find-link'), finder);
+      assert.equal(finder.textContent, labels[2]);
+      assert.equal(form.getAttribute('action'), '/backpg/login.cm');
+      assert.equal(form.querySelector('input[name="auto_login"]').checked, true);
+      assert.equal(finder.getAttribute('onclick'), 'SITE_MEMBER.openFindPassword()');
+      finder.click();
+      assert.equal(clicks, 1);
+      assert.equal(d.querySelectorAll('.gngr-login-title').length, 1);
+      assert.equal(d.querySelector('.widget.login').classList.contains('gngr-login-without-sns'), !sns);
+      assert.equal(!!d.querySelector('.gngr-guest-link'), guest);
+      if (guest) assert.equal(d.querySelector('.gngr-guest-link').textContent, labels[3]);
+      dom.window.close();
+    }
+    passed('login styling supports SNS-free and guest-free pages, preserves native translations/actions and initializes without cookies or storage');
+  }
+
+  {
     for (const desktop of [true, false]) {
       const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form">
         <div class="item_detail"><div class="_item_detail_wrap">
