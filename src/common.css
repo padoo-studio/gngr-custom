@@ -556,6 +556,20 @@ span.underr {
     filter: blur(4px) !important;
   }
 
+  /* 흐려진 이미지 위에만 연한 회색 레이어를 얹음 */
+  .doz_sys
+    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+    .shop-item:has(.gngr-product-badges .prod_icon.sold_out)
+    :is(.shop-item-thumb, .item-thumbs):hover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: block;
+    background: rgba(240, 240, 240, .35);
+    pointer-events: none;
+  }
+
   .doz_sys
     :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
     .shop-item:has(.gngr-product-badges .prod_icon.sold_out)
@@ -575,9 +589,9 @@ span.underr {
     display: grid;
     place-items: center;
     padding: 16px;
-    color: #777874;
+    color: #222;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.2;
     text-align: center;
