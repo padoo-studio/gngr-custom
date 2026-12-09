@@ -167,6 +167,48 @@ async function main() {
     }
     passed('country selector moves above quantity on PC/mobile, preserves selection and handlers, survives quantity updates and replaces refreshed country controls');
   }
+  {
+    for (const desktop of [true, false]) {
+      const { w, d, dom } = fixture(`<div id="prod_detail"><div id="prod_goods_form">
+        <div class="item_detail"><div class="_item_detail_wrap" data-deliv-country="JP">
+          <span style="display:none"><select class="countryList"><option value="JP" selected></option></select></span>
+          <div class="prod-detail-section prod-detail-section--delivery" id="fixed-country">
+            <div class="prod-detail-section__title">出荷</div><div class="prod-detail-section__content">
+              <p class="prod-detail-section__item"><span class="prod-detail-section__label">配送国</span><span>Japan</span></p>
+            </div></div><div id="shipping-guide">Shipping guide</div>
+        </div></div><div id="goods_wrap"><div id="prod_options">Lens options</div>
+          <div id="prod_selected_options">数量 <input value="1"></div></div></div></div>`, desktop);
+      const block = d.getElementById('fixed-country');
+      const select = d.querySelector('.countryList');
+      w.eval(read('src/pages/product-layout.js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      assert.equal(d.getElementById('prod_selected_options').previousElementSibling, block);
+      assert(block.classList.contains('gngr-country-selection'));
+      assert.equal(select.value, 'JP');
+      assert(select.closest('._item_detail_wrap'));
+      assert(d.getElementById('shipping-guide').closest('._item_detail_wrap'));
+      d.getElementById('prod_selected_options').innerHTML = '数量 <input value="2">';
+      await pause(60);
+      assert.equal(d.getElementById('prod_selected_options').previousElementSibling, block);
+      d.querySelector('._item_detail_wrap').insertAdjacentHTML('beforeend', `<div class="prod-detail-section prod-detail-section--delivery" id="new-fixed-country"><p class="prod-detail-section__item"><span class="prod-detail-section__label">配送国</span><span>Japan</span></p></div>`);
+      await pause(60);
+      assert.equal(block.isConnected, false);
+      assert.equal(d.querySelectorAll('.gngr-country-selection').length, 1);
+      assert.equal(d.getElementById('prod_selected_options').previousElementSibling.id, 'new-fixed-country');
+      assert.equal(d.querySelector('#prod_selected_options input').value, '2');
+      dom.window.close();
+    }
+    const { w, d, dom } = fixture(`<div id="prod_detail"><div class="item_detail"><div class="_item_detail_wrap">
+      <select class="countryList"><option value="JP" selected></option></select>
+      <div class="prod-detail-section--delivery" id="shipping-fee"><p class="prod-detail-section__item"><span class="prod-detail-section__label">送料</span><span>500円</span></p></div>
+      </div></div><div id="goods_wrap"><div id="prod_selected_options">数量</div></div></div>`);
+    w.eval(read('src/pages/product-layout.js'));
+    d.dispatchEvent(new w.Event('DOMContentLoaded'));
+    assert(d.getElementById('shipping-fee').closest('._item_detail_wrap'));
+    assert.equal(d.querySelector('.gngr-country-selection'), null);
+    dom.window.close();
+    passed('fixed Japanese country display moves above quantity on PC/mobile and survives native refresh without moving hidden country inputs or unrelated delivery information');
+  }
 
   {
     const english = {

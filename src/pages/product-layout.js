@@ -250,9 +250,22 @@
     const sections = [...root.querySelectorAll('._deliv_country_selector')]
       .map(selector => selector.closest('.prod-detail-section'))
       .filter(Boolean);
+    // 배송 국가가 하나뿐이면 선택창 대신 배송 정보의 일반 문구로 출력됩니다.
+    // 국가 문구만 있는 블록에 한해 이동하고, 다른 배송 안내는 그대로 둡니다.
+    root.querySelectorAll('.item_detail ._item_detail_wrap .countryList').forEach(select => {
+      if (select.options.length !== 1) return;
+      const info = select.closest('._item_detail_wrap');
+      const delivery = info?.querySelector(':scope > .prod-detail-section--delivery');
+      const rows = delivery?.querySelectorAll('.prod-detail-section__item');
+      const label = rows?.[0]?.querySelector('.prod-detail-section__label');
+      const name = normalizeName(label?.textContent).replace(/[\s/]/g, '');
+      if (rows?.length === 1 && ['배송국가', '배송국', '配送国', 'country', 'countryregion', 'shippingcountry'].includes(name)) {
+        sections.push(delivery);
+      }
+    });
     // 국가 변경 시 아임웹이 새로 만든 영역을 우선하고 이전 이동본만 정리.
     const country = sections.find(section => !section.classList.contains('gngr-country-selection'))
-      || sections[0];
+      || root.querySelector('.gngr-country-selection') || sections[0];
     if (!country) return;
 
     root.querySelectorAll('.gngr-country-selection').forEach(previous => {
