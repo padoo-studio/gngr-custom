@@ -511,7 +511,7 @@ span.underr {
   border-radius: 0 !important;
   background: none !important;
   color: #777874 !important;
-  font-size: 11px !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
   pointer-events: none;
@@ -526,7 +526,14 @@ span.underr {
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .gngr-product-badges > .prod_icon.new::after {
-  font-size: 11px !important;
+  font-size: 13px !important;
+}
+
+/* Sale 배지만 브랜드 포인트 컬러로 표시 */
+.doz_sys
+  :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
+  .gngr-product-badges > .prod_icon.sale {
+  color: #b8322d !important;
 }
 
 /* 이동이 완료된 상품의 원래 위치·호버 템플릿에서 중복 배지만 숨김 */
@@ -619,25 +626,6 @@ span.underr {
     :is(.shop-item-thumb, .item-thumbs) > .gngr-product-badges {
     left: 7px !important;
     top: 9px !important;
-  }
-
-  .doz_sys
-    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .gngr-product-badges > .prod_icon {
-    font-size: 10px !important;
-  }
-
-  /* New의 기존 원문 숨김은 유지하고 실제 표시 글자만 10px 적용 */
-  .doz_sys
-    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .gngr-product-badges > .prod_icon.new {
-    font-size: 0 !important;
-  }
-
-  .doz_sys
-    :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
-    .gngr-product-badges > .prod_icon.new::after {
-    font-size: 10px !important;
   }
 }
 
