@@ -480,10 +480,10 @@ span.underr {
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
   :is(.shop-item-thumb, .item-thumbs) img {
-  filter: grayscale(1) !important;
+  filter: grayscale(.35) !important;
 }
 
-/* 검은색 제품도 품절 상태가 구분되도록 항상 옅은 회색 레이어 표시 */
+/* 원래 제품 색상은 남기고 검은색 제품도 구분되도록 옅은 회색 레이어 표시 */
 .doz_sys
   :is([data-widget-type='shopping'], [data-widget-type='shop_showcase'])
   .shop-item:has(.prod_icon.sold_out)
@@ -493,7 +493,7 @@ span.underr {
   inset: 0;
   z-index: 4;
   display: block;
-  background: rgba(247, 247, 247, .55);
+  background: rgba(247, 247, 247, .45);
   pointer-events: none;
 }
 
