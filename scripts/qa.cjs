@@ -731,6 +731,7 @@ async function main() {
     const { w, d, dom } = fixture(
       '<div id="prod_detail"><div class="iewb-744"></div><section id="s2026111807905a64c1a5d"></section></div>',
     );
+    w.GNGR_PRODUCT_SECTIONS = { recommendation: 's2026111807905a64c1a5d' };
     w.eval(
       generated('product', 'js').split(
         '/* ================================================\n   1. 상품 상세 아코디언',
@@ -740,6 +741,7 @@ async function main() {
     await pause(80);
     const review = d.querySelector('.iewb-744');
     assert.equal(review.previousElementSibling.id, 's2026111807905a64c1a5d');
+    assert(review.previousElementSibling.classList.contains('gngr-product-recommendation'));
     assert(!d.documentElement.classList.contains('gngr-order-pending'));
     w.dispatchEvent(new w.Event('resize'));
     await pause(40);
@@ -749,6 +751,7 @@ async function main() {
   }
   {
     const { w, d, dom } = fixture('<div id="prod_detail"><div class="iewb-744"></div></div>');
+    w.GNGR_PRODUCT_SECTIONS = { recommendation: 's2026111807905a64c1a5d' };
     w.eval(
       generated('product', 'js').split(
         '/* ================================================\n   1. 상품 상세 아코디언',
@@ -759,6 +762,29 @@ async function main() {
     assert(!d.documentElement.classList.contains('gngr-order-pending'));
     dom.window.close();
     passed('missing recommendation does not keep photo reviews hidden');
+  }
+  {
+    assert(!generated('product', 'js').includes('s2026111807905a64c1a5d'));
+    assert(!generated('product', 'css').includes('s2026111807905a64c1a5d'));
+    for (const id of ['s202612090000000000001', '#s202612090000000000002', undefined]) {
+      const { w, d, dom } = fixture('<section id="old-site-section"></section><section id="s202612090000000000001"></section><section id="s202612090000000000002"></section><div id="prod_detail"><div class="iewb-744"></div></div>');
+      if (id) w.GNGR_PRODUCT_SECTIONS = { recommendation: id };
+      w.eval(generated('product', 'js'));
+      d.dispatchEvent(new w.Event('DOMContentLoaded'));
+      await pause(60);
+      const selected = id && d.getElementById(id.replace(/^#/, ''));
+      if (selected) {
+        assert.equal(d.querySelector('.iewb-744').previousElementSibling, selected);
+        assert(selected.classList.contains('gngr-product-recommendation'));
+        assert.equal(d.querySelectorAll('.gngr-product-recommendation').length, 1);
+      } else {
+        assert.equal(d.querySelectorAll('.gngr-product-recommendation').length, 0);
+      }
+      assert(!d.getElementById('old-site-section').classList.contains('gngr-product-recommendation'));
+      assert(!d.documentElement.classList.contains('gngr-order-pending'));
+      dom.window.close();
+    }
+    passed('shared recommendation code has no fixed section ID, uses each site setting with optional # and leaves unrelated sections and reviews intact when unset');
   }
   {
     const calls = {};

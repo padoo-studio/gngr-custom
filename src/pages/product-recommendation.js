@@ -4,7 +4,9 @@
 (() => {
   if (window.__gngrRecommendation) return;
   window.__gngrRecommendation = true;
-  const sectionSelector = '#{{productRecommendation}}';
+  // 사이트별 추천상품 섹션 번호만 공통 product.js보다 앞에서 지정합니다.
+  const configuredId = window.GNGR_PRODUCT_SECTIONS?.recommendation;
+  const sectionId = typeof configuredId === 'string' ? configuredId.trim().replace(/^#/, '') : '';
   const html = document.documentElement;
   let frame = 0;
   let fallback;
@@ -18,11 +20,12 @@
   }
   function move() {
     frame = 0;
-    const section = document.querySelector(sectionSelector);
+    const section = sectionId ? document.getElementById(sectionId) : null;
     if (!section) {
       reveal();
       return;
     }
+    section.classList.add('gngr-product-recommendation');
     const photo = [...document.querySelectorAll('#prod_detail .iewb-744')].find(displayed);
     const normal = [
       ...document.querySelectorAll(
@@ -39,6 +42,10 @@
   }
   function start() {
     if (!document.querySelector('#prod_detail')) return;
+    if (!sectionId) {
+      reveal();
+      return;
+    }
     html.classList.add('gngr-order-pending');
     fallback = setTimeout(reveal, 5000);
     schedule();

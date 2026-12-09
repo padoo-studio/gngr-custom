@@ -10,10 +10,10 @@
 /* ================================================
    2. 추천상품 섹션 여백
 ================================================ */
-#{{productRecommendation}} .inside {
+.doz_sys#doz_body .gngr-product-recommendation .inside {
   padding: 0 !important;
 }
-#{{productRecommendation}}.extend_section main {
+.doz_sys#doz_body .gngr-product-recommendation.extend_section main {
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
@@ -21,8 +21,8 @@
 @media (max-width: 991px) {
   /* 모바일 상품 폼 안으로 이동한 경우에만 부모의 기본 좌우 15px 보정 */
   /* 제목·기획전 위젯의 20px는 유지 — 실제 화면 기준 좌우 20px */
-  /* 글로벌 복제: config의 productRecommendation 섹션 번호만 변경 */
-  body.shop_view #prod_goods_form #{{productRecommendation}} {
+  /* 글로벌 복제: 사이트의 GNGR_PRODUCT_SECTIONS.recommendation만 변경 */
+  .doz_sys#doz_body.shop_view #prod_goods_form .gngr-product-recommendation {
     width: auto !important;
     max-width: none !important;
     margin-inline: -15px !important;

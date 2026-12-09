@@ -1,6 +1,6 @@
 /* ================================================
    1. 추천상품 섹션 — 현재 숨김 유지
 ================================================ */
-#{{productRecommendation}} {
+.doz_sys#doz_body .gngr-product-recommendation {
   display: none !important;
 }

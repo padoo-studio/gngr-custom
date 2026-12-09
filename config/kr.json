@@ -26,11 +26,6 @@
       "name": "어바웃 — 온라인",
       "module": "about"
     },
-    "productRecommendation": {
-      "id": "s2026111807905a64c1a5d",
-      "name": "상품 상세 — 추천상품",
-      "module": "product"
-    },
     "footerPrimary": {
       "id": "s202611041e8c7e1b709b9",
       "name": "공통 푸터 — 버튼·세로 구분선·모바일 버튼 간격",
