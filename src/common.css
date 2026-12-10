@@ -1525,6 +1525,32 @@ body:has(.widget.board .board_view)
 /* ================================================
    16. 게시판 최신글·아코디언 기본 스타일
 ================================================ */
+/* 최신글 목록형 — 카테고리와 제목의 시작 위치 통일
+   아임웹이 생성하는 제목 복제본에도 같은 폭을 적용 */
+.doz_sys [data-widget-type='newest'] .list-style.type_row {
+  --gngr-board-category-width: 100px;
+}
+
+.doz_sys [data-widget-type='newest'] .list-style.type_row
+.row_title > em,
+.doz_sys [data-widget-type='newest'] .list-style.type_row
+.row_title .third_fake > em {
+  display: inline-block !important;
+  width: var(--gngr-board-category-width) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding-right: 16px !important;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 991px) {
+  .doz_sys [data-widget-type='newest'] .list-style.type_row {
+    --gngr-board-category-width: 80px;
+  }
+}
+
 .acd_body {
   padding: 30px !important;
   color: #6c6c6c;
