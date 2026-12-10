@@ -32,22 +32,14 @@
 /* ================================================
    1. 링크·문단·간격 기본 스타일
 ================================================ */
-/*테이블 폰트 a*/
-table.gngr-repair-table.tableHorizontal td a,
-p a,
-ol a,
-ul a {
-  transition:
-    font-variation-settings 0.25s ease,
-    color 0.25s ease;
-}
-
-table.gngr-repair-table.tableHorizontal td a:hover,
-p a:hover,
-ol a:hover {
-  font-weight: 600 !important;
-  color: #b8322d !important;
-  font-variation-settings: 'wght' 600;
+/* 게시글 전화번호 — 전화 연결은 유지하고 본문 색상·굵기 사용 */
+.doz_sys .widget.board :is(.board_txt_area, .board_contents)
+a[href^='tel:'],
+.doz_sys .widget.board :is(.board_txt_area, .board_contents)
+a[href^='tel:']:is(:hover, :focus, :active) {
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-variation-settings: inherit !important;
 }
 
 .gngr-repair-table-wrap ul,
