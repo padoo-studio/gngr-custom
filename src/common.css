@@ -1645,10 +1645,6 @@ body:has(.widget.board .board_view)
 /* ================================================
    18. 게시판 공통
 ================================================ */
-.widget.board._list_wrap .li_footer._list_bottom.clearfix.text-center{
-  display:none!important;
-}
-
 .board_view .board_txt_area {
     padding: 22px 0 0;
 }
