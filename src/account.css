@@ -193,7 +193,8 @@ body.login.gngr-login-custom .widget.login .sns_login_form {
 }
 
 /* 별도 텍스트 위젯 혜택 문구 */
-body.login .login-txt {
+body:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+  .site_join_agree, .site_join) .login-txt {
   width: 100% !important;
   max-width: var(--gngr-account-width) !important;
 
@@ -322,10 +323,10 @@ body.site_join_pattern_choice
      헤더·푸터·다른 위젯의 내부 그리드는 적용 대상에서 제외. */
   body.doz_sys:is(.login, .site_join_type_choice, .site_join_pattern_choice,
     .site_join_agree, .site_join)
-    .section_wrap:not([doz_footer_repeat='Y']) > main:has(.widget.login),
+    .section_wrap:not([doz_footer_repeat='Y']) > main:has(.widget.login, .login-txt),
   body.doz_sys:is(.login, .site_join_type_choice, .site_join_pattern_choice,
     .site_join_agree, .site_join)
-    :is(.inside, .doz_row, [doz_type='grid']):has(.widget.login) {
+    :is(.inside, .doz_row, [doz_type='grid']):has(.widget.login, .login-txt) {
     width: 100% !important;
     max-width: none !important;
     margin-right: 0 !important;
@@ -347,15 +348,25 @@ body.site_join_pattern_choice
     box-sizing: border-box !important;
   }
 
-  body.login .widget.widget_text_wrap:has(.login-txt) {
+  body:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join)
+    :is(.widget.widget_text_wrap, .text-table):has(.login-txt) {
     padding-right: 0 !important;
     padding-left: 0 !important;
   }
 
-  body.login .login-txt {
+  body:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join) .login-txt {
     max-width: none !important;
     padding-right: var(--gngr-account-mobile-padding, 20px) !important;
     padding-left: var(--gngr-account-mobile-padding, 20px) !important;
+  }
+
+  /* 폼 안에 넣은 문구는 폼의 20px를 사용해 여백 중복 방지 */
+  body:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join) .widget.login .login-txt {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
   }
 }
 
