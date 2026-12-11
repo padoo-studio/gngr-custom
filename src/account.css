@@ -7,7 +7,9 @@
 
 body.login,
 body.site_join_type_choice,
-body.site_join_pattern_choice {
+body.site_join_pattern_choice,
+body.site_join_agree,
+body.site_join {
   --gngr-account-width: 420px;
   --gngr-account-gap: 10px;
   --gngr-account-mobile-padding: 20px;
@@ -315,15 +317,49 @@ body.site_join_pattern_choice
    7. 모바일
 ================================================ */
 
-@media (max-width: 767px) {
-  body.login.gngr-login-custom .widget.login,
-  body.site_join_type_choice [data-widget-type='site_join_type_choice'] .widget.login {
+@media (max-width: 991px) {
+  /* 계정 폼의 상위 섹션·중첩 그리드 여백을 제거해 20px 중복 방지.
+     헤더·푸터·다른 위젯의 내부 그리드는 적용 대상에서 제외. */
+  body.doz_sys:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join)
+    .section_wrap:not([doz_footer_repeat='Y']) > main:has(.widget.login),
+  body.doz_sys:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join)
+    :is(.inside, .doz_row, [doz_type='grid']):has(.widget.login) {
+    width: 100% !important;
     max-width: none !important;
-    padding-right: var(--gngr-account-mobile-padding) !important;
-    padding-left: var(--gngr-account-mobile-padding) !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
     box-sizing: border-box !important;
   }
 
+  /* 초기 화면·기본 로그인·가입 방식·약관·가입 입력 폼 모두 동일 */
+  body.doz_sys:is(.login, .site_join_type_choice, .site_join_pattern_choice,
+    .site_join_agree, .site_join) .widget.login {
+    width: 100% !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    padding-right: var(--gngr-account-mobile-padding, 20px) !important;
+    padding-left: var(--gngr-account-mobile-padding, 20px) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.login .widget.widget_text_wrap:has(.login-txt) {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  body.login .login-txt {
+    max-width: none !important;
+    padding-right: var(--gngr-account-mobile-padding, 20px) !important;
+    padding-left: var(--gngr-account-mobile-padding, 20px) !important;
+  }
+}
+
+@media (max-width: 767px) {
   body.login.gngr-login-custom .gngr-login-title {
     margin-bottom: 18px !important;
   }
@@ -338,17 +374,4 @@ body.site_join_pattern_choice
     padding-left: 0 !important;
   }
 
-  body.login .login-txt {
-    max-width: none !important;
-    padding-right: var(--gngr-account-mobile-padding) !important;
-    padding-left: var(--gngr-account-mobile-padding) !important;
-  }
-
-  /* 신규 사업자 모바일 */
-
-  body.site_join_pattern_choice [data-widget-type='site_join_pattern_choice'] .widget.login {
-    max-width: none !important;
-    padding-right: var(--gngr-account-mobile-padding, 20px) !important;
-    padding-left: var(--gngr-account-mobile-padding, 20px) !important;
-  }
 }
